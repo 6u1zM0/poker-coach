@@ -120,9 +120,13 @@ button:disabled { cursor: default; }
 .you .plate { border-color: var(--accent); margin-top: calc(-1 * var(--u)); }
 .hole { display: flex; gap: calc(1 * var(--u)); --card: calc(13 * var(--u)); }
 .dealer { position: absolute; right: -10px; top: -10px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; background: var(--ivory); color: #221c2c; font-size: 14px; font-weight: 800; }
-.bet { position: absolute; left: calc(50% + var(--x) * 25%); top: calc(43% + var(--y) * 22%); transform: translate(-50%, -50%); display: flex; align-items: center; gap: 5px; font-weight: 700; font-size: max(14px, calc(2.8 * var(--u))); font-variant-numeric: tabular-nums; }
+.you .dealer { right: -28px; }
+.bet { position: absolute; left: calc(50% + var(--x) * 23%); top: calc(43% + var(--y) * 22%); transform: translate(calc(-50% - var(--x) * 18%), -50%); display: flex; align-items: center; gap: 5px; font-weight: 700; font-size: max(14px, calc(2.8 * var(--u))); font-variant-numeric: tabular-nums; }
 .bet i { width: calc(2.6 * var(--u)); height: calc(2.6 * var(--u)); min-width: 12px; min-height: 12px; border-radius: 50%; background: var(--accent); box-shadow: inset 0 0 0 0.16em var(--accent), inset 0 0 0 0.28em var(--ground); }
 .bet-you { top: 61%; }
+.bet-side { top: 50%; left: calc(50% + var(--x) * 26%); }
+.table:has(.board) .bet-side { top: 58%; }
+.table:has(.board) .bet-high { top: 46%; left: calc(50% + var(--x) * 40%); }
 
 .card { position: relative; width: var(--card, 52px); aspect-ratio: 5 / 7; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4%; border-radius: 12%/9%; background: var(--ivory); box-shadow: 0 2px 6px rgb(0 0 0 / 0.35); }
 .card-rank { font-size: calc(var(--card, 52px) * 0.62); line-height: 0.95; font-weight: 800; letter-spacing: -0.05em; }
@@ -222,7 +226,8 @@ button:disabled { cursor: default; }
 }
 @media (max-width: 600px) {
   .bar { padding: 8px 14px; }
-  .table:not(:has(.board)) .bet { left: calc(50% + var(--x) * 21%); }
+  .table:not(:has(.board)) .bet:not(.bet-side) { left: calc(50% + var(--x) * 21%); top: calc(43% + var(--y) * 19%); }
+  .table:not(:has(.board)) .bet-you { top: 61% !important; }
   .scene { padding: 0 10px 12px; gap: 6px; }
   .facts, .story { font-size: 15px; }
   .panel-body { padding: 18px 18px 8px; gap: 12px; }

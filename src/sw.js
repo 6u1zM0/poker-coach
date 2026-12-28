@@ -16,5 +16,5 @@ self.addEventListener('activate', (e) => {
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.registration.scope)) return
   e.respondWith(caches.open(CACHE).then(async (c) =>
-    (await c.match(e.request.mode === 'navigate' ? 'index.html' : e.request, { ignoreSearch: true })) ?? fetch(e.request)))
+    (await c.match(e.request.mode === 'navigate' ? 'index.html' : e.request, { ignoreSearch: true, ignoreVary: true })) ?? fetch(e.request)))
 })

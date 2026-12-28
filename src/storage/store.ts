@@ -57,6 +57,7 @@ export function update(change: (p: Progress) => Partial<Progress>): void {
     t.objectStore('state').put(state, 'progress')
     t.onerror = fail
     t.onabort = fail
+    t.commit?.()
   } catch { fail() }
 }
 

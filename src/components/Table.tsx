@@ -25,6 +25,10 @@ export function Table({ hand }: { hand: NonNullable<Exercise['hand']> }) {
         const angle = ((90 + (((i - start + n) % n) * 360) / n) * Math.PI) / 180
         const style = { '--x': Math.cos(angle).toFixed(4), '--y': Math.sin(angle).toFixed(4) } as CSSProperties
         const you = p.seat === hero.position
+        // Seats at the height of the board: their chips go below it.
+        const side = Math.abs(Math.sin(angle) - 0.15) < 0.45
+        // Seats just above it: their chips go beside the board.
+        const high = Math.abs(Math.sin(angle) + 0.5) < 0.15
         return (
           <div key={p.seat} style={style}>
             <div className={`seat${you ? ' you' : ''}${p.folded ? ' folded' : ''}`}>
@@ -38,7 +42,7 @@ export function Table({ hand }: { hand: NonNullable<Exercise['hand']> }) {
                 {p.seat === 'BTN' && <span className="dealer" title="Dealer button">D</span>}
               </div>
             </div>
-            {p.bet > 0 && <div className={`bet${you ? ' bet-you' : ''}`}><i aria-hidden="true" />{bb(p.bet)}</div>}
+            {p.bet > 0 && <div className={`bet${you ? ' bet-you' : side ? ' bet-side' : high ? ' bet-high' : ''}`}><i aria-hidden="true" />{bb(p.bet)}</div>}
           </div>
         )
       })}

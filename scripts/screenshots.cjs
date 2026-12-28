@@ -98,6 +98,8 @@ async function play(browser, name, size) {
     await page.locator('.lecture-check .option').first().click()
     if (set === 0) { await page.locator('.lecture-check').scrollIntoViewIfNeeded(); await page.evaluate(() => scrollTo(0, 1e6)); await shot('lecture-check') }
     await page.getByText('Finish this set').click()
+    await page.locator('.hello').waitFor()
+    await page.waitForTimeout(100)
   }
   await page.reload()
   if (landscape && seen.size < 19) say('selection', `only ${seen.size} different exercises in two sets`)
@@ -112,6 +114,19 @@ async function play(browser, name, size) {
   await page.locator('.hello nav').getByText('Settings').click()
   if (!(await page.getByText('1 saved').count())) say('settings', 'the disagreement was not kept')
   await shot('settings')
+  if (name === 'desktop') {
+    const [file] = await Promise.all([page.waitForEvent('download'), page.getByText('Export progress').click()])
+    const other = await (await browser.newContext()).newPage()
+    await other.goto(`http://localhost:${PORT}/`)
+    await other.getByText('Skip', { exact: true }).click()
+    await other.locator('.hello nav').getByText('Settings').click()
+    await other.locator('input[type=file]').setInputFiles(await file.path())
+    await other.waitForTimeout(300)
+    const yes = other.getByText(/^Replace/)
+    if (await yes.count()) await yes.first().click()
+    await other.getByText('1 saved').waitFor({ timeout: 5000 }).catch(() => say('import', 'the backup did not arrive on a second device'))
+    await other.context().close()
+  }
   await page.context().close()
   console.log(`${name}: ${sets * 10} exercises played, ${landscape ? `${scrolls} explanations need scrolling` : 'done'}`)
 }
@@ -152,7 +167,7 @@ async function offline(browser) {
   await page.getByText('Skip', { exact: true }).click()
   await page.locator('.hello .primary').click()
   await page.locator('.option').first().waitFor()
-  if (!(await page.evaluate(() => document.fonts.check('16px "Atkinson Hyperlegible Next Variable"')))) problems.push('offline: the font is missing')
+  if (!(await page.evaluate(async () => (await document.fonts.load('16px "Atkinson Hyperlegible Next Variable"')).length).catch(() => 0))) problems.push('offline: the font is missing')
   await ctx.close()
   console.log('offline: the app opens and starts a set without a connection')
 }
