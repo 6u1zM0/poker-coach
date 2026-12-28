@@ -17,9 +17,19 @@ const CONFIDENCE: Record<Confidence, [string, string]> = {
 const describeAnte = (a: NonNullable<Exercise['hand']>['blinds']['ante']) =>
   a.type === 'none' ? 'no ante' : a.type === 'bigBlind' ? `ante ${a.amount} BB, paid by the big blind` : `ante ${a.amount} BB each`
 
-interface Props { exercise: Exercise; done: number; onNext: () => void; onExit: () => void }
+interface Props {
+  exercise: Exercise
+  /** Exercises finished in this set, and its length. */
+  done: number
+  length?: number
+  onNext: () => void
+  onExit: () => void
+  /** The placement test records answers without showing them. */
+  placement?: boolean
+  review?: boolean
+}
 
-export function Practice({ exercise: e, done, onNext, onExit }: Props) {
+export function Practice({ exercise: e, done, length = SET_LENGTH, onNext, onExit, placement, review }: Props) {
   const [choice, setChoice] = useState<number | null>(null)
   const [reason, setReason] = useState<number | null>(null)
   const [answered, setAnswered] = useState(false)
@@ -34,31 +44,33 @@ export function Practice({ exercise: e, done, onNext, onExit }: Props) {
     if (!picked) return
     const answer: Answer = {
       exerciseId: e.id, at: Date.now(), option: picked.label, verdict: picked.verdict,
-      ...(why && { reason: why.label, reasonFits: why.fits }),
+      ...(why && { reason: why.label, reasonFits: why.fits }), ...(placement && { placement }),
     }
     update((p) => ({ answers: [...p.answers, answer] }))
+    if (placement) return onNext()
     setAnswered(true)
   }
   useEffect(() => { if (answered) result.current?.focus({ preventScroll: true }) }, [answered])
 
+  const place = Math.min(done + (answered ? 0 : 1), length)
   const good = picked?.verdict === 'best' || picked?.verdict === 'acceptable'
   const [confidence, meaning] = CONFIDENCE[e.confidence]
 
   return (
     <main className="practice">
       <header className="bar">
-        <button className="quiet" onClick={onExit}>Exit</button>
-        <div className="steps" role="img" aria-label={`Exercise ${Math.min(done + (answered ? 0 : 1), SET_LENGTH)} of ${SET_LENGTH}`}>
-          {Array.from({ length: SET_LENGTH }, (_, i) => <i key={i} className={i < done ? 'on' : ''} />)}
+        <button className="quiet" onClick={onExit}>{placement ? 'Skip the test' : 'Exit'}</button>
+        <div className="steps" role="img" aria-label={`Exercise ${place} of ${length}`}>
+          {Array.from({ length }, (_, i) => <i key={i} className={i < done ? 'on' : ''} />)}
         </div>
-        <span className="steps-word">{Math.min(done + (answered ? 0 : 1), SET_LENGTH)} of {SET_LENGTH}</span>
+        <span className="steps-word">{review && 'Review, '}{place} of {length}</span>
       </header>
 
       <section className="scene">
         {hand ? (
           <>
             <p className="facts">
-              <b><RichText>{hand.stage === 'bubble' ? 'Bubble' : hand.stage === 'final table' ? 'Final table' : `${hand.stage[0].toUpperCase()}${hand.stage.slice(1)} stage`}</RichText></b>
+              <b><RichText>{hand.stage === 'bubble' ? 'Bubble' : hand.stage === 'final table' ? 'Final table' : hand.stage === 'cash game' ? 'Cash game' : `${hand.stage[0].toUpperCase()}${hand.stage.slice(1)} stage`}</RichText></b>
               {' '}<RichText>{`Blinds ${hand.blinds.sb} and ${hand.blinds.bb} BB, ${describeAnte(hand.blinds.ante)}. You started the hand with ${hand.hero.stackBB} BB.`}</RichText>
             </p>
             <Table hand={hand} />
@@ -91,7 +103,7 @@ export function Practice({ exercise: e, done, onNext, onExit }: Props) {
                 </div>
               </div>
             </div>
-            <footer><button className="primary" disabled={choice === null} onClick={check}>Check answer</button></footer>
+            <footer><button className="primary" disabled={choice === null} onClick={check}>{placement ? 'Next question' : 'Check answer'}</button></footer>
           </>
         ) : (
           <>
@@ -120,7 +132,7 @@ export function Practice({ exercise: e, done, onNext, onExit }: Props) {
                 {disagree === 'saved' && <span className="saved">Saved to your list</span>}
               </div>
             </div>
-            <footer><button className="primary" onClick={onNext}>{done >= SET_LENGTH ? 'Go to the mini lecture' : 'Next'}</button></footer>
+            <footer><button className="primary" onClick={onNext}>{done >= length ? 'Go to the mini lecture' : 'Next'}</button></footer>
             {disagree === 'open' && (
               <Disagree onClose={() => setDisagree('closed')} onSave={(comment) => {
                 update((p) => ({ disagreements: [...p.disagreements, { exerciseId: e.id, at: Date.now(), option: picked.label, comment }] }))

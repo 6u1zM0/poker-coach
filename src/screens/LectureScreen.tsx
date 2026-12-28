@@ -3,13 +3,15 @@ import { RichText } from '../components/Text.tsx'
 import { VerdictIcon } from '../components/Verdict.tsx'
 import type { Lecture } from '../content/types.ts'
 
-export function LectureScreen({ lecture, onDone }: { lecture: Lecture; onDone: () => void }) {
+/** `reread` is set when the lecture is opened from the library. */
+export function LectureScreen({ lecture, onDone, reread }: { lecture: Lecture; onDone: () => void; reread?: boolean }) {
   const [choice, setChoice] = useState<number | null>(null)
   const { check } = lecture
   const right = choice !== null && check.options[choice].correct
   return (
     <main className="lecture">
       <article>
+        {reread && <button className="quiet back" onClick={onDone}>Back to the library</button>}
         <p className="eyebrow">Mini lecture</p>
         <h1>{lecture.title}</h1>
         {lecture.blocks.map((b, i) => (
@@ -33,7 +35,7 @@ export function LectureScreen({ lecture, onDone }: { lecture: Lecture; onDone: (
           {choice !== null && (
             <div aria-live="polite">
               <p><b>{right ? 'Correct.' : 'Not quite.'}</b> <RichText>{check.explanation}</RichText></p>
-              <button className="primary" onClick={onDone}>Finish this set</button>
+              <button className="primary" onClick={onDone}>{reread ? 'Back to the library' : 'Finish this set'}</button>
             </div>
           )}
         </section>

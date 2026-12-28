@@ -289,7 +289,7 @@ export function finishExercise(src: ExerciseSource): Exercise {
     })
     for (const [name, spec] of Object.entries(src.numbers ?? {})) maths[name] = calculate(spec)
 
-    const options = src.options.map((o) => ({ label: 'move' in o ? moveLabel(o.move, state!.toCall) : o.label, verdict: o.verdict }))
+    const options = src.options.map((o) => ({ label: 'move' in o ? moveLabel(o.move, state!.toCall) : o.label, verdict: o.verdict, ...('move' in o && { move: o.move.type }) }))
     if (new Set(options.map((o) => o.label)).size !== options.length) throw new Error('Two options look the same')
     const explanation = fill(src.explanation, maths)
     checkWords('The explanation', explanation, 60, 120)
@@ -365,7 +365,10 @@ export function buildContent(): ContentBundle {
     if (sentences > 2) errors.push(`Glossary "${g.term}": at most two sentences`)
     if (/\d\s?%/.test(g.definition)) errors.push(`Glossary "${g.term}": no hand-typed percentages`)
   }
+  const placement: string[] = readJson('placement.json')
+  if (placement.length !== 12) errors.push(`The placement test has ${placement.length} questions instead of 12`)
+  for (const id of placement) if (!exercises.some((e) => e.id === id)) errors.push(`Placement test: unknown exercise ${id}`)
   if (errors.length) throw new Error(`${errors.length} problem(s) in the content:\n- ${errors.join('\n- ')}`)
-  return { units, exercises, lectures, glossary }
+  return { units, exercises, lectures, glossary, placement }
 }
 

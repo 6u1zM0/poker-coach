@@ -9,9 +9,13 @@ export interface Progress {
   lecturesRead: LectureRead[]
   disagreements: Disagreement[]
   settings: { fourColour: boolean }
+  placement: 'todo' | 'done' | 'skipped'
+  /** A unit the user asked to practise; otherwise the path decides. */
+  focusUnit: number | null
+  lastBackup: number | null
 }
 
-const EMPTY: Progress = { version: 1, answers: [], lecturesRead: [], disagreements: [], settings: { fourColour: true } }
+export const EMPTY: Progress = { version: 1, answers: [], lecturesRead: [], disagreements: [], settings: { fourColour: true }, placement: 'todo', focusUnit: null, lastBackup: null }
 
 /** Everything lives in one IndexedDB record on this device. Nothing is sent anywhere. */
 const open = () => new Promise<IDBDatabase>((resolve, reject) => {
@@ -28,6 +32,8 @@ const listeners = new Set<() => void>()
 const notify = () => listeners.forEach((l) => l())
 
 export async function loadProgress(): Promise<void> {
+  // Asks the browser not to clear this data when space runs low.
+  void navigator.storage?.persist?.().catch(() => {})
   try {
     db = await open()
     const saved = await new Promise<Progress | undefined>((resolve, reject) => {
@@ -55,5 +61,7 @@ export function update(change: (p: Progress) => Partial<Progress>): void {
 }
 
 const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l) } }
+/** The current state outside React's render cycle. */
+export const progressNow = () => state
 export const useProgress = () => useSyncExternalStore(subscribe, () => state)
 export const useSaveFailed = () => useSyncExternalStore(subscribe, () => saveFailed)

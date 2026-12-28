@@ -3,9 +3,14 @@ import type { Player } from '../poker/hand.ts'
 
 export type Verdict = 'best' | 'acceptable' | 'inaccuracy' | 'mistake'
 export type Confidence = 'computed' | 'standard' | 'debatable'
-export type Stage = 'early' | 'middle' | 'bubble' | 'final table'
+export type Stage = 'early' | 'middle' | 'bubble' | 'final table' | 'cash game'
 
-export interface Option { label: string; verdict: Verdict }
+export interface Option {
+  label: string
+  verdict: Verdict
+  /** What the button does; absent in Table talk questions. */
+  move?: 'fold' | 'check' | 'call' | 'bet' | 'raise' | 'allin'
+}
 /** `fits` is false when the reason would be wrong even with the right answer; `note` then says why. */
 export interface Reason { label: string; fits: boolean; note?: string }
 
@@ -58,4 +63,6 @@ export interface ContentBundle {
   exercises: Exercise[]
   lectures: Lecture[]
   glossary: GlossaryEntry[]
+  /** Exercise ids of the placement test, in order. */
+  placement: string[]
 }
