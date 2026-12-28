@@ -1,0 +1,212 @@
+{
+  "id": "push-fold-seats",
+  "title": "Ten big blinds: your seat decides",
+  "unit": 4,
+  "concepts": [
+    "push/fold",
+    "fold equity",
+    "position"
+  ],
+  "numbers": {
+    "utgPct": {
+      "fn": "pushShare",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 0
+    },
+    "hjPct": {
+      "fn": "pushShare",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 3
+    },
+    "coPct": {
+      "fn": "pushShare",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 4
+    },
+    "btnPct": {
+      "fn": "pushShare",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 5
+    },
+    "sbPct": {
+      "fn": "pushShare",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 6
+    },
+    "bluffPct": {
+      "fn": "foldsNeeded",
+      "pot": 2.5,
+      "risk": 10
+    },
+    "utgGainBB": {
+      "fn": "pushGain",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 0,
+      "hand": "KsTd"
+    },
+    "btnGainBB": {
+      "fn": "pushGain",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 5,
+      "hand": "KsTd"
+    },
+    "sbGainBB": {
+      "fn": "pushGain",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 6,
+      "hand": "KsTd"
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "With 10 BB, a small raise puts you in an awkward spot. You have invested a good part of your stack, and folding to an all-in hurts. So the plan becomes simple: go all-in or fold. The hard part is knowing which hands are good enough."
+    },
+    {
+      "type": "text",
+      "text": "An all-in wins in two ways. Everyone can fold, and you collect the blinds and antes. That is fold equity. Or someone calls, and you win the showdown some of the time. A pure bluff, with no chance when called, would need everyone to fold {bluffPct} of the time to win 2.5 BB by risking 10 BB. Real cards always have some equity, so you need fewer folds than that."
+    },
+    {
+      "type": "text",
+      "text": "The number of players behind you changes everything. Each one is another chance for somebody to find a strong hand."
+    },
+    {
+      "type": "example",
+      "text": "Eight players have 10 BB each, and each pays an ante of 0.125 BB. We solved this spot as all-in or fold. The balanced push is about {utgPct} of hands from UTG, {hjPct} from the hijack, {coPct} from the cutoff, {btnPct} from the button and {sbPct} from the small blind. Now take one hand, king-ten offsuit. Compared with folding, its push changes your stack by {utgGainBB} from UTG, {btnGainBB} from the button and {sbGainBB} from the small blind. Same cards, same stack, different answer."
+    },
+    {
+      "type": "text",
+      "text": "These figures assume that only one player calls and that nobody makes a small raise. They also count chips, not prize money. Near the bubble, busting costs more, so you often need a tighter range."
+    },
+    {
+      "type": "text",
+      "text": "Do not try to memorise every hand. Remember the shape instead. From early seats, push pairs, good aces and strong suited cards. On the button, add almost any ace and many kings. From the small blind, push most hands, because only one player can stop you. And do not wait too long: at 4 BB, the big blind should call a small blind push with nearly every hand, and most of your fold equity is gone."
+    },
+    {
+      "type": "takeaway",
+      "text": "Count the players still to act before you judge your cards. Fewer players behind you means a wider push."
+    }
+  ],
+  "check": {
+    "question": "You have 10 BB and K♠ 10♦. Everyone has folded to you. From which seat is a push weakest?",
+    "options": [
+      {
+        "label": "Small blind",
+        "correct": false
+      },
+      {
+        "label": "Button",
+        "correct": false
+      },
+      {
+        "label": "UTG (first to act)",
+        "correct": true
+      }
+    ],
+    "explanation": "From UTG seven players can still find a strong hand, so the balanced range is only about {utgPct}. The button plays {btnPct} and the small blind {sbPct}."
+  }
+}

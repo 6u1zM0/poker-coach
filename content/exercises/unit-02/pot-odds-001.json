@@ -1,0 +1,77 @@
+{
+  "format": "tournament",
+  "id": "pot-odds-001",
+  "unit": 2,
+  "level": 1,
+  "question": "Table talk. The pot is 10 BB. Your opponent bets 5 BB. How much equity do you need to call, if there is no more betting?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "price",
+      "pot": 15,
+      "call": 5
+    },
+    "values": [
+      0.2,
+      0.25,
+      0.3333333333333333,
+      0.5
+    ]
+  },
+  "options": [
+    {
+      "label": "20%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "25%",
+      "verdict": "best"
+    },
+    {
+      "label": "33%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "50%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "My call ÷ final pot",
+      "fits": true
+    },
+    {
+      "label": "My call ÷ pot before I call",
+      "fits": false,
+      "note": "That gives {wrongPct}. Your own call belongs in the pot too, because you win it back."
+    },
+    {
+      "label": "Half-pot bet, so half",
+      "fits": false,
+      "note": "Bet size and equity needed are different things. A half-pot bet needs only {answerPct}."
+    }
+  ],
+  "numbers": {
+    "wrongPct": {
+      "fn": "fraction",
+      "part": 5,
+      "whole": 15
+    },
+    "potSizedPct": {
+      "fn": "price",
+      "pot": 20,
+      "call": 10
+    }
+  },
+  "explanation": "You pay 5 BB. If you call, the final pot is the 10 BB already there, plus the 5 BB bet, plus your 5 BB: 20 BB in total. You are paying 5 of those 20, so you need {answerPct} equity to break even. The classic slip is to divide by the pot before your own call goes in. That makes the price look worse than it is and leads to folding too often. Learn this one by heart: a half-pot bet always asks for {answerPct}.",
+  "whatWouldChange": "A bigger bet needs more equity: a pot-sized bet of 10 BB would ask for {potSizedPct}.",
+  "concepts": [
+    "pot odds"
+  ],
+  "confidence": "computed",
+  "assumptions": [
+    "No betting after your call.",
+    "No rake."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "format": "tournament",
+  "id": "bb-defense-008",
+  "unit": 3,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 25,
+      "SB": 7,
+      "BB": 20
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Qs",
+        "8c"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "allin"
+      }
+    ]
+  },
+  "check": {
+    "type": "callPush"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Good price",
+      "fits": true
+    },
+    {
+      "label": "Small blind pushes very wide",
+      "fits": true
+    },
+    {
+      "label": "Queen-eight is a strong hand",
+      "fits": false,
+      "note": "It is only average: {heroEquity} against this range. The price and the wide push make it a call."
+    }
+  ],
+  "explanation": "You call {toCall} to win {pot}, so you need {equityNeeded}. With 7 BB and only you left to beat, the small blind should push about {pushShare} of hands, including many weak ones. Against that range Q8 offsuit has {heroEquity}, and calling gains about {callGain}. In fact you should call with about {callShare} of hands here. Folding because \"all-in means strong\" is the classic leak: with short stacks, all-in often just means the small blind has two cards.",
+  "whatWouldChange": "On the bubble, losing chips would cost you more than winning them gains, and you would fold many of these hands.",
+  "concepts": [
+    "pot odds",
+    "big blind defense",
+    "calling all-ins"
+  ],
+  "confidence": "computed",
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "The small blind can only go all-in or fold.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ]
+}

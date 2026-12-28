@@ -1,0 +1,116 @@
+{
+  "format": "tournament",
+  "id": "push-fold-007",
+  "unit": 4,
+  "level": 3,
+  "hand": {
+    "stage": "bubble",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "CO": 12,
+      "BTN": 25,
+      "SB": 2.5,
+      "BB": 30
+    },
+    "hero": {
+      "position": "CO",
+      "cards": [
+        "Kc",
+        "9h"
+      ]
+    },
+    "events": []
+  },
+  "check": {
+    "type": "push",
+    "payouts": [
+      50,
+      30,
+      20
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "inaccuracy"
+    }
+  ],
+  "confidence": "computed",
+  "question": "Four players left, three are paid (50, 30 and 20 points). What do you do?",
+  "numbers": {
+    "chipGainBB": {
+      "fn": "pushGain",
+      "stacks": [
+        12,
+        25,
+        2.5,
+        30
+      ],
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      },
+      "pusher": 0,
+      "hand": "Kc9h"
+    },
+    "chipSharePct": {
+      "fn": "pushShare",
+      "stacks": [
+        12,
+        25,
+        2.5,
+        30
+      ],
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      },
+      "pusher": 0
+    }
+  },
+  "reasons": [
+    {
+      "label": "A shorter stack may bust first",
+      "fits": true
+    },
+    {
+      "label": "Busting now costs prize money",
+      "fits": true
+    },
+    {
+      "label": "King-nine is too weak to push",
+      "fits": false,
+      "note": "In chips alone it is a good push, worth about {chipGainBB}. It is the prize money that turns it into a fold."
+    }
+  ],
+  "explanation": "In chips alone this is an easy push: it would gain about {chipGainBB}. But this is the bubble, and the small blind has only 2.5 BB. If you fold, that player may well bust first, and then you are paid. If you push and lose to a bigger stack, you go home with nothing. This is ICM pressure: the chips you can lose are worth more than the chips you can win. With prize money counted, your balanced push shrinks from about {chipSharePct} of hands to {pushShare}, and king-nine now loses a little.",
+  "whatWouldChange": "If you were the shortest stack, waiting would no longer help you and you would push this hand.",
+  "concepts": [
+    "push/fold",
+    "bubble",
+    "ICM"
+  ],
+  "assumptions": [
+    "Payouts: 50, 30 and 20 for the first three places.",
+    "Gains with prize money are converted to BB at the average value of a chip.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Big blind pays a 1 BB ante for the table."
+  ]
+}

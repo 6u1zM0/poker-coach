@@ -1,0 +1,103 @@
+{
+  "format": "tournament",
+  "id": "push-fold-002",
+  "unit": 4,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 24,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 10,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Ac",
+        "4d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "confidence": "computed",
+  "reasons": [
+    {
+      "label": "Only two players left",
+      "fits": true
+    },
+    {
+      "label": "An ace is worth a push here",
+      "fits": true
+    },
+    {
+      "label": "I am always ahead with an ace",
+      "fits": false,
+      "note": "Not when called: many calling hands are better aces or pairs. The folds are what make this push profitable."
+    }
+  ],
+  "explanation": "Ten big blinds on the button with an ace: push. Only two players can wake up with a hand, and your ace makes it a little less likely that they hold one. The pot is {pot}, a quarter of your stack, and a good part of the time you win it without a fight. When called you are often behind, but any ace has some equity. Pushing gains about {pushGain} over folding. The balanced range from here is about {pushShare} of hands, so A4 is well inside it.",
+  "whatWouldChange": "In first position, with seven players still to act, A4 offsuit would be a fold.",
+  "concepts": [
+    "push/fold",
+    "fold equity",
+    "position"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ]
+}

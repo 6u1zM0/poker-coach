@@ -1,0 +1,118 @@
+{
+  "format": "tournament",
+  "id": "bb-defense-005",
+  "unit": 3,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 38,
+      "UTG+1": 34,
+      "MP": 19,
+      "HJ": 42,
+      "CO": 22,
+      "BTN": 40,
+      "SB": 33,
+      "BB": 30
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Ks",
+        "7d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "raise",
+        "to": 3
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "SB",
+    "range": "22+,A2s+,K2s+,Q2s+,J5s+,T6s+,96s+,85s+,75s+,64s+,54s,A2o+,K7o+,Q8o+,J8o+,T8o+,98o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "I act last after the flop",
+      "fits": true
+    },
+    {
+      "label": "Small blind raises many hands",
+      "fits": true
+    },
+    {
+      "label": "King-seven is ahead of most raises",
+      "fits": false,
+      "note": "It is about even: {heroEquity}. Position and price make it a clear call."
+    }
+  ],
+  "explanation": "The raise is bigger, so the price is worse: {toCall} to win {pot}, which needs {equityNeeded}. Two things help you. The small blind attacks with a wide range, about {villainRange} of hands, and K7 has {heroEquity} against it. And for once the big blind has position: you act last on every street, so you use your equity well. Folding here gives up far too much. All-in for 30 BB is the opposite error: you risk 28 BB, and mostly better hands will call.",
+  "whatWouldChange": "Against the same raise from UTG you would be out of position facing a strong range, and you should fold.",
+  "concepts": [
+    "pot odds",
+    "big blind defense",
+    "position"
+  ],
+  "confidence": "standard",
+  "assumptions": [
+    "Small blind raising range (estimate): {villainRange} of hands.",
+    "Equity is the all-in figure.",
+    "Big blind pays a 1 BB ante for the table."
+  ]
+}

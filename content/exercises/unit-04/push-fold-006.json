@@ -1,0 +1,106 @@
+{
+  "format": "tournament",
+  "id": "push-fold-006",
+  "unit": 4,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 25,
+      "SB": 12,
+      "BB": 14
+    },
+    "hero": {
+      "position": "SB",
+      "cards": [
+        "Tc",
+        "7s"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "confidence": "computed",
+  "reasons": [
+    {
+      "label": "It is close, but folds make it pay",
+      "fits": true
+    },
+    {
+      "label": "Only the big blind is left",
+      "fits": true
+    },
+    {
+      "label": "Ten-seven plays great when called",
+      "fits": false,
+      "note": "It does poorly when called. It is a push only because the big blind folds often."
+    }
+  ],
+  "explanation": "This one is close, and that is the lesson. At 12 BB from the small blind, the balanced range is about {pushShare} of hands, and ten-seven offsuit sits right at its edge. Pushing gains only about {pushGain} compared with folding, so both choices are fine and you should not lose sleep over it. What decides close spots is the opponent. If the big blind folds too much, push without hesitation. If they call with any king or queen, fold and wait for a hand that does better when called.",
+  "whatWouldChange": "With 8 BB instead of 12 BB, the push would be clearer, because you risk less to win the same pot.",
+  "concepts": [
+    "push/fold",
+    "fold equity",
+    "blind versus blind"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "format": "tournament",
+  "id": "bb-defense-003",
+  "unit": 3,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 32,
+      "UTG+1": 34,
+      "MP": 19,
+      "HJ": 42,
+      "CO": 22,
+      "BTN": 40,
+      "SB": 30,
+      "BB": 28
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "7d",
+        "2c"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BTN",
+    "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Hard to play after the flop",
+      "fits": true
+    },
+    {
+      "label": "Weakest kind of hand",
+      "fits": true
+    },
+    {
+      "label": "The price is bad",
+      "fits": false,
+      "note": "The price is excellent: only {equityNeeded}. The problem is that this hand rarely gets to use its equity."
+    }
+  ],
+  "explanation": "The price is great: {toCall} to win {pot}, so {equityNeeded} on paper. And 72 offsuit has {heroEquity} against the button’s range if all five cards come down for free. So why fold? Because they do not come for free. You act first, you almost never flop a hand you like, and you must fold to most bets. You will only collect a part of that raw equity. Defending the big blind widely is right, but the very worst offsuit hands still go in the muck.",
+  "whatWouldChange": "Make it 7♦ 2♦ and the decision gets close: suited cards collect more of their equity.",
+  "concepts": [
+    "big blind defense",
+    "equity realisation",
+    "position"
+  ],
+  "confidence": "standard",
+  "assumptions": [
+    "Button raising range (estimate): {villainRange} of hands.",
+    "How much equity you realise is a judgement, not a calculation.",
+    "Big blind pays a 1 BB ante for the table."
+  ]
+}

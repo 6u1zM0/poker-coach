@@ -1,0 +1,119 @@
+{
+  "format": "tournament",
+  "id": "bb-defense-004",
+  "unit": 3,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 38,
+      "UTG+1": 34,
+      "MP": 19,
+      "HJ": 42,
+      "CO": 22,
+      "BTN": 40,
+      "SB": 30,
+      "BB": 35
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Jc",
+        "9c"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "raise",
+        "to": 2
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "UTG",
+    "range": "44+,A3s+,K9s+,Q9s+,J9s+,T9s,98s,ATo+,KJo+"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 7
+      },
+      "verdict": "inaccuracy"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Good price",
+      "fits": true
+    },
+    {
+      "label": "UTG is probably bluffing",
+      "fits": false,
+      "note": "UTG has a strong range. You call because of the price, with a hand that can make strong draws."
+    },
+    {
+      "label": "Plays well after the flop",
+      "fits": true
+    }
+  ],
+  "explanation": "UTG raises a strong range, about {villainRange} of hands, so respect is right. But respect does not mean folding everything. You call {toCall} to win {pot} and need {equityNeeded}. J9 suited still has {heroEquity} against that strong range, and it can make straights and flushes that win big pots. Call, then be honest after the flop: do not pay off with one weak pair. A raise to 7 BB is an inaccuracy, because UTG has too many strong hands that continue.",
+  "whatWouldChange": "With J9 offsuit it becomes close, and with J6 offsuit you should fold against UTG.",
+  "concepts": [
+    "pot odds",
+    "big blind defense",
+    "position"
+  ],
+  "confidence": "standard",
+  "assumptions": [
+    "UTG raising range (estimate): {villainRange} of hands.",
+    "Equity is the all-in figure; you realise less of it out of position.",
+    "Big blind pays a 1 BB ante for the table."
+  ]
+}

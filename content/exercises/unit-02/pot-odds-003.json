@@ -1,0 +1,145 @@
+{
+  "format": "tournament",
+  "id": "pot-odds-003",
+  "unit": 2,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 34,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 30,
+      "SB": 25,
+      "BB": 9
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Qh",
+        "Jh"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Th",
+          "7h",
+          "3c"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 2
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "2s"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "allin"
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "BB",
+    "range": "KT,QT,JTs,T9s,T8s,T7s,77,33,87s,A7s"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Good price",
+      "fits": true
+    },
+    {
+      "label": "Many outs",
+      "fits": true
+    },
+    {
+      "label": "They are bluffing",
+      "fits": false,
+      "note": "You do not need a bluff. Even against real hands you have {heroEquity} and need only {equityNeeded}."
+    }
+  ],
+  "explanation": "You call {toCall} to win {pot}, so you need only {equityNeeded}. The big blind probably has a pair of tens, a pair of sevens or better. Your nine hearts all look good, and a queen or jack often gives you the best pair too. Against that range you win {heroEquity} of the time, so calling gains about {callGain}. You will still lose more often than you win, and that is fine: the pot pays you enough for the times you hit. Folding because you \"only have a draw\" would be the expensive choice.",
+  "whatWouldChange": "With a weaker draw, such as a gutshot with four outs, the same price would not be enough.",
+  "concepts": [
+    "pot odds",
+    "draws",
+    "outs"
+  ],
+  "confidence": "computed",
+  "assumptions": [
+    "Big blind range (estimate): KT, QT, JTs, T9s, T8s, T7s, 77, 33, 87s, A7s.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ]
+}

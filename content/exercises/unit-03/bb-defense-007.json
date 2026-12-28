@@ -1,0 +1,125 @@
+{
+  "format": "tournament",
+  "id": "bb-defense-007",
+  "unit": 3,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 38,
+      "UTG+1": 34,
+      "MP": 19,
+      "HJ": 42,
+      "CO": 22,
+      "BTN": 40,
+      "SB": 30,
+      "BB": 35
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Kc",
+        "8d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "raise",
+        "to": 4
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "UTG",
+    "range": "44+,A3s+,K9s+,Q9s+,J9s+,T9s,98s,ATo+,KJo+"
+  },
+  "numbers": {
+    "smallRaisePct": {
+      "fn": "price",
+      "pot": 4.5,
+      "call": 1
+    }
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Price is too high",
+      "fits": true
+    },
+    {
+      "label": "Strong range, bad position",
+      "fits": true
+    },
+    {
+      "label": "Always fold to UTG",
+      "fits": false,
+      "note": "Too strict. Against a raise to 2 BB you would need only {smallRaisePct} and could defend many hands."
+    }
+  ],
+  "explanation": "This time the fold is right, and it is worth seeing why. The raise is 4 BB, so you pay {toCall} to win {pot} and need {equityNeeded}. K8 offsuit has {heroEquity} against UTG’s range if you always see five cards. That looks just enough, but you will not: you are out of position, and when you do hit a king you often face a better king. Real results fall below the raw number. Against a 2 BB raise the price would be {smallRaisePct}, a completely different question.",
+  "whatWouldChange": "Against a 2 BB raise from the button, K8 offsuit would be an easy call.",
+  "concepts": [
+    "pot odds",
+    "big blind defense",
+    "domination"
+  ],
+  "confidence": "standard",
+  "assumptions": [
+    "UTG raising range (estimate): {villainRange} of hands. Players who raise bigger are often even stronger.",
+    "How much equity you realise is a judgement, not a calculation.",
+    "Big blind pays a 1 BB ante for the table."
+  ]
+}

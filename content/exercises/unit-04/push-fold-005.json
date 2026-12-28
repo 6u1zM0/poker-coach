@@ -1,0 +1,106 @@
+{
+  "format": "tournament",
+  "id": "push-fold-005",
+  "unit": 4,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 25,
+      "SB": 12,
+      "BB": 14
+    },
+    "hero": {
+      "position": "SB",
+      "cards": [
+        "Jd",
+        "7d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "confidence": "computed",
+  "reasons": [
+    {
+      "label": "Only the big blind is left",
+      "fits": true
+    },
+    {
+      "label": "Suited cards do fine when called",
+      "fits": true
+    },
+    {
+      "label": "Jack-high must be a bluff that never wins",
+      "fits": false,
+      "note": "It wins more than you think when called, thanks to straights, flushes and live cards."
+    }
+  ],
+  "explanation": "Jack-seven suited looks like nothing, yet folding costs about {loss}. Look at the prize: a pot of {pot}, thanks to the big blind ante, with one player to beat. The big blind should call with about {callShare} of hands and folds the rest. When you are called, suited cards still win a decent share, because they can make flushes and straights. At 12 BB from the small blind the balanced range is about {pushShare} of hands. Many cautious players push far too few hands from this seat.",
+  "whatWouldChange": "Against a big blind who calls almost any two cards, you would push fewer weak hands like this one.",
+  "concepts": [
+    "push/fold",
+    "fold equity",
+    "blind versus blind"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ]
+}

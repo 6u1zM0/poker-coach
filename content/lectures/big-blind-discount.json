@@ -1,0 +1,93 @@
+{
+  "id": "big-blind-discount",
+  "title": "The big blind gets a discount",
+  "unit": 3,
+  "concepts": [
+    "pot odds",
+    "big blind defense",
+    "position"
+  ],
+  "numbers": {
+    "twoPct": {
+      "fn": "price",
+      "pot": 4.5,
+      "call": 1
+    },
+    "threePct": {
+      "fn": "price",
+      "pot": 5.5,
+      "call": 2
+    },
+    "fourPct": {
+      "fn": "price",
+      "pot": 6.5,
+      "call": 3
+    },
+    "btnPct": {
+      "fn": "share",
+      "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o"
+    },
+    "utgPct": {
+      "fn": "share",
+      "range": "44+,A3s+,K9s+,Q9s+,J9s+,T9s,98s,ATo+,KJo+"
+    },
+    "handBtnPct": {
+      "fn": "equity",
+      "hand": "QcTc",
+      "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o"
+    },
+    "handUtgPct": {
+      "fn": "equity",
+      "hand": "QcTc",
+      "range": "44+,A3s+,K9s+,Q9s+,J9s+,T9s,98s,ATo+,KJo+"
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "When someone raises and you are in the big blind, you hold a ticket that is already partly paid. Your blind is in the pot, and in many tournaments your ante is too. Those chips are no longer yours, whether you fold or not. The only question is the price of continuing."
+    },
+    {
+      "type": "text",
+      "text": "That price has a simple formula: what you must call, divided by the final pot including your call. Compare it with your equity. If you expect to win more often than the price, folding costs you chips."
+    },
+    {
+      "type": "example",
+      "text": "Blinds 0.5 and 1 BB, with a 1 BB ante. The button raises to 2 BB and the small blind folds. The pot is 2 + 0.5 + 1 + 1 = 4.5 BB, and you must call 1 BB. The final pot would be 5.5 BB, so you need 1 ÷ 5.5 = {twoPct}. Now change only the raise. If it is 3 BB, you need {threePct}. If it is 4 BB, you need {fourPct}. Your cards did not change, but the right answer might."
+    },
+    {
+      "type": "text",
+      "text": "The second question is who raised. In our examples the button raises about {btnPct} of hands and UTG about {utgPct}. Queen-ten suited has {handBtnPct} equity against the first range and {handUtgPct} against the second. That is a real difference, but look again: even against UTG, it is far above the price of a small raise."
+    },
+    {
+      "type": "text",
+      "text": "So why not call with everything? Because equity on paper is not equity in your pocket. You act first after the flop, you miss most boards, and you must fold to many bets. Suited and connected cards keep more of their equity, because they flop draws. Hands like 72 or J3 offsuit keep little of it, so they still go in the muck."
+    },
+    {
+      "type": "text",
+      "text": "A good habit: before you look at your cards, look at the raise size and the seat. A small raise from a late seat means you should expect to play many hands. A big raise from an early seat means you should expect to fold most of them."
+    },
+    {
+      "type": "takeaway",
+      "text": "Price first, position second, cards third. Against a small raise from a late seat, you need a reason to fold, not a reason to call."
+    }
+  ],
+  "check": {
+    "question": "The button raises to 2 BB, there is a 1 BB ante, and the small blind folds. How much equity do you need to call?",
+    "options": [
+      {
+        "label": "About {twoPct}",
+        "correct": true
+      },
+      {
+        "label": "About {threePct}",
+        "correct": false
+      },
+      {
+        "label": "About {fourPct}",
+        "correct": false
+      }
+    ],
+    "explanation": "You pay 1 BB for a final pot of 5.5 BB: {twoPct}. The higher figures are the prices of a raise to 3 BB and to 4 BB."
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "format": "tournament",
+  "id": "pot-odds-004",
+  "unit": 2,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 34,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 40,
+      "SB": 25,
+      "BB": 18
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Ah",
+        "Qh"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Kh",
+          "8h",
+          "3c"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 2
+      },
+      {
+        "seat": "BB",
+        "type": "allin"
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "BB",
+    "range": "KQ,KJ,KT,K9s,88,33"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Enough equity for the price",
+      "fits": true
+    },
+    {
+      "label": "Ace-high may be best now",
+      "fits": false,
+      "note": "Rarely. Against hands that move all-in here you are usually behind. You call because of your outs and the price."
+    },
+    {
+      "label": "I already put chips in",
+      "fits": false,
+      "note": "Chips already in the pot are not yours any more. Only the price from now on counts: {toCall} to win {pot}."
+    }
+  ],
+  "explanation": "You call {toCall} to win {pot}, so you need {equityNeeded}. Two cards are still to come, which makes a flush draw about twice as strong as on the turn. Any heart gives you the best possible flush, and an ace often wins as well. Even if the big blind never bluffs and always has a king or a set, you have {heroEquity}. Calling gains about {callGain}. Notice the contrast with the turn: the same draw against the same kind of bet can be a call on the flop and a fold one card later.",
+  "whatWouldChange": "On the turn, with one card to come, your equity would drop sharply and this price would no longer be enough.",
+  "concepts": [
+    "pot odds",
+    "draws",
+    "equity"
+  ],
+  "confidence": "computed",
+  "assumptions": [
+    "Big blind range (estimate, no bluffs): KQ, KJ, KT, K9s, 88, 33.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ]
+}

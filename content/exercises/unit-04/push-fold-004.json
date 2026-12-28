@@ -1,0 +1,99 @@
+{
+  "format": "tournament",
+  "id": "push-fold-004",
+  "unit": 4,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 12,
+      "BTN": 25,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "CO",
+      "cards": [
+        "3s",
+        "3c"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "confidence": "computed",
+  "reasons": [
+    {
+      "label": "A pair with fold equity",
+      "fits": true
+    },
+    {
+      "label": "They fold often enough",
+      "fits": true
+    },
+    {
+      "label": "Threes are ahead when called",
+      "fits": false,
+      "note": "Usually it is close to a coin flip at best, and sometimes a bigger pair. Folds bring most of the profit."
+    }
+  ],
+  "explanation": "Small pairs love fold equity. With 12 BB in the cutoff, three players are left to act, and about half the time they all fold, which gives you the {pot} in the middle. When someone calls, you are often in a coin flip against two higher cards. Put together, pushing gains about {pushGain} over folding. The balanced range is about {pushShare} of hands and it includes every pair. A small raise is awkward with threes, because almost every flop brings cards you do not like.",
+  "whatWouldChange": "With 40 BB you would make a small raise instead, because all-in would risk too much for the same pot.",
+  "concepts": [
+    "push/fold",
+    "fold equity",
+    "small pairs"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ]
+}

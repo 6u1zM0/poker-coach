@@ -1,0 +1,106 @@
+{
+  "format": "tournament",
+  "id": "push-fold-001",
+  "unit": 4,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 30,
+      "UTG+1": 22,
+      "MP": 45,
+      "HJ": 18,
+      "CO": 26,
+      "BTN": 35,
+      "SB": 8,
+      "BB": 28
+    },
+    "hero": {
+      "position": "SB",
+      "cards": [
+        "Kh",
+        "5c"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "confidence": "computed",
+  "reasons": [
+    {
+      "label": "Only one player left to beat",
+      "fits": true
+    },
+    {
+      "label": "Folds plus some equity",
+      "fits": true
+    },
+    {
+      "label": "King-five is a strong hand",
+      "fits": false,
+      "note": "It is weak when called. The push works because the big blind still folds more than a third of the time and the pot is worth stealing."
+    }
+  ],
+  "explanation": "With 8 BB and only the big blind left, you do not need a good hand. You need folds and a little equity. The blinds and antes make a pot of {pot}. The big blind should call with about {callShare} of hands, so more than a third of the time you win that pot at once, and when you are called your king still wins a fair share. Pushing gains about {pushGain} compared with folding, and at this depth you should push about {pushShare} of hands. Waiting for a better hand costs more than it saves, because the blinds keep eating your stack.",
+  "whatWouldChange": "With several players still to act, K5 offsuit would be a clear fold.",
+  "concepts": [
+    "push/fold",
+    "fold equity",
+    "blind versus blind"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ]
+}

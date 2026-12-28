@@ -1,0 +1,261 @@
+[
+  {
+    "term": "all-in",
+    "aliases": [
+      "push",
+      "pushes",
+      "pushed",
+      "pushing",
+      "shove",
+      "shoves",
+      "shoving"
+    ],
+    "definition": "Betting every chip you have left. You cannot lose more than your stack, and you can still win the pot."
+  },
+  {
+    "term": "ante",
+    "aliases": [
+      "antes",
+      "big blind ante"
+    ],
+    "definition": "A small forced bet paid before the cards are dealt, on top of the blinds. Often the big blind pays it for the whole table."
+  },
+  {
+    "term": "balanced",
+    "definition": "A strategy that opponents cannot exploit, even if they know it. It is a safe starting point before you adjust to a real person."
+  },
+  {
+    "term": "BB",
+    "definition": "The big blind, used as a unit: a stack of 20 BB is worth twenty big blinds. It is also the name of the seat that pays it."
+  },
+  {
+    "term": "big blind",
+    "definition": "The larger forced bet, and the seat that pays it. This player acts last before the flop."
+  },
+  {
+    "term": "blinds",
+    "aliases": [
+      "blind"
+    ],
+    "definition": "The two forced bets that start every hand, paid by the two players left of the button."
+  },
+  {
+    "term": "board",
+    "aliases": [
+      "boards"
+    ],
+    "definition": "The shared cards in the middle of the table that everyone can use."
+  },
+  {
+    "term": "bluff",
+    "aliases": [
+      "bluffs",
+      "bluffing"
+    ],
+    "definition": "A bet with a weak hand, hoping that better hands fold."
+  },
+  {
+    "term": "bubble",
+    "definition": "The moment just before the prizes start. The next player out wins nothing, so losing chips hurts more than usual."
+  },
+  {
+    "term": "bust",
+    "aliases": [
+      "busts",
+      "busting"
+    ],
+    "definition": "To lose your last chips and leave the tournament."
+  },
+  {
+    "term": "button",
+    "aliases": [
+      "BTN"
+    ],
+    "definition": "The dealer seat, shown by a D. It acts last after the flop, which makes it the best seat."
+  },
+  {
+    "term": "coin flip",
+    "aliases": [
+      "coin flips"
+    ],
+    "definition": "An all-in where both hands have close to an even chance, such as a small pair against two higher cards."
+  },
+  {
+    "term": "cutoff",
+    "aliases": [
+      "CO"
+    ],
+    "definition": "The seat just before the button. It is a late position, good for raising many hands."
+  },
+  {
+    "term": "defend",
+    "aliases": [
+      "defending"
+    ],
+    "definition": "To call or re-raise from the big blind instead of folding to a raise."
+  },
+  {
+    "term": "draw",
+    "aliases": [
+      "draws",
+      "flush draw",
+      "flush draws"
+    ],
+    "definition": "A hand that is not made yet but can become strong with the right card, such as four hearts looking for a fifth."
+  },
+  {
+    "term": "equity",
+    "definition": "Your average share of the pot if all the cards were dealt with no more betting. It is close to your chance of winning."
+  },
+  {
+    "term": "flop",
+    "aliases": [
+      "flops"
+    ],
+    "definition": "The first three shared cards, dealt together. Another round of betting follows."
+  },
+  {
+    "term": "fold equity",
+    "definition": "The value you gain because opponents may fold to your bet. You can win without the best hand."
+  },
+  {
+    "term": "gutshot",
+    "definition": "A straight draw that needs one exact rank in the middle. It has four outs."
+  },
+  {
+    "term": "hijack",
+    "aliases": [
+      "HJ"
+    ],
+    "definition": "The seat two places before the button, just before the cutoff."
+  },
+  {
+    "term": "ICM",
+    "aliases": [
+      "ICM pressure"
+    ],
+    "definition": "Independent Chip Model: a way to convert tournament chips into prize money. It shows why the chips you lose are worth more than the chips you win."
+  },
+  {
+    "term": "live cards",
+    "aliases": [
+      "live"
+    ],
+    "definition": "Cards your opponent does not share, so pairing them gives you a real chance to win."
+  },
+  {
+    "term": "middle position",
+    "aliases": [
+      "MP"
+    ],
+    "definition": "A seat between the early and late positions."
+  },
+  {
+    "term": "muck",
+    "definition": "The pile of folded cards. To muck a hand is to throw it away."
+  },
+  {
+    "term": "offsuit",
+    "definition": "Two starting cards of different suits. They win a little less often than the same cards suited."
+  },
+  {
+    "term": "open",
+    "aliases": [
+      "opens"
+    ],
+    "definition": "To be the first player to raise in a hand."
+  },
+  {
+    "term": "outs",
+    "aliases": [
+      "out"
+    ],
+    "definition": "The unseen cards that would improve you to what is probably the best hand."
+  },
+  {
+    "term": "out of position",
+    "definition": "Acting before your opponent after the flop. You decide with less information, so the hand is harder to play."
+  },
+  {
+    "term": "overcard",
+    "aliases": [
+      "overcards"
+    ],
+    "definition": "A card higher than your pair, or higher than every card on the board."
+  },
+  {
+    "term": "position",
+    "definition": "Where you sit relative to the button. Acting later is an advantage because you see what others do first."
+  },
+  {
+    "term": "pot odds",
+    "definition": "The price of a call compared with the pot you can win. It tells you how much equity you need."
+  },
+  {
+    "term": "price",
+    "definition": "What you must pay to continue compared with the final pot. A good price means you need little equity."
+  },
+  {
+    "term": "range",
+    "aliases": [
+      "ranges"
+    ],
+    "definition": "All the hands a player could have in this situation, not just one guess."
+  },
+  {
+    "term": "raw equity",
+    "definition": "Your equity if every card were dealt for free. In real play you collect less when you must fold along the way."
+  },
+  {
+    "term": "set",
+    "aliases": [
+      "sets"
+    ],
+    "definition": "Three of a kind made with a pocket pair and one card from the board."
+  },
+  {
+    "term": "showdown",
+    "definition": "The end of a hand, when the remaining players show their cards."
+  },
+  {
+    "term": "small blind",
+    "aliases": [
+      "SB"
+    ],
+    "definition": "The smaller forced bet, and the seat that pays it. It acts first after the flop."
+  },
+  {
+    "term": "stack",
+    "aliases": [
+      "stacks"
+    ],
+    "definition": "All the chips you have in front of you. In tournaments it is best counted in big blinds."
+  },
+  {
+    "term": "street",
+    "aliases": [
+      "streets"
+    ],
+    "definition": "One round of betting: before the flop, on the flop, on the turn or on the river."
+  },
+  {
+    "term": "suited",
+    "definition": "Two starting cards of the same suit, which can make a flush more easily."
+  },
+  {
+    "term": "top pair",
+    "definition": "A pair made with the highest card on the board."
+  },
+  {
+    "term": "turn",
+    "definition": "The fourth shared card, dealt after the flop betting."
+  },
+  {
+    "term": "UTG",
+    "definition": "Under the gun: the first player to act before the flop. It needs the strongest hands because everyone else is still to act."
+  },
+  {
+    "term": "UTG+1",
+    "definition": "The seat just after UTG. It is still an early position, so play strong hands."
+  }
+]

@@ -1,0 +1,118 @@
+{
+  "format": "tournament",
+  "id": "bb-defense-002",
+  "unit": 3,
+  "level": 1,
+  "hand": {
+    "stage": "early",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 52,
+      "UTG+1": 44,
+      "MP": 38,
+      "HJ": 61,
+      "CO": 47,
+      "BTN": 33,
+      "SB": 55,
+      "BB": 40
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "8h",
+        "6h"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "CO",
+    "range": "22+,A2s+,K6s+,Q8s+,J8s+,T8s+,97s+,87s,76s,A7o+,KTo+,QTo+,JTo"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Good price",
+      "fits": true
+    },
+    {
+      "label": "Can make straights and flushes",
+      "fits": true
+    },
+    {
+      "label": "Eight-high must fold",
+      "fits": false,
+      "note": "High cards are not everything. At this price you need {equityNeeded}, and this hand has {heroEquity} against the raiser’s range."
+    }
+  ],
+  "explanation": "The antes make the pot {pot} and you call {toCall}, so you need {equityNeeded}. Suited cards close together have {heroEquity} against a cutoff range of about {villainRange}, more than most people expect. They also play well after the flop: you often flop a draw or a pair, and it is easy to let go when you miss. Folding is too tight. Going all-in for 40 BB is far too much risk to win a small pot: better hands call and worse ones fold.",
+  "whatWouldChange": "If the cutoff raised to 4 BB, the price would be much worse and this hand would become a fold.",
+  "concepts": [
+    "pot odds",
+    "big blind defense",
+    "suited connectors"
+  ],
+  "confidence": "standard",
+  "assumptions": [
+    "Cutoff raising range (estimate): {villainRange} of hands.",
+    "Every player pays a 0.125 BB ante.",
+    "Equity is the all-in figure; you realise less of it out of position."
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "format": "tournament",
+  "id": "push-fold-003",
+  "unit": 4,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 10,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 25,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "UTG",
+      "cards": [
+        "Ks",
+        "8d"
+      ]
+    },
+    "events": []
+  },
+  "check": {
+    "type": "push"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "confidence": "computed",
+  "reasons": [
+    {
+      "label": "Too many players behind me",
+      "fits": true
+    },
+    {
+      "label": "10 BB is enough to wait for aces",
+      "fits": false,
+      "note": "You cannot wait for aces: that would cost you too many blinds. You fold because this hand from this seat is not good enough."
+    },
+    {
+      "label": "Hand too weak from this seat",
+      "fits": true
+    }
+  ],
+  "explanation": "K8 offsuit is a fine push from the small blind, but not here. Seven players still have to act, and each one can wake up with a real hand. From first position with 10 BB, the balanced range is only about {pushShare} of hands: pairs, good aces and strong suited cards. When you are called, K8 is usually behind a better king or an ace. Pushing loses about {loss} compared with folding. You still have time: the big blind is about to reach you, but better seats follow.",
+  "whatWouldChange": "On the button, with only two players behind you, the same hand and stack would be a push.",
+  "concepts": [
+    "push/fold",
+    "position"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ]
+}

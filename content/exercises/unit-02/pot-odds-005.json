@@ -1,0 +1,111 @@
+{
+  "format": "tournament",
+  "id": "pot-odds-005",
+  "unit": 2,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 4,
+      "UTG+1": 34,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 30,
+      "SB": 25,
+      "BB": 24
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Js",
+        "Ts"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "allin"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "UTG",
+    "range": "88+,ATs+,KQs,AJo+"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Good price",
+      "fits": true
+    },
+    {
+      "label": "Jack-ten is ahead",
+      "fits": false,
+      "note": "Against this tight range you are behind: {heroEquity}. The price makes it a call, not the strength of your hand."
+    },
+    {
+      "label": "Live cards",
+      "fits": true
+    }
+  ],
+  "explanation": "You pay {toCall} to win {pot}, so you need {equityNeeded}. The raiser is tight here: about {villainRange} of hands, all big pairs and big aces. It feels like a fold, because you are never far ahead. But jack-ten suited still wins {heroEquity} of the time, because it makes straights and flushes and its cards are often live. The call gains about {callGain}. That is small, so folding is only an inaccuracy. These small gains, repeated every time you are the big blind, add up.",
+  "whatWouldChange": "With a hand like J5 offsuit, or if the all-in were 8 BB instead of 4 BB, you would fold.",
+  "concepts": [
+    "pot odds",
+    "big blind defense",
+    "calling all-ins"
+  ],
+  "confidence": "computed",
+  "assumptions": [
+    "UTG all-in range (estimate, tight): 88+, ATs+, KQs, AJo+.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ]
+}

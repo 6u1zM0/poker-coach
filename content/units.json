@@ -1,0 +1,77 @@
+[
+  {
+    "id": 1,
+    "title": "Positions and opening ranges",
+    "summary": "Which hands to raise first, from which seat"
+  },
+  {
+    "id": 2,
+    "title": "Pot odds and equity",
+    "summary": "The price of a call, and your chance of winning"
+  },
+  {
+    "id": 3,
+    "title": "Defending the big blind",
+    "summary": "When the discount makes a call right"
+  },
+  {
+    "id": 4,
+    "title": "Push/fold with 15 BB or fewer",
+    "summary": "All-in or fold, seat by seat"
+  },
+  {
+    "id": 5,
+    "title": "Calling all-ins and re-shoving",
+    "summary": "Who to believe, and when to push back"
+  },
+  {
+    "id": 6,
+    "title": "3-betting and facing 3-bets",
+    "summary": "Re-raising with a plan"
+  },
+  {
+    "id": 7,
+    "title": "Continuation bets and board texture",
+    "summary": "Which flops to bet, and how much"
+  },
+  {
+    "id": 8,
+    "title": "Turn and river",
+    "summary": "Value bets, bluffs and bluff-catching"
+  },
+  {
+    "id": 9,
+    "title": "Stack depth",
+    "summary": "100, 40, 25 and 12 BB play differently"
+  },
+  {
+    "id": 10,
+    "title": "The bubble and ICM",
+    "summary": "When chips are not cash"
+  },
+  {
+    "id": 11,
+    "title": "Final table and pay jumps",
+    "summary": "Playing for the next prize"
+  },
+  {
+    "id": 12,
+    "title": "Bounty tournaments",
+    "summary": "What a knockout is worth"
+  },
+  {
+    "id": 13,
+    "title": "Exploiting low-stakes players",
+    "summary": "Adjusting to common mistakes"
+  },
+  {
+    "id": 14,
+    "title": "Bankroll, variance and tilt",
+    "summary": "Staying in the game"
+  },
+  {
+    "id": 15,
+    "title": "Cash games",
+    "summary": "100 BB stacks, rake, and no ICM"
+  }
+]
