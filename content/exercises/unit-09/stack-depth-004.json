@@ -1,0 +1,103 @@
+{
+  "format": "tournament",
+  "id": "stack-depth-004",
+  "unit": 9,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 25,
+      "BTN": 35,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "CO",
+      "cards": [
+        "Ks",
+        "9s"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "open"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 2
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "25 BB is enough for a small raise",
+      "fits": true
+    },
+    {
+      "label": "All-in avoids difficult decisions",
+      "fits": false,
+      "note": "It risks 25 BB to win 2.5. Better hands call, and you rarely needed to take that risk."
+    },
+    {
+      "label": "I can still fold to a re-raise",
+      "fits": true
+    }
+  ],
+  "explanation": "At 25 BB you are not deep, but you are not short either. King-nine suited is a normal cutoff raise, part of about {openShare} of hands. Keep the raise small, 2 BB, because your opponents’ stacks will often move all-in and you want to lose little when you fold. Going all-in for 25 BB to win {pot} is a clear mistake: only hands that beat you will call. Between roughly 15 and 30 BB, the small raise with a plan for a re-shove is your main weapon.",
+  "whatWouldChange": "With 10 BB you would go all-in with this hand instead.",
+  "concepts": [
+    "stack depth",
+    "opening ranges"
+  ],
+  "assumptions": [
+    "The answer follows the app’s opening chart: a common tight-aggressive standard, not a calculation.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

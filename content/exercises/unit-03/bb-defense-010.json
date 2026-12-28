@@ -1,0 +1,77 @@
+{
+  "format": "tournament",
+  "id": "bb-defense-010",
+  "unit": 3,
+  "level": 1,
+  "question": "Table talk. The ante is 1 BB, paid by the big blind. The button raises to 2 BB and the small blind folds. How much equity does the big blind need to call?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "price",
+      "pot": 4.5,
+      "call": 1
+    },
+    "values": [
+      0.1,
+      0.18,
+      0.33,
+      0.5
+    ]
+  },
+  "numbers": {
+    "noAntePct": {
+      "fn": "price",
+      "pot": 3.5,
+      "call": 1
+    },
+    "bigPct": {
+      "fn": "price",
+      "pot": 5.5,
+      "call": 2
+    }
+  },
+  "options": [
+    {
+      "label": "10%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "18%",
+      "verdict": "best"
+    },
+    {
+      "label": "33%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "50%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "I pay 1 BB for a final pot of 5.5 BB",
+      "fits": true
+    },
+    {
+      "label": "I must match 2 BB, so I pay 2 BB",
+      "fits": false,
+      "note": "Your blind already counts as 1 BB of it. Only 1 BB more is needed."
+    },
+    {
+      "label": "The ante improves my price",
+      "fits": true
+    }
+  ],
+  "explanation": "Count the pot: 2 BB from the button, 0.5 BB from the small blind, your own 1 BB blind and the 1 BB ante. That makes 4.5 BB. You add 1 BB, so the final pot is 5.5 BB and you need {answerPct}. Without the ante it would be {noAntePct}. Against a raise to 3 BB it would be {bigPct}. You also need some extra, because you act first after the flop. Even so, most hands beat this price against a wide raise. That is why folding too much here is expensive.",
+  "whatWouldChange": "A bigger raise or no ante makes the price worse, so you defend fewer hands.",
+  "concepts": [
+    "big blind defense",
+    "pot odds"
+  ],
+  "assumptions": [
+    "No betting after your call.",
+    "Blinds 0.5 and 1 BB, ante 1 BB."
+  ],
+  "confidence": "computed"
+}

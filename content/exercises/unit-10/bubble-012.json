@@ -1,0 +1,96 @@
+{
+  "format": "tournament",
+  "id": "bubble-012",
+  "unit": 10,
+  "level": 2,
+  "hand": {
+    "stage": "bubble",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "CO": 3,
+      "BTN": 35,
+      "SB": 12,
+      "BB": 15
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Jc",
+        "Jd"
+      ]
+    },
+    "events": [
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "allin"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "callPush",
+    "payouts": [
+      50,
+      30,
+      20
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Strong enough even with prize money counted",
+      "fits": true
+    },
+    {
+      "label": "On the bubble I fold everything but aces",
+      "fits": false,
+      "note": "Then the big stack takes your chips every round. Your best hands must still call."
+    },
+    {
+      "label": "The button pushes nearly every hand",
+      "fits": true
+    }
+  ],
+  "explanation": "Folding tight does not mean folding everything. The button can push almost any hand here, and jacks win {heroEquity} of the time against that. Even with the short stack about to bust, calling gains about {callGain} in prize-money terms. But notice how narrow the calling range is: only about {callShare} of hands. Ace-queen is not in it, although it would be a very easy call at any other time. Know your few calling hands in advance, so that you neither panic nor get stubborn when the moment comes.",
+  "whatWouldChange": "With ace-queen or nines instead of jacks, you would fold here.",
+  "concepts": [
+    "bubble",
+    "ICM",
+    "calling all-ins"
+  ],
+  "assumptions": [
+    "4 players left, 3 are paid.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Prizes: 50, 30, 20 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

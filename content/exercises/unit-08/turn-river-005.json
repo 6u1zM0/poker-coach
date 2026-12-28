@@ -1,0 +1,176 @@
+{
+  "format": "tournament",
+  "id": "turn-river-005",
+  "unit": 8,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 45,
+      "MP": 38,
+      "HJ": 50,
+      "CO": 42,
+      "BTN": 40,
+      "SB": 36,
+      "BB": 44
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Qs",
+        "Js"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Ts",
+          "9s",
+          "4d"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 3
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "2h"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 7
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "3c"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      }
+    ]
+  },
+  "check": {
+    "type": "riverBet",
+    "villain": "BB",
+    "range": "ATs,KTs,JTs,T8s,T7s,A9s,K9s,98s,97s,87s,86s,76s,A4s",
+    "combos": [
+      "Ks8s",
+      "Ks7s",
+      "As8s",
+      "As7s"
+    ],
+    "calls": [
+      {
+        "range": "ATs,KTs,JTs,T8s,T7s"
+      }
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "check"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 14
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Queen-high almost never wins a showdown",
+      "fits": true
+    },
+    {
+      "label": "Nines and missed draws will fold",
+      "fits": true
+    },
+    {
+      "label": "The draw missed, so give up",
+      "fits": false,
+      "note": "This is exactly the kind of hand to bluff with: it cannot win any other way."
+    }
+  ],
+  "explanation": "Your big draw missed, and queen-high wins a showdown only {heroEquity} of the time. Checking is worth about {checkValue}. A bet of 14 BB tells the same story as your earlier bets: a strong hand. By our estimate they call with their tens, {callShare} of their range, and fold nines, fours and missed draws. That makes the bluff worth about {betValue}. Good bluffs come from hands with no other way to win. Hands with a small pair prefer a cheap showdown.",
+  "whatWouldChange": "Against a player who calls any pair on the river, this bluff burns money. Check and give up.",
+  "concepts": [
+    "river",
+    "bluffing",
+    "fold equity"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): ATs, KTs, JTs, T8s, T7s, A9s, K9s, 98s, 97s, 87s, 86s, 76s, A4s, plus K♠8♠, K♠7♠, A♠8♠, A♠7♠.",
+    "They call your bet with ATs, KTs, JTs, T8s, T7s, and never raise (estimate).",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

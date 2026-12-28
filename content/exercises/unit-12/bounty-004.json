@@ -1,0 +1,113 @@
+{
+  "format": "tournament",
+  "id": "bounty-004",
+  "unit": 12,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 25,
+      "SB": 10,
+      "BB": 27
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Jd",
+        "8c"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "allin"
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "SB",
+    "range": "22+,A2+,K2s+,K5o+,Q5s+,Q8o+,J7s+,J8o+,T7s+,T8o+,97s+,98o,87s,76s",
+    "bounty": 5
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The bounty lowers the price",
+      "fits": true
+    },
+    {
+      "label": "Jack-eight is behind, so I fold",
+      "fits": false,
+      "note": "You are behind, with {heroEquity}. You need only {bountyNeeded} with the bounty."
+    },
+    {
+      "label": "I cover them",
+      "fits": true
+    }
+  ],
+  "explanation": "You are behind the small blind’s range and win {heroEquity} of the time. In a normal tournament the price is {equityNeeded}, and this would be a fold or very close. Here you cover them and their bounty is worth about {bounty}. With it, you need only {bountyNeeded}, and calling gains about {callGain}. The bounty does not make your hand better. It makes the prize bigger. Work out the normal price first, then subtract for the bounty, and compare it with your equity as usual.",
+  "whatWouldChange": "Without the bounty, or if they had more chips than you, folding would be right.",
+  "concepts": [
+    "bounties",
+    "calling all-ins",
+    "pot odds"
+  ],
+  "assumptions": [
+    "Small blind range (estimate): 22+, A2+, K2s+, K5o+, Q5s+, Q8o+, J7s+, J8o+, T7s+, T8o+, 97s+, 98o, 87s, 76s.",
+    "Winning the bounty is counted as 5 BB.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

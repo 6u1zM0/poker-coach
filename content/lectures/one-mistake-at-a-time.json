@@ -1,0 +1,79 @@
+{
+  "id": "one-mistake-at-a-time",
+  "title": "Find their favorite mistake",
+  "unit": 13,
+  "concepts": [
+    "calling stations",
+    "passive players",
+    "limpers",
+    "exploiting",
+    "tight players"
+  ],
+  "numbers": {
+    "stealPct": {
+      "fn": "foldsNeeded",
+      "pot": 2.5,
+      "risk": 2.2
+    },
+    "bothPct": {
+      "fn": "product",
+      "of": [
+        0.7,
+        0.7
+      ]
+    },
+    "bluffPct": {
+      "fn": "foldsNeeded",
+      "pot": 10,
+      "risk": 7
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Solid poker wins against everybody. But the biggest profits at low stakes come from something else: noticing what one player does wrong again and again, and giving them the chance to do it."
+    },
+    {
+      "type": "text",
+      "text": "You will mostly meet three types. The first calls too much. They want to see your cards and do not like to fold a pair. The second folds too much. They wait for great hands and give up their blinds. The third bets and bluffs too much. They cannot stand checking."
+    },
+    {
+      "type": "example",
+      "text": "The two players in the blinds seem to fold a lot. You raise to 2.2 BB on the button to win 2.5 BB. The raise makes a profit at once if both fold {stealPct} of the time. If each of them folds seven times out of ten, both fold {bothPct} of the time. So any two cards will do. The opposite case: a bluff of 7 BB into a pot of 10 BB needs {bluffPct} folds. Against somebody who calls with every pair, you will not get them."
+    },
+    {
+      "type": "text",
+      "text": "For the caller, stop bluffing and bet your good hands bigger, even one good pair. For the one who folds, raise their blinds often, and believe them when they finally re-raise. For the one who bluffs, check your good hands more often and let them bet for you. Do not raise and scare the bluffs away."
+    },
+    {
+      "type": "text",
+      "text": "Be sure before you change your game. One strange hand proves nothing. Watch the cards that are shown at the end, also in hands you folded. That information is free, and most players waste it by looking at their phone."
+    },
+    {
+      "type": "text",
+      "text": "And be careful with yourself. If you leave solid poker because you are bored or angry, that is not an adjustment. Every change needs a sentence that begins with “because this player…”."
+    },
+    {
+      "type": "takeaway",
+      "text": "Watch first, then change one thing: value against callers, steals against folders, patience against bluffers."
+    }
+  ],
+  "check": {
+    "question": "A player has called three big river bets with a weak pair. How do you adjust?",
+    "options": [
+      {
+        "label": "Bet good hands bigger and stop bluffing",
+        "correct": true
+      },
+      {
+        "label": "Bluff more, because they are weak",
+        "correct": false
+      },
+      {
+        "label": "Check good hands to trap them",
+        "correct": false
+      }
+    ],
+    "explanation": "They do not fold, so bluffs lose money and good hands get paid."
+  }
+}

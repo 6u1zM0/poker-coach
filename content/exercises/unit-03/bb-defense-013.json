@@ -1,0 +1,138 @@
+{
+  "format": "tournament",
+  "id": "bb-defense-013",
+  "unit": 3,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 30,
+      "UTG+1": 34,
+      "MP": 25,
+      "HJ": 40,
+      "CO": 38,
+      "BTN": 40,
+      "SB": 33,
+      "BB": 40
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Jc",
+        "9c"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "As",
+          "8d",
+          "4h"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 1.7
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BTN",
+    "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 6
+      },
+      "verdict": "inaccuracy"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "No pair and no real draw",
+      "fits": true
+    },
+    {
+      "label": "An ace helps the raiser more",
+      "fits": true
+    },
+    {
+      "label": "I defended, so I must continue",
+      "fits": false,
+      "note": "Defending before the flop does not mean defending every flop. You are allowed to miss."
+    }
+  ],
+  "explanation": "You were right to call before the flop, and you are right to give up now. The ace fits the button’s range better than yours, and you have no pair, no straight draw and no flush draw. The equity number, about {heroEquity} against {equityNeeded} needed, looks close, but it flatters you. It assumes you see both cards for free, and you will face more bets first. Folding hands like this one on the flop is part of a healthy defense. The big blind discount pays for the flops you hit.",
+  "whatWouldChange": "With J♣ 9♣ on a board of 10♠ 8♦ 4♥ you would have an open-ended straight draw and an easy call.",
+  "concepts": [
+    "big blind defense",
+    "c-bets"
+  ],
+  "assumptions": [
+    "Button range (estimate): 22+, A2s+, K3s+, Q6s+, J7s+, T7s+, 97s+, 86s+, 75s+, 65s, 54s, A2o+, K8o+, Q9o+, J9o+, T9o.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

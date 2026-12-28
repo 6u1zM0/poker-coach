@@ -1,0 +1,153 @@
+{
+  "format": "tournament",
+  "id": "turn-river-008",
+  "unit": 8,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 45,
+      "MP": 38,
+      "HJ": 50,
+      "CO": 42,
+      "BTN": 40,
+      "SB": 36,
+      "BB": 44
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Ah",
+        "6h"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Ad",
+          "9c",
+          "5h"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 2
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Js"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BB",
+    "range": "A2s-A9s,ATo-A2o,K9s,Q9s,J9s,T9s,98s,97s,QJs,JTs,KJs,KTs,QTs,87s,76s,55,88,77"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "check"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 3
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 8
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "My kicker is weak",
+      "fits": true
+    },
+    {
+      "label": "Few worse hands call two big bets",
+      "fits": true
+    },
+    {
+      "label": "Top pair must always bet",
+      "fits": false,
+      "note": "It depends on who calls. Against a second big bet, mostly better aces and strong draws stay in."
+    }
+  ],
+  "explanation": "You have top pair, but the kicker is small. Against their calling range you still have {heroEquity} equity, so your hand is good, just not good for a big pot. If you bet large on turn and river, hands you beat fold and better aces and two pairs stay. Checking the turn keeps the pot small and makes them more likely to call a river bet, or bluff at one. A small bet is acceptable too. This idea is called pot control: the size of the pot should match the strength of your hand.",
+  "whatWouldChange": "With ace-king or ace-queen, you would bet again for value.",
+  "concepts": [
+    "turn",
+    "pot control",
+    "showdown value"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): A2s-A9s, ATo-A2o, K9s, Q9s, J9s, T9s, 98s, 97s, QJs, JTs, KJs, KTs, QTs, 87s, 76s, 55, 88, 77.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "debatable"
+}

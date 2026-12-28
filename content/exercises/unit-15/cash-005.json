@@ -1,0 +1,111 @@
+{
+  "format": "cash",
+  "id": "cash-005",
+  "unit": 15,
+  "level": 2,
+  "hand": {
+    "stage": "cash game",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "none"
+      }
+    },
+    "rake": {
+      "percent": 0.05,
+      "cap": 3
+    },
+    "stacks": {
+      "UTG": 100,
+      "HJ": 100,
+      "CO": 100,
+      "BTN": 100,
+      "SB": 100,
+      "BB": 100
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Ah",
+        "Ks"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "raise",
+        "to": 2.5
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "CO",
+    "range": "22+,A2s+,K6s+,Q8s+,J8s+,T8s+,97s+,87s,76s,A7o+,KTo+,QTo+,JTo"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 11
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Worse aces and kings will pay",
+      "fits": true
+    },
+    {
+      "label": "Just call, because it is not a pair yet",
+      "fits": false,
+      "note": "You still have {heroEquity} against their range. Build the pot while you are ahead."
+    },
+    {
+      "label": "I am out of position, so I raise larger",
+      "fits": true
+    }
+  ],
+  "explanation": "Ace-king has {heroEquity} equity against the cutoff’s opening range. In a cash game there is no bubble that asks you to be careful, so take the edge. You are out of position, so use a larger size: about 11 BB, more than four times the raise. Weaker aces and kings will call, and some better hands, such as small pairs, will fold. A bonus: if everybody folds before the flop, most sites take no rake. Calling hides your hand but plays a small pot from the worst position.",
+  "whatWouldChange": "With 25 BB stacks you would go all-in instead of making it 11 BB.",
+  "concepts": [
+    "cash games",
+    "3-betting",
+    "value"
+  ],
+  "assumptions": [
+    "Cutoff range (estimate): 22+, A2s+, K6s+, Q8s+, J8s+, T8s+, 97s+, 87s, 76s, A7o+, KTo+, QTo+, JTo.",
+    "Rake: 5 BB from every 100 BB in the pot, at most 3 BB. This is an assumption; check the rake of your own game."
+  ],
+  "confidence": "standard"
+}

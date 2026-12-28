@@ -1,0 +1,71 @@
+{
+  "format": "tournament",
+  "id": "mindset-003",
+  "unit": 14,
+  "level": 1,
+  "question": "Table talk. You have aces against kings before the flop. You win about 82 times out of 100. You get into this spot five times this month. What is the chance that you lose at least once?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "atLeastOnce",
+      "chance": 0.18,
+      "times": 5
+    },
+    "values": [
+      0.18,
+      0.36,
+      0.63,
+      0.9
+    ]
+  },
+  "numbers": {
+    "aaPct": {
+      "fn": "equity",
+      "hand": "AsAh",
+      "range": "KK"
+    }
+  },
+  "options": [
+    {
+      "label": "18%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "36%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "63%",
+      "verdict": "best"
+    },
+    {
+      "label": "90%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Five chances to lose add up",
+      "fits": true
+    },
+    {
+      "label": "I should win nearly all of them",
+      "fits": false,
+      "note": "All five in a row happens less than half the time."
+    },
+    {
+      "label": "Look at the chance of winning all five",
+      "fits": true
+    }
+  ],
+  "explanation": "Aces win {aaPct} of the time against kings, the best situation you can hope for. But to win all five, you need that to happen five times in a row, which is much less likely. The chance of at least one loss is about {answerPct}. So a month in which your aces lose once is the normal month. When it happens, you did nothing wrong, and there is nothing to fix. Get your chips in as the favorite again next time. That is the entire job.",
+  "whatWouldChange": "With two such spots instead of five, losing at least one would happen about one time in three.",
+  "concepts": [
+    "variance",
+    "equity"
+  ],
+  "assumptions": [
+    "Aces win about 82 times out of 100 against kings, calculated by the app; splits are ignored."
+  ],
+  "confidence": "computed"
+}

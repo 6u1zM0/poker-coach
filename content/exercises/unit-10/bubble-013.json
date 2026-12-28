@@ -1,0 +1,104 @@
+{
+  "format": "tournament",
+  "id": "bubble-013",
+  "unit": 10,
+  "level": 2,
+  "hand": {
+    "stage": "bubble",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "HJ": 16,
+      "CO": 28,
+      "BTN": 4,
+      "SB": 15,
+      "BB": 22
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Ks",
+        "Ts"
+      ]
+    },
+    "events": [
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "raise",
+        "to": 2
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "CO",
+    "range": "22+,A2+,K5s+,K9o+,Q7s+,Q9o+,J7s+,J9o+,T7s+,T9o,97s+,86s+,76s,65s"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The price is great and the risk is small",
+      "fits": true
+    },
+    {
+      "label": "On the bubble I must go all-in or fold",
+      "fits": false,
+      "note": "All-in risks your tournament against the one player who covers you. A cheap call does not."
+    },
+    {
+      "label": "I can still fold after the flop",
+      "fits": true
+    }
+  ],
+  "explanation": "The chip leader raises small, as big stacks do on the bubble. You pay only {toCall} for a pot of {pot}, with {heroEquity} equity against a wide range. A call risks almost nothing and lets you see a flop. Going all-in is another matter: the cutoff covers you, and busting now, with a 4 BB stack at the table, would be a gift to the others. After the flop, stay careful: aim for small pots, and continue with good pairs and draws. Protecting your stack does not mean giving away every blind.",
+  "whatWouldChange": "Against a raise to 4 BB, or with a weaker hand such as K4 offsuit, you would fold.",
+  "concepts": [
+    "bubble",
+    "big blind defense",
+    "ICM"
+  ],
+  "assumptions": [
+    "5 players left, 4 are paid.",
+    "The verdicts are a judgement; prize money was considered but not calculated.",
+    "Cutoff range (estimate): 22+, A2+, K5s+, K9o+, Q7s+, Q9o+, J7s+, J9o+, T7s+, T9o, 97s+, 86s+, 76s, 65s.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "standard"
+}

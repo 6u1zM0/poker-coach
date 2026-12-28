@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { Exercise, Lecture, Unit } from '../content/types.ts'
+import { readFileSync } from 'node:fs'
+import type { ContentBundle, Exercise, Lecture, Unit } from '../content/types.ts'
 import { findLeaks } from './leaks.ts'
 import { streak, totalXp } from './progress.ts'
 import { DAY, MIX, currentSet, currentUnit, dueNow, mastery, nextExercise, pickLecture, reviewSchedule, weakUnits, type Answer } from './session.ts'
@@ -143,5 +144,40 @@ describe('variants', () => {
     expect(varyExercise(e, 2).hand!.players.slice(1)).toEqual(e.hand!.players.slice(1))
     const money = spot('y', { payouts: [50, 30] }, [])
     expect(varyExercise(money, 2).hand!.players).toEqual(money.hand!.players)
+  })
+})
+
+describe('with the real content', () => {
+  const read = (f: string) => JSON.parse(readFileSync(new URL(`../../${f}`, import.meta.url), 'utf8'))
+  const c = read('src/generated/content.json') as ContentBundle
+  it('runs for months: every exercise appears, and no lecture repeats before all are read', () => {
+    const answers: Answer[] = []
+    const reads: { id: string; at: number }[] = []
+    let now = T0
+    for (let set = 0; set < 60; set++) {
+      for (let i = 0; i < 10; i++) {
+        now += 60000
+        const { exercise } = nextExercise(c.units, c.exercises, answers, null, now)
+        const right = (set * 10 + i) % 4 > 0
+        const o = exercise.options.find((x) => (x.verdict === 'best') === right)!
+        answers.push({ exerciseId: exercise.id, at: now, option: o.label, verdict: o.verdict })
+      }
+      const unit = currentUnit(c.units, c.exercises, answers, null)
+      reads.push({ id: pickLecture(c.lectures, c.exercises, answers.slice(-10), reads, unit).id, at: ++now })
+      now += DAY
+      findLeaks(c.exercises, answers)
+    }
+    expect(new Set(answers.map((a) => a.exerciseId)).size).toBe(c.exercises.length)
+    expect(new Set(reads.slice(0, 20).map((r) => r.id)).size).toBe(20)
+  })
+  it('every variant keeps its cards different and its text complete', () => {
+    for (const e of c.exercises) for (let n = 1; n < 6; n++) {
+      const v = varyExercise(e, n)
+      if (!v.hand) { expect(v).toBe(e); continue }
+      const cards = [...v.hand.hero.cards, ...v.hand.board]
+      expect(new Set(cards).size).toBe(cards.length)
+      expect(v.explanation.length).toBeGreaterThan(200)
+      for (const [i, p] of v.hand.players.entries()) if (!p.folded) expect(p).toEqual(e.hand!.players[i])
+    }
   })
 })

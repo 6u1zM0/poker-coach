@@ -1,0 +1,134 @@
+{
+  "format": "tournament",
+  "id": "c-bets-011",
+  "unit": 7,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 45,
+      "MP": 38,
+      "HJ": 50,
+      "CO": 42,
+      "BTN": 40,
+      "SB": 36,
+      "BB": 44
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Ah",
+        "Js"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "5c",
+          "5h",
+          "2d"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BB",
+    "range": "99-22,A9s-A2s,KTs-K2s,QJs-Q4s,JTs-J6s,T9s-T6s,98s-96s,87s-85s,76s-75s,65s-64s,54s,A9o-A2o,KJo-K7o,QJo-Q8o,JTo-J8o,T9o-T8o,98o,87o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "check"
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 1.7
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 5
+      },
+      "verdict": "inaccuracy"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Low paired boards miss most hands",
+      "fits": true
+    },
+    {
+      "label": "Ace-high is often the best hand now",
+      "fits": true
+    },
+    {
+      "label": "They must have a five",
+      "fits": false,
+      "note": "Only a few hands contain a five. Most of their range is two higher cards that missed."
+    }
+  ],
+  "explanation": "Paired low boards look scary but miss nearly everybody. The big blind does have more fives than you, yet they are a small part of a wide range. Your ace-jack has {heroEquity} equity, so it is often the best hand right now. A small bet makes hands like Q8 or JT fold, and those hands still have a fair chance to beat you if they see more cards. Checking is also sound, because ace-high can win at showdown. A big bet is wasteful: only better hands and stubborn pairs call.",
+  "whatWouldChange": "Against a very aggressive big blind who check-raises these boards often, check more.",
+  "concepts": [
+    "c-bets",
+    "board texture"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): 99-22, A9s-A2s, KTs-K2s, QJs-Q4s, JTs-J6s, T9s-T6s, 98s-96s, 87s-85s, 76s-75s, 65s-64s, 54s, A9o-A2o, KJo-K7o, QJo-Q8o, JTo-J8o, T9o-T8o, 98o, 87o.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "debatable"
+}

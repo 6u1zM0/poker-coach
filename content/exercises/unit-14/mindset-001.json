@@ -1,0 +1,49 @@
+{
+  "format": "tournament",
+  "id": "mindset-001",
+  "unit": 14,
+  "level": 1,
+  "question": "Table talk. You play tournaments with many entrants and a $1 buy-in. Which bankroll is a sensible cushion for a steady winner?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "About $100 or more",
+      "verdict": "best"
+    },
+    {
+      "label": "About $30",
+      "verdict": "inaccuracy"
+    },
+    {
+      "label": "About $5",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Long losing runs are normal in tournaments",
+      "fits": true
+    },
+    {
+      "label": "I am a winner, so I need little",
+      "fits": false,
+      "note": "Even strong players go dozens of tournaments without a big prize."
+    },
+    {
+      "label": "A cushion lets me decide calmly",
+      "fits": true
+    }
+  ],
+  "explanation": "Your bankroll is the money you keep only for poker. Tournaments pay most of the money to very few places, so even good players lose many buy-ins in a row before a big result. A common guideline is at least 100 buy-ins for tournaments with many players. Some careful players want 200. With 30 you will probably have to add money at some point, even if you play well. With five, one bad evening ends it. If it is purely for fun, a smaller, fixed amount is fine, as long as you can afford to lose it.",
+  "whatWouldChange": "For small tournaments with nine players, results swing less and about 50 buy-ins is common.",
+  "concepts": [
+    "bankroll",
+    "variance"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "standard"
+}

@@ -1,0 +1,169 @@
+{
+  "format": "tournament",
+  "id": "turn-river-001",
+  "unit": 8,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 45,
+      "MP": 38,
+      "HJ": 50,
+      "CO": 42,
+      "BTN": 40,
+      "SB": 36,
+      "BB": 44
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Kc",
+        "Qh"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Kd",
+          "8s",
+          "3c"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 2
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "5h"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 5
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "2d"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      }
+    ]
+  },
+  "check": {
+    "type": "riverBet",
+    "villain": "BB",
+    "range": "KJ,KT,K9,K7s,K6s,A8s,98s,87s,J8s,88,33",
+    "calls": [
+      {
+        "range": "KJ,KT,K9,K7s,88,33"
+      }
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "check"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 10
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Weaker kings will pay",
+      "fits": true
+    },
+    {
+      "label": "A check is safer",
+      "fits": false,
+      "note": "It is safer and poorer. They call with worse hands most of the time."
+    },
+    {
+      "label": "My kicker is good",
+      "fits": true
+    }
+  ],
+  "explanation": "They called twice and now check. Most of their hands that can still call are weaker kings. Against the hands that call a bet of 10 BB, you win {calledEquity} of the time. That is far more than half, so the bet makes money: it is worth {betValue} on average, compared with {checkValue} for a check. Yes, now and then they show a set. Players remember that one painful hand and forget the ten times a worse king paid. Not betting the river with good hands is one of the most common leaks at every level.",
+  "whatWouldChange": "If the river had completed an obvious flush and they only called with strong hands, checking would be better.",
+  "concepts": [
+    "river",
+    "value"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): KJ, KT, K9, K7s, K6s, A8s, 98s, 87s, J8s, 88, 33.",
+    "They call your bet with KJ, KT, K9, K7s, 88, 33, and never raise (estimate).",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

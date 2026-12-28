@@ -1,0 +1,160 @@
+{
+  "format": "cash",
+  "id": "cash-006",
+  "unit": 15,
+  "level": 2,
+  "hand": {
+    "stage": "cash game",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "none"
+      }
+    },
+    "rake": {
+      "percent": 0.05,
+      "cap": 3
+    },
+    "stacks": {
+      "UTG": 100,
+      "HJ": 100,
+      "CO": 100,
+      "BTN": 100,
+      "SB": 100,
+      "BB": 100
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Jh",
+        "Th"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.5
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Jd",
+          "9c",
+          "4s"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 2.5
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "2h"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 8
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Kc"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 20
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "BTN",
+    "range": "AA,KK,AK,KJ,KQs,KTs,JJ,99,44,QTs,T8s,Q8s,A5s,87s"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The king helps their betting range",
+      "fits": true
+    },
+    {
+      "label": "I have to defend my pair",
+      "fits": false,
+      "note": "Top pair on the flop is second pair now. Some hands have to go."
+    },
+    {
+      "label": "Too few bluffs for this price",
+      "fits": true
+    }
+  ],
+  "explanation": "You had top pair on the flop, but the river king changes things. Many hands that bet twice contain a king, and queen-ten just made a straight. You need {equityNeeded}, rake included. Against our estimate you win {heroEquity} of the time, so calling loses about {loss}. There are some missed draws like ten-eight, but not enough of them. In a cash game with deep stacks, the river bets are the biggest ones, and good players save the most money exactly here. Let second pair go.",
+  "whatWouldChange": "On a harmless river such as 2♠, jacks would often be good enough to call.",
+  "concepts": [
+    "cash games",
+    "bluff catching",
+    "river"
+  ],
+  "assumptions": [
+    "Button range (estimate): AA, KK, AK, KJ, KQs, KTs, JJ, 99, 44, QTs, T8s, Q8s, A5s, 87s.",
+    "Rake: 5 BB from every 100 BB in the pot, at most 3 BB. This is an assumption; check the rake of your own game."
+  ],
+  "confidence": "computed"
+}

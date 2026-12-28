@@ -1,0 +1,111 @@
+{
+  "format": "tournament",
+  "id": "stack-depth-002",
+  "unit": 9,
+  "level": 1,
+  "hand": {
+    "stage": "early",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 100,
+      "UTG+1": 110,
+      "MP": 95,
+      "HJ": 105,
+      "CO": 100,
+      "BTN": 120,
+      "SB": 90,
+      "BB": 105
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "4c",
+        "4s"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "raise",
+        "to": 2.5
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "UTG",
+    "range": "44+,A3s+,K9s+,Q9s+,J9s+,T9s,98s,ATo+,KJo+"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 8
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Deep stacks pay when I hit a set",
+      "fits": true
+    },
+    {
+      "label": "I am in position",
+      "fits": true
+    },
+    {
+      "label": "Fours are ahead of ace-king, so re-raise",
+      "fits": false,
+      "note": "Barely ahead, and UTG has many bigger pairs. A re-raise only makes the pot big with a small pair."
+    }
+  ],
+  "explanation": "You pay {toCall} with 100 BB behind. A set comes about once in eight flops, and when it does, UTG’s big pairs can lose a very large pot to you. The possible reward is forty times the call, far beyond the usual guide of fifteen to twenty. That is why small pairs love deep stacks. When you miss, which is most of the time, simply fold to a bet. The same call with 20 BB would be a mistake, because the reward is not big enough to pay for all the misses.",
+  "whatWouldChange": "With 20 BB, or against players who never pay off, you would fold.",
+  "concepts": [
+    "stack depth",
+    "implied odds",
+    "small pairs"
+  ],
+  "assumptions": [
+    "UTG range (estimate): 44+, A3s+, K9s+, Q9s+, J9s+, T9s, 98s, ATo+, KJo+.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

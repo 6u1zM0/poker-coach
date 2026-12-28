@@ -68,8 +68,9 @@ export function mastery(exercises: readonly Exercise[], answers: readonly Answer
     const all = exercises.filter((e) => e.unit === unit)
     const ok = (e: Exercise) => { const a = latest.get(e.id); return a ? learned(a) : e.level === 1 && placed.has(unit) }
     const share = (list: Exercise[]) => (list.length ? list.filter(ok).length / list.length : 1)
-    const at = (l: number) => all.filter((e) => e.level === l)
-    const level = share(at(1)) < MASTERED ? 1 : share(at(2)) < MASTERED ? 2 : 3
+    // The next level opens at 80%, or once everything was tried: nobody gets stuck, and misses return as reviews.
+    const passed = (l: number) => { const list = all.filter((e) => e.level === l); return share(list) >= MASTERED || list.every((e) => latest.has(e.id)) }
+    const level = !passed(1) ? 1 : !passed(2) ? 2 : 3
     out.set(unit, { unit, share: share(all), tried: all.filter((e) => latest.has(e.id)).length, total: all.length, level, done: share(all) >= MASTERED })
   }
   return out
@@ -79,7 +80,10 @@ export function currentUnit(units: readonly Unit[], exercises: readonly Exercise
   const m = mastery(exercises, answers)
   const open = units.filter((u) => m.has(u.id))
   if (focus !== null && m.has(focus) && !m.get(focus)!.done) return focus
-  return (open.find((u) => !m.get(u.id)!.done) ?? open.at(-1)!).id
+  const untried = (u: Unit) => m.get(u.id)!.total - m.get(u.id)!.tried
+  const next = open.find((u) => !m.get(u.id)!.done && untried(u) > 0)
+  // The whole path is done: first show what is left, then go back to the weakest unit.
+  return (next ?? [...open].sort((a, b) => untried(b) - untried(a) || m.get(a.id)!.share - m.get(b.id)!.share)[0]).id
 }
 
 // ---------- Choosing the next exercise

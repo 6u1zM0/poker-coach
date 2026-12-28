@@ -1,0 +1,80 @@
+{
+  "id": "cash-is-different",
+  "title": "From tournaments to cash games",
+  "unit": 15,
+  "concepts": [
+    "cash games",
+    "rake",
+    "stack depth",
+    "big blind defense"
+  ],
+  "numbers": {
+    "mttPct": {
+      "fn": "price",
+      "pot": 4.5,
+      "call": 1
+    },
+    "cashPct": {
+      "fn": "price",
+      "pot": 4,
+      "call": 1.5,
+      "rake": {
+        "percent": 0.05,
+        "cap": 3
+      }
+    },
+    "noRakePct": {
+      "fn": "price",
+      "pot": 4,
+      "call": 1.5
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "The cards are the same, but a cash game is a different job. In a tournament you protect your stack, because you cannot replace it. In a cash game every chip is worth its price in money, and you can buy more at any time."
+    },
+    {
+      "type": "text",
+      "text": "So there is no bubble and no ICM. If a decision earns money on average, take it, even if it is only a small edge. The blinds do not go up, so you never have to go all-in just because time is running out. Patience costs very little."
+    },
+    {
+      "type": "example",
+      "text": "In a tournament with a 1 BB ante, the button raises to 2 BB. You need {mttPct} to call from the big blind. In a cash game without an ante, the button raises to 2.5 BB. You pay 1.5 BB for a pot of 4 BB, which needs {noRakePct} before the rake. If the house takes 5 out of every 100, it becomes {cashPct}. That is why queen-seven offsuit is a call in the first game and a fold in the second."
+    },
+    {
+      "type": "text",
+      "text": "The second difference is depth. A normal stack is 100 BB. Big pots are played on the turn and the river, and one pair is seldom worth a whole stack. Small pairs and suited hands gain value in position, because they can win a lot when they hit."
+    },
+    {
+      "type": "text",
+      "text": "The third is rake, the fee that the house takes from most pots. It makes weak calls worse, above all from the blinds. Many sites take nothing if there is no flop, which is one more reason to re-raise good hands before the flop. Rakes differ a lot, so look yours up. Low-stakes live games often charge more than online games."
+    },
+    {
+      "type": "text",
+      "text": "The last difference is freedom. You may leave when the game is bad, when you are tired, or when you do not like your seat. Tournament players forget this. Use it."
+    },
+    {
+      "type": "takeaway",
+      "text": "In cash games take every edge, respect the rake, and do not play a 100 BB pot with one pair."
+    }
+  ],
+  "check": {
+    "question": "Why do you defend the big blind with fewer hands in a cash game?",
+    "options": [
+      {
+        "label": "There is no ante, and rake takes a share",
+        "correct": true
+      },
+      {
+        "label": "Losing chips ends my game",
+        "correct": false
+      },
+      {
+        "label": "The hands are weaker",
+        "correct": false
+      }
+    ],
+    "explanation": "Without an ante the pot is smaller, and the rake takes another part. In our example the price rises from {mttPct} to {cashPct}."
+  }
+}

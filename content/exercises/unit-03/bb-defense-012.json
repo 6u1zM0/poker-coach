@@ -1,0 +1,139 @@
+{
+  "format": "tournament",
+  "id": "bb-defense-012",
+  "unit": 3,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 30,
+      "UTG+1": 34,
+      "MP": 25,
+      "HJ": 40,
+      "CO": 38,
+      "BTN": 40,
+      "SB": 33,
+      "BB": 40
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "7c",
+        "6c"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Jh",
+          "7d",
+          "3c"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 1.7
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BTN",
+    "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 6
+      },
+      "verdict": "inaccuracy"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Small bet, good price",
+      "fits": true
+    },
+    {
+      "label": "They bet many hands that missed",
+      "fits": true
+    },
+    {
+      "label": "They must have a jack",
+      "fits": false,
+      "note": "A small bet here often comes from the whole range. Most of the time they do not have a jack."
+    }
+  ],
+  "explanation": "Calling before the flop only pays off if you do not surrender too easily afterwards. The button makes a small bet, which many players do with nearly every hand on a dry board like this. You pay {toCall} for {pot}, so you need {equityNeeded}. Middle pair has about {heroEquity} against a wide range, and it can improve to two pair or three of a kind. Raising mostly folds out worse hands and keeps better ones, so just call and see what they do on the turn.",
+  "whatWouldChange": "If they bet big on the flop and again on the turn, middle pair would become a fold.",
+  "concepts": [
+    "big blind defense",
+    "c-bets",
+    "pot odds"
+  ],
+  "assumptions": [
+    "Button range (estimate): 22+, A2s+, K3s+, Q6s+, J7s+, T7s+, 97s+, 86s+, 75s+, 65s, 54s, A2o+, K8o+, Q9o+, J9o+, T9o.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

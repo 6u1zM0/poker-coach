@@ -1,0 +1,103 @@
+{
+  "format": "tournament",
+  "id": "final-table-002",
+  "unit": 11,
+  "level": 1,
+  "hand": {
+    "stage": "final table",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 12,
+      "HJ": 20,
+      "CO": 35,
+      "BTN": 9,
+      "SB": 16,
+      "BB": 8
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "5c",
+        "5d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push",
+    "payouts": [
+      30,
+      22,
+      17,
+      13,
+      10,
+      8
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "A pair with fold equity at 9 BB",
+      "fits": true
+    },
+    {
+      "label": "At a final table I should wait",
+      "fits": false,
+      "note": "The other short stack has 8 BB, not 1 BB. Waiting costs you the blinds and your fold equity."
+    },
+    {
+      "label": "Only two players behind",
+      "fits": true
+    }
+  ],
+  "explanation": "Prize jumps make everyone a bit more careful, but they do not turn good pushes into folds. You are on the button with 9 BB and a pair. A balanced push is about {pushShare} of hands. Pushing fives gains about {pushGain}, with prize money counted. The blinds do not want to bust either, which gives you some extra folds. Nobody at this table is so short that waiting would earn you a place. When there is no reason to wait, take the good spot.",
+  "whatWouldChange": "With 30 BB, a small raise would be the normal play instead of all-in.",
+  "concepts": [
+    "final table",
+    "push/fold",
+    "small pairs",
+    "ICM"
+  ],
+  "assumptions": [
+    "6 players left, all in the money.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Prizes: 30, 22, 17, 13, 10, 8 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

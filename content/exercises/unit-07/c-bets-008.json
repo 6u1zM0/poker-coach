@@ -1,0 +1,127 @@
+{
+  "format": "tournament",
+  "id": "c-bets-008",
+  "unit": 7,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 45,
+      "MP": 38,
+      "HJ": 50,
+      "CO": 42,
+      "BTN": 40,
+      "SB": 36,
+      "BB": 44
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "As",
+        "9s"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Kc",
+          "9h",
+          "4d"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BB",
+    "range": "99-22,A9s-A2s,KTs-K2s,QJs-Q4s,JTs-J6s,T9s-T6s,98s-96s,87s-85s,76s-75s,65s-64s,54s,A9o-A2o,KJo-K7o,QJo-Q8o,JTo-J8o,T9o-T8o,98o,87o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "check"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 2
+      },
+      "verdict": "acceptable"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "A medium hand likes a small pot",
+      "fits": true
+    },
+    {
+      "label": "Few draws, so a free card costs little",
+      "fits": true
+    },
+    {
+      "label": "I must bet to find out where I am",
+      "fits": false,
+      "note": "Bets should make worse hands call or better hands fold. Information alone is a poor reason."
+    }
+  ],
+  "explanation": "You have second pair with the best kicker, and {heroEquity} equity against their range. That is good, but not good enough to bet three times. If you bet big, worse hands fold and kings stay. Checking keeps the pot small and lets them bluff or catch a second-best pair on the turn. The board is dry, so a free card rarely hurts you. A small bet is fine as well, because lower pairs may call once. What you should avoid is building a large pot with a medium hand.",
+  "whatWouldChange": "On a wet board such as K♠ 9♠ 8♦, a bet to charge draws would be better.",
+  "concepts": [
+    "c-bets",
+    "showdown value"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): 99-22, A9s-A2s, KTs-K2s, QJs-Q4s, JTs-J6s, T9s-T6s, 98s-96s, 87s-85s, 76s-75s, 65s-64s, 54s, A9o-A2o, KJo-K7o, QJo-Q8o, JTo-J8o, T9o-T8o, 98o, 87o.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "debatable"
+}

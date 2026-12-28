@@ -1,0 +1,113 @@
+{
+  "format": "tournament",
+  "id": "bounty-008",
+  "unit": 12,
+  "level": 2,
+  "hand": {
+    "stage": "early",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 5,
+      "UTG+1": 60,
+      "MP": 45,
+      "HJ": 70,
+      "CO": 52,
+      "BTN": 48,
+      "SB": 55,
+      "BB": 50
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "9h",
+        "7h"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "allin"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "UTG",
+    "range": "22+,A2s+,A7o+,K9s+,KTo+,QTs+,QJo,JTs",
+    "bounty": 10
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The bounty is worth more than the pot",
+      "fits": true
+    },
+    {
+      "label": "Nine-high should never call an all-in",
+      "fits": false,
+      "note": "For a normal pot, rarely. Here you pay {toCall} to win {pot} plus a bounty of {bounty}."
+    },
+    {
+      "label": "A loss costs me very little",
+      "fits": true
+    }
+  ],
+  "explanation": "Early in a bounty tournament a knockout can be worth more than all the chips in the middle. You pay {toCall} for a pot of {pot} and a bounty worth about {bounty}. That needs just {bountyNeeded}, and nine-seven suited wins {heroEquity}. Calling gains about {callGain}, a huge amount for a hand that looks like nothing. With 50 BB, a loss does not hurt. Expect others to think the same way: players behind you would often call too, which makes the bounty harder to win alone.",
+  "whatWouldChange": "Late in the tournament, when the same bounty is worth 1 BB, this hand would be a fold or close.",
+  "concepts": [
+    "bounties",
+    "calling all-ins",
+    "pot odds"
+  ],
+  "assumptions": [
+    "UTG range (estimate): 22+, A2s+, A7o+, K9s+, KTo+, QTs+, QJo, JTs.",
+    "Winning the bounty is counted as 10 BB.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

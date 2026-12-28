@@ -1,0 +1,67 @@
+{
+  "format": "tournament",
+  "id": "three-bets-006",
+  "unit": 6,
+  "level": 2,
+  "question": "Table talk. A player raises to 2.2 BB. The blinds and ante add 2.5 BB. You re-raise to 7.5 BB as a pure bluff. How often must everyone fold to break even?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "foldsNeeded",
+      "pot": 4.7,
+      "risk": 7.5
+    },
+    "values": [
+      0.4,
+      0.5,
+      0.61,
+      0.75
+    ]
+  },
+  "numbers": {},
+  "options": [
+    {
+      "label": "40%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "50%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "61%",
+      "verdict": "best"
+    },
+    {
+      "label": "75%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "I risk 7.5 to win 4.7",
+      "fits": true
+    },
+    {
+      "label": "The pot is smaller than my bet, so never",
+      "fits": false,
+      "note": "It works if folds are frequent enough. And real hands also win sometimes when called."
+    },
+    {
+      "label": "Risk ÷ (risk + pot)",
+      "fits": true
+    }
+  ],
+  "explanation": "You risk 7.5 BB to win 4.7 BB. Divide the risk by the total: 7.5 out of 12.2, which is about {answerPct}. A pure bluff therefore needs folds more often than not. That is a lot, and it is why you do not bluff with random cards. A suited ace or two connected suited cards win some pots after a call, so they need fewer folds than this figure. Before you re-raise as a bluff, ask one question: does this particular player ever fold after raising?",
+  "whatWouldChange": "A smaller re-raise needs fewer folds, but it also gives them a better price to call.",
+  "concepts": [
+    "3-betting",
+    "fold equity",
+    "bluffing"
+  ],
+  "assumptions": [
+    "You put in 7.5 BB from a seat without a blind.",
+    "You never win when somebody continues."
+  ],
+  "confidence": "computed"
+}

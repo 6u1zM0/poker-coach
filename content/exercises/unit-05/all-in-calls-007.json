@@ -1,0 +1,120 @@
+{
+  "format": "tournament",
+  "id": "all-in-calls-007",
+  "unit": 5,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 35,
+      "UTG+1": 34,
+      "MP": 25,
+      "HJ": 40,
+      "CO": 38,
+      "BTN": 30,
+      "SB": 33,
+      "BB": 16
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "7h",
+        "7s"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "jam",
+    "villain": "UTG",
+    "range": "44+,A3s+,K9s+,Q9s+,J9s+,T9s,98s,ATo+,KJo+",
+    "callRange": "66+,A9s+,AJo+,KQs"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "acceptable"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "UTG folds less often",
+      "fits": true
+    },
+    {
+      "label": "Calling is cheap here",
+      "fits": true
+    },
+    {
+      "label": "Sevens against a raise is always all-in",
+      "fits": false,
+      "note": "Against the cutoff, usually. Against UTG’s strong range you win fewer pots at once."
+    }
+  ],
+  "explanation": "Same pocket sevens as against the cutoff, but this raise comes from UTG, whose range is about {villainRange} of hands. We estimate they fold {foldShare} to an all-in, and your sevens win {calledEquity} when called. All-in still shows a gain of about {jamGain} over folding, yet a big part of that comes from the chips already in the pot, which a cheap call competes for as well. Calling {toCall} for {pot} lets you see a flop and get away when it is ugly. Both are fine. Folding is the real mistake.",
+  "whatWouldChange": "Against a late-position raise, all-in becomes clearly better than calling.",
+  "concepts": [
+    "re-shoving",
+    "position",
+    "big blind defense"
+  ],
+  "assumptions": [
+    "UTG range (estimate): 44+, A3s+, K9s+, Q9s+, J9s+, T9s, 98s, ATo+, KJo+.",
+    "They call the all-in with 66+, A9s+, AJo+, KQs and fold the rest (estimate).",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "debatable"
+}

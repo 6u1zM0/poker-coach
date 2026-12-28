@@ -1,0 +1,116 @@
+{
+  "format": "tournament",
+  "id": "all-in-calls-011",
+  "unit": 5,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 36,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 32,
+      "SB": 18,
+      "BB": 30
+    },
+    "hero": {
+      "position": "UTG",
+      "cards": [
+        "Ad",
+        "Td"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "allin"
+      },
+      {
+        "seat": "BB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "SB",
+    "range": "88+,AJs+,AQo+,KQs"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "They know I raised from UTG",
+      "fits": true
+    },
+    {
+      "label": "Better aces dominate me",
+      "fits": true
+    },
+    {
+      "label": "I raised, so I must call",
+      "fits": false,
+      "note": "The 2.2 BB is spent. You decide again with the new price: {equityNeeded} needed."
+    }
+  ],
+  "explanation": "A raise from UTG shows strength, and the small blind went all-in anyway, with the big blind still to act. That usually means a strong hand. Against our estimate of big pairs and big aces, ace-ten suited wins only {heroEquity}, while the price needs {equityNeeded}. Calling loses about {loss}. Your ten is often dominated: against ace-king or ace-queen you mostly need a ten or diamonds. Opening a hand and folding it to an all-in is not weakness. It is part of the plan.",
+  "whatWouldChange": "If you had raised from the button and the big blind had pushed 12 BB, ace-ten suited would be an easy call.",
+  "concepts": [
+    "calling all-ins",
+    "facing a re-shove",
+    "position"
+  ],
+  "assumptions": [
+    "Small blind range (estimate): 88+, AJs+, AQo+, KQs.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

@@ -1,0 +1,98 @@
+{
+  "format": "tournament",
+  "id": "stack-depth-003",
+  "unit": 9,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 12,
+      "BTN": 25,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "CO",
+      "cards": [
+        "Ad",
+        "Jh"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "12 BB is short enough to go all-in",
+      "fits": true
+    },
+    {
+      "label": "I should raise small to see a flop",
+      "fits": false,
+      "note": "A small raise costs a fifth of your stack, and you could hardly fold to a re-raise."
+    },
+    {
+      "label": "Strong hand for this seat",
+      "fits": true
+    }
+  ],
+  "explanation": "With 12 BB you have no room for three streets of poker. A normal raise and one bet on the flop would already use most of your chips. So the simplest strong plan is all-in or fold, and ace-jack is far inside the cutoff’s range of about {pushShare} of hands. Going all-in gains about {pushGain} over folding. You win {pot} at once when they fold, and you often have the better ace when they call. With 100 BB, the same hand would be a small raise and careful play after the flop.",
+  "whatWouldChange": "With 40 BB or more, a raise to about 2.2 BB is the right size.",
+  "concepts": [
+    "stack depth",
+    "push/fold"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

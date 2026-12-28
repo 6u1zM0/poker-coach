@@ -1,0 +1,111 @@
+{
+  "format": "tournament",
+  "id": "three-bets-005",
+  "unit": 6,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 60,
+      "UTG+1": 55,
+      "MP": 70,
+      "HJ": 50,
+      "CO": 62,
+      "BTN": 58,
+      "SB": 45,
+      "BB": 60
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Ad",
+        "5d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "raise",
+        "to": 2.2
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "CO",
+    "range": "22+,A2s+,K6s+,Q8s+,J8s+,T8s+,97s+,87s,76s,A7o+,KTo+,QTo+,JTo"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 7
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "My ace makes their strongest hands rarer",
+      "fits": true
+    },
+    {
+      "label": "Good chances when called",
+      "fits": true
+    },
+    {
+      "label": "I only 3-bet strong hands",
+      "fits": false,
+      "note": "Then good opponents simply fold every time. A few bluffs make your strong hands pay."
+    }
+  ],
+  "explanation": "If you only re-raise with great hands, solid opponents notice and fold. You need a few bluffs, and small suited aces are ideal. With one ace in your hand, there are fewer combinations of AA, AK and AQ left for them. When they call, you can still make the best flush, a straight or a pair of aces. You have {heroEquity} equity against their opening range, so you are never helpless. Calling is fine as well. Do this sometimes, not every time, or the bluff stops working.",
+  "whatWouldChange": "Against a player who never folds after raising, just call and leave the bluff out.",
+  "concepts": [
+    "3-betting",
+    "bluffing",
+    "blockers"
+  ],
+  "assumptions": [
+    "Cutoff range (estimate): 22+, A2s+, K6s+, Q8s+, J8s+, T8s+, 97s+, 87s, 76s, A7o+, KTo+, QTo+, JTo.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "debatable"
+}

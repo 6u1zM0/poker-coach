@@ -1,0 +1,94 @@
+{
+  "format": "tournament",
+  "id": "bubble-004",
+  "unit": 10,
+  "level": 2,
+  "hand": {
+    "stage": "bubble",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "CO": 2.5,
+      "BTN": 20,
+      "SB": 30,
+      "BB": 14
+    },
+    "hero": {
+      "position": "SB",
+      "cards": [
+        "Tc",
+        "5d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push",
+    "payouts": [
+      50,
+      30,
+      20
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The big blind can hardly ever call",
+      "fits": true
+    },
+    {
+      "label": "Ten-five is too weak for all-in",
+      "fits": false,
+      "note": "By its cards, yes. In normal play it is a fold. Here the big blind has almost no hands to call with."
+    },
+    {
+      "label": "Losing would not bust me",
+      "fits": true
+    }
+  ],
+  "explanation": "Now you are the big stack. The big blind has 14 BB and wants to outlast the player with 2.5 BB. Calling and losing would cost them a prize, so a balanced calling range is only about {callShare} of hands. That lets you push {pushShare} of hands, even ten-five. You gain about {pushGain}, counted in prize money and translated back to chips. Without the bubble, the same push would lose chips. The bubble pays the player who can afford to apply pressure. If the big blind calls anyway, do not be surprised, just adjust.",
+  "whatWouldChange": "If this big blind ignores the bubble and calls with every ace, fold your weak hands.",
+  "concepts": [
+    "bubble",
+    "ICM",
+    "push/fold",
+    "big stack"
+  ],
+  "assumptions": [
+    "4 players left, 3 are paid.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Prizes: 50, 30, 20 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

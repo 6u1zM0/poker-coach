@@ -1,0 +1,164 @@
+{
+  "format": "tournament",
+  "id": "turn-river-002",
+  "unit": 8,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 45,
+      "MP": 38,
+      "HJ": 50,
+      "CO": 42,
+      "BTN": 40,
+      "SB": 36,
+      "BB": 44
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "9h",
+        "8h"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Ks",
+          "9d",
+          "4c"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 2
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "2h"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "check"
+      },
+      {
+        "deal": [
+          "7s"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      }
+    ]
+  },
+  "check": {
+    "type": "riverBet",
+    "villain": "BB",
+    "range": "KJs,KTs,K8s,K6s,A9s,T9s,J9s,A4s,66,55,QJs,JTs,QTs,87s",
+    "calls": [
+      {
+        "range": "KJs,KTs,K8s,K6s,A9s,T9s,J9s"
+      }
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "check"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 5
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Only better hands would call",
+      "fits": true
+    },
+    {
+      "label": "I should bet, because I may be ahead",
+      "fits": false,
+      "note": "Being ahead is not enough. A bet needs worse hands that call or better hands that fold."
+    },
+    {
+      "label": "My pair can win a free showdown",
+      "fits": true
+    }
+  ],
+  "explanation": "You have a pair of nines with a small kicker. You beat many of their hands: with a free showdown you win {heroEquity} of the time. But think about who calls a bet. Kings and better nines call. Missed draws and small pairs fold. When called, you win only {calledEquity}. So betting is worth {betValue} and checking {checkValue}. A bet here takes money from nobody and gives money to every better hand. Check, turn your cards over, and take the pot you have already earned.",
+  "whatWouldChange": "With K♥ 9♥ you would have two pair, and a value bet would be clear.",
+  "concepts": [
+    "river",
+    "showdown value"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): KJs, KTs, K8s, K6s, A9s, T9s, J9s, A4s, 66, 55, QJs, JTs, QTs, 87s.",
+    "They call your bet with KJs, KTs, K8s, K6s, A9s, T9s, J9s, and never raise (estimate).",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

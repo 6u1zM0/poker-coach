@@ -36,3 +36,16 @@ describe('hand engine', () => {
     expect(() => play([], { CO: 1, BB: 2, SB: 1, XX: 1 })).toThrow(/Unknown table/)
   })
 })
+
+describe('an all-in larger than your stack', () => {
+  it('counts only the chips you can win', () => {
+    const s = playHand({
+      stacks: { CO: 20, BTN: 20, SB: 30, BB: 14 }, blinds: { sb: 0.5, bb: 1, ante: { type: 'bigBlind', amount: 1 } },
+      events: [{ seat: 'CO', type: 'fold' }, { seat: 'BTN', type: 'fold' }, { seat: 'SB', type: 'allin' }],
+    })
+    // 13 BB from each player and the 1 BB ante: you pay 12 BB to win 15 BB.
+    expect(s.toCall).toBe(12)
+    expect(s.toWin).toBe(15)
+    expect(s.pot).toBe(32)
+  })
+})

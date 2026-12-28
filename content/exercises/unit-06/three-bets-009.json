@@ -1,0 +1,122 @@
+{
+  "format": "tournament",
+  "id": "three-bets-009",
+  "unit": 6,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 60,
+      "UTG+1": 55,
+      "MP": 70,
+      "HJ": 50,
+      "CO": 62,
+      "BTN": 58,
+      "SB": 45,
+      "BB": 60
+    },
+    "hero": {
+      "position": "CO",
+      "cards": [
+        "Th",
+        "Td"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 7
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BTN",
+    "range": "88+,ATs+,A5s-A3s,KTs+,QJs,JTs,AJo+,KQo"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "inaccuracy"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Tens are ahead of many of their hands",
+      "fits": true
+    },
+    {
+      "label": "Calling keeps their bluffs in",
+      "fits": true
+    },
+    {
+      "label": "Go all-in to avoid a difficult flop",
+      "fits": false,
+      "note": "For 58 BB, mostly better hands call. You lose the weaker hands that would pay you later."
+    }
+  ],
+  "explanation": "Tens are strong, but not strong enough to play for 58 BB before the flop against a solid player. Against our estimated range you have {heroEquity} equity and need {equityNeeded}, so calling is clearly good. It keeps their bluffs and weaker pairs in the hand. On flops without a big card you often have the best hand, and on ace-high or king-high flops you can fold to pressure. Going all-in wins the pot now, but it turns a hand that likes a flop into one that only gets called by jacks or better and big aces.",
+  "whatWouldChange": "With 25 BB instead of 60 BB, all-in would be the best answer.",
+  "concepts": [
+    "facing a 3-bet",
+    "pairs"
+  ],
+  "assumptions": [
+    "Button range (estimate): 88+, ATs+, A5s-A3s, KTs+, QJs, JTs, AJo+, KQo.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

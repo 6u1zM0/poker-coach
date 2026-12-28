@@ -1,0 +1,120 @@
+{
+  "format": "tournament",
+  "id": "all-in-calls-014",
+  "unit": 5,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 30,
+      "UTG+1": 34,
+      "MP": 25,
+      "HJ": 40,
+      "CO": 38,
+      "BTN": 40,
+      "SB": 33,
+      "BB": 18
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Ts",
+        "9s"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "jam",
+    "villain": "BTN",
+    "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o",
+    "callRange": "22+,A2s+,A8o+,K9s+,KTo+,QTs+,QJo"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "They fold about half of a wide range",
+      "fits": true
+    },
+    {
+      "label": "Live cards when called",
+      "fits": true
+    },
+    {
+      "label": "Ten-high cannot go all-in",
+      "fits": false,
+      "note": "It is not about being ahead. It is about {foldShare} folds plus {calledEquity} when called."
+    }
+  ],
+  "explanation": "Ten-nine suited is one of the best hands to re-shove as a semi-bluff. The button opens about {villainRange} of hands and by our estimate folds {foldShare} of them. When called, your cards are usually live, because most calling hands contain an ace or a king, and you still win {calledEquity}. All-in gains about {jamGain} compared with folding. Calling at this good price is also fine, since the hand plays well after the flop. The two options are close, so mix them. Folding wastes a very good hand.",
+  "whatWouldChange": "Against a player who never folds a raise, just call and play the flop.",
+  "concepts": [
+    "re-shoving",
+    "fold equity",
+    "big blind defense"
+  ],
+  "assumptions": [
+    "Button range (estimate): 22+, A2s+, K3s+, Q6s+, J7s+, T7s+, 97s+, 86s+, 75s+, 65s, 54s, A2o+, K8o+, Q9o+, J9o+, T9o.",
+    "They call the all-in with 22+, A2s+, A8o+, K9s+, KTo+, QTs+, QJo and fold the rest (estimate).",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "debatable"
+}

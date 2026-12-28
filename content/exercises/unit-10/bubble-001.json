@@ -1,0 +1,49 @@
+{
+  "format": "tournament",
+  "id": "bubble-001",
+  "unit": 10,
+  "level": 1,
+  "question": "Table talk. One player must bust before everybody else is paid. You have an average stack. Which is true?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "Losing my stack hurts more than doubling it helps",
+      "verdict": "best"
+    },
+    {
+      "label": "Doubling helps exactly as much as busting hurts",
+      "verdict": "mistake"
+    },
+    {
+      "label": "Chips no longer matter",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Busting costs me the prize I almost have",
+      "fits": true
+    },
+    {
+      "label": "A chip is a chip",
+      "fits": false,
+      "note": "In a cash game, yes. In a tournament, prizes are fixed, and your first chips are worth the most."
+    },
+    {
+      "label": "A double stack is not worth a double prize",
+      "fits": true
+    }
+  ],
+  "explanation": "In a tournament you cannot exchange your chips for money. You get a fixed prize for your place. If you double your stack, your expected prize grows, but it does not double. If you lose your stack one place before the money, you get nothing. So near the bubble, the chips you lose are worth more than the chips you win. The tool that estimates this is called ICM. In practice: call all-ins with fewer hands than the pot odds suggest, and let other people bust.",
+  "whatWouldChange": "In a cash game, or in a winner-takes-all tournament, chips won and lost have equal value.",
+  "concepts": [
+    "bubble",
+    "ICM"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "standard"
+}

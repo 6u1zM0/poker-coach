@@ -1,0 +1,116 @@
+{
+  "format": "tournament",
+  "id": "all-in-calls-012",
+  "unit": 5,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 34,
+      "BTN": 10,
+      "SB": 33,
+      "BB": 30
+    },
+    "hero": {
+      "position": "CO",
+      "cards": [
+        "6d",
+        "6c"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "BTN",
+        "type": "allin"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "BTN",
+    "range": "22+,A7s+,A9o+,KTs+,KQo,QJs"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The price is very good",
+      "fits": true
+    },
+    {
+      "label": "I need a big pair to call",
+      "fits": false,
+      "note": "You need {equityNeeded}, and sixes win {heroEquity} against a normal short-stack range."
+    },
+    {
+      "label": "Most of their hands are two high cards",
+      "fits": true
+    }
+  ],
+  "explanation": "The button had only 10 BB, so moving all-in over your raise is normal with a fairly wide range. You already have 2.2 BB in, so you pay {toCall} for a pot of {pot}. That needs {equityNeeded}. Sixes win {heroEquity} against our estimate, because most of those hands are two higher cards. The call gains about {callGain}. As a rule, when a short stack goes all-in over your raise, work out the price first. It is often so good that you call with every hand you raised, except the weakest.",
+  "whatWouldChange": "If the button had 25 BB, the price would be worse and their range usually stronger, so sixes would be close or a fold.",
+  "concepts": [
+    "calling all-ins",
+    "facing a re-shove",
+    "small pairs"
+  ],
+  "assumptions": [
+    "Button range (estimate): 22+, A7s+, A9o+, KTs+, KQo, QJs.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

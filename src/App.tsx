@@ -18,14 +18,19 @@ type Screen =
   | { name: 'home' | 'welcome' | 'result' | Page }
   | { name: 'practice'; exercise: Exercise; turn: number; review: boolean }
   | { name: 'placement'; index: number }
+  | { name: 'preview'; exercise: Exercise }
   | { name: 'lecture'; lecture: Lecture; reread: boolean }
 
 const placement = content.placement.map((id) => content.exercises.find((e) => e.id === id)!)
 
+/** For authors: ?exercise=bubble-004 opens one exercise without saving the answer. */
+const wanted = new URLSearchParams(location.search).get('exercise')
+const preview = content.exercises.find((e) => e.id === wanted)
+
 export function App() {
   const p = useProgress()
   const saveFailed = useSaveFailed()
-  const [screen, setScreen] = useState<Screen>({ name: p.placement === 'todo' && !p.answers.length ? 'welcome' : 'home' })
+  const [screen, setScreen] = useState<Screen>(preview ? { name: 'preview', exercise: preview } : { name: p.placement === 'todo' && !p.answers.length ? 'welcome' : 'home' })
   const go = (s: Screen) => { scrollTo(0, 0); setScreen(s) }
   const home = () => go({ name: 'home' })
 
@@ -61,6 +66,7 @@ export function App() {
         {screen.name === 'result' && <PlacementResult onDone={home} />}
         {screen.name === 'home' && <Home onStart={goOn} onUnit={practiseUnit} onPage={(name) => go({ name })} />}
         {screen.name === 'practice' && <Practice exercise={screen.exercise} review={screen.review} done={currentSet(p.answers, p.lecturesRead).length} onNext={goOn} onExit={home} />}
+        {screen.name === 'preview' && <Practice preview exercise={screen.exercise} done={0} onNext={home} onExit={home} />}
         {screen.name === 'lecture' && (
           <LectureScreen lecture={screen.lecture} reread={screen.reread} onDone={() => {
             if (screen.reread) return go({ name: 'library' })

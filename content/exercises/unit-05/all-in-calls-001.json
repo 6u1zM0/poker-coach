@@ -1,0 +1,109 @@
+{
+  "format": "tournament",
+  "id": "all-in-calls-001",
+  "unit": 5,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 25,
+      "SB": 10,
+      "BB": 27
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Ad",
+        "8h"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "allin"
+      }
+    ]
+  },
+  "check": {
+    "type": "callPush"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The small blind pushes very wide",
+      "fits": true
+    },
+    {
+      "label": "Eight is a weak kicker",
+      "fits": false,
+      "note": "Against a tight range, yes. Here most of their hands do not even have an ace."
+    },
+    {
+      "label": "Good price",
+      "fits": true
+    }
+  ],
+  "explanation": "The question is never “is my hand strong?” but “is it strong against what they push?”. The small blind with 10 BB should push about {pushShare} of hands, because only you can stop them. Ace-eight wins {heroEquity} of the time against that range, and you need {equityNeeded}. Calling gains about {callGain}, a big number. In fact, about {callShare} of all hands are good enough to call. Many players fold everything below ace-ten here and quietly give away a fortune over a year.",
+  "whatWouldChange": "If the same 10 BB all-in came from UTG, ace-eight offsuit would be a fold.",
+  "concepts": [
+    "calling all-ins",
+    "position"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

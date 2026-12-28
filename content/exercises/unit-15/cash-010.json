@@ -1,0 +1,122 @@
+{
+  "format": "cash",
+  "id": "cash-010",
+  "unit": 15,
+  "level": 3,
+  "hand": {
+    "stage": "cash game",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "none"
+      }
+    },
+    "rake": {
+      "percent": 0.05,
+      "cap": 3
+    },
+    "stacks": {
+      "UTG": 100,
+      "HJ": 100,
+      "CO": 100,
+      "BTN": 100,
+      "SB": 100,
+      "BB": 100
+    },
+    "hero": {
+      "position": "CO",
+      "cards": [
+        "Ks",
+        "Kd"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "raise",
+        "to": 2.5
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 8
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BTN",
+    "range": "88+,ATs+,A5s-A2s,KTs+,QJs,JTs,T9s,AJo+,KQo"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 22
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "inaccuracy"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Many worse hands will still pay",
+      "fits": true
+    },
+    {
+      "label": "All-in protects my kings",
+      "fits": false,
+      "note": "It risks 97 BB to win 12. Worse hands fold, and aces do not."
+    },
+    {
+      "label": "The pot should grow while I am ahead",
+      "fits": true
+    }
+  ],
+  "explanation": "Kings have {heroEquity} equity against this re-raising range, so you want more money in the pot. Raise to about 22 BB. That keeps in hands like queens, jacks and ace-king, and some bluffs will try again. A call is a good alternative, because it hides your strength and keeps all the bluffs in, but an ace on the flop will annoy you. All-in for 100 BB is too much: it makes almost everything fold that you beat. Do not worry about aces. When they have them, you will lose, and so will everyone else.",
+  "whatWouldChange": "With 30 BB stacks, going all-in would be the natural size.",
+  "concepts": [
+    "cash games",
+    "facing a 3-bet",
+    "value"
+  ],
+  "assumptions": [
+    "Button range (estimate): 88+, ATs+, A5s-A2s, KTs+, QJs, JTs, T9s, AJo+, KQo.",
+    "Rake: 5 BB from every 100 BB in the pot, at most 3 BB. This is an assumption; check the rake of your own game."
+  ],
+  "confidence": "debatable"
+}

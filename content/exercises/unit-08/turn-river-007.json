@@ -1,0 +1,179 @@
+{
+  "format": "tournament",
+  "id": "turn-river-007",
+  "unit": 8,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 45,
+      "MP": 38,
+      "HJ": 50,
+      "CO": 42,
+      "BTN": 40,
+      "SB": 36,
+      "BB": 44
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Ad",
+        "Tc"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Th",
+          "7h",
+          "2s"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 3
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "4c"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 7
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "2d"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 15
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "BTN",
+    "range": "AA-JJ,ATs,KTs,77,98s,J9s",
+    "combos": [
+      "AhKh",
+      "AhQh",
+      "AhJh",
+      "KhQh",
+      "KhJh",
+      "QhJh",
+      "Ah5h",
+      "Ah9h",
+      "Kh9h"
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Many draws missed",
+      "fits": true
+    },
+    {
+      "label": "The price is acceptable",
+      "fits": true
+    },
+    {
+      "label": "I have only one pair",
+      "fits": false,
+      "note": "One pair with an ace kicker is near the top of the hands you can hold here."
+    }
+  ],
+  "explanation": "Count the draws. The flop had two hearts and several straight chances, and none of them arrived. A player who bets three times here can have an overpair or a set, but also many missed draws that have no other way to win. You pay {toCall} for a pot of {pot} and need {equityNeeded}. Against our estimated mix you win {heroEquity} of the time, so calling gains about {callGain}. Compare this with a dry board, where nothing could have missed and the same bets are mostly real.",
+  "whatWouldChange": "If a third heart had come on the river, many of those bluffs would be flushes and you would fold.",
+  "concepts": [
+    "river",
+    "bluff catching",
+    "pot odds"
+  ],
+  "assumptions": [
+    "Button range (estimate): AA-JJ, ATs, KTs, 77, 98s, J9s, plus A♥K♥, A♥Q♥, A♥J♥, K♥Q♥, K♥J♥, Q♥J♥, A♥5♥, A♥9♥, K♥9♥.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

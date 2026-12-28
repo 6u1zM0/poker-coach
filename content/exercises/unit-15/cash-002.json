@@ -1,0 +1,76 @@
+{
+  "format": "cash",
+  "id": "cash-002",
+  "unit": 15,
+  "level": 1,
+  "question": "Table talk. Cash game. The pot is 10 BB and your opponent bets 5 BB. The house takes 5 from every 100 in the final pot. How much equity do you need to call on the river?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "price",
+      "pot": 15,
+      "call": 5,
+      "rake": {
+        "percent": 0.05,
+        "cap": 3
+      }
+    },
+    "values": [
+      0.2,
+      0.26,
+      0.4,
+      0.5
+    ]
+  },
+  "numbers": {
+    "plainPct": {
+      "fn": "price",
+      "pot": 15,
+      "call": 5
+    }
+  },
+  "options": [
+    {
+      "label": "20%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "26%",
+      "verdict": "best"
+    },
+    {
+      "label": "40%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "50%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The final pot shrinks by the rake",
+      "fits": true
+    },
+    {
+      "label": "Rake does not touch the price",
+      "fits": false,
+      "note": "It does. You win 19 BB instead of 20 BB, so you need slightly more."
+    },
+    {
+      "label": "5 out of 19",
+      "fits": true
+    }
+  ],
+  "explanation": "Without rake, you pay 5 BB for a final pot of 20 BB and need {plainPct}. The house takes 1 BB, so you win a pot of only 19 BB: you need {answerPct}. The change is small in one hand, but it is there in every pot you win. Rake hurts most in small and medium pots, where it is a larger part of what you win. That is why cash game players enter fewer pots with weak hands than tournament players do, especially from the blinds.",
+  "whatWouldChange": "In very large pots the cap limits the rake, and the effect almost disappears.",
+  "concepts": [
+    "cash games",
+    "rake",
+    "pot odds"
+  ],
+  "assumptions": [
+    "Rake: 5 in 100 of the final pot, at most 3 BB. This is an assumption; check the rake of your own game."
+  ],
+  "confidence": "computed"
+}

@@ -1,0 +1,112 @@
+{
+  "format": "tournament",
+  "id": "bounty-006",
+  "unit": 12,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 20,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 25,
+      "SB": 33,
+      "BB": 9
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Kd",
+        "9d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "allin"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "UTG",
+    "range": "22+,A7s+,ATo+,KTs+,KQo,QJs"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "They have more chips than I do",
+      "fits": true
+    },
+    {
+      "label": "There is a bounty, so I call wide",
+      "fits": false,
+      "note": "You cannot win it here. UTG still has 11 BB if you win."
+    },
+    {
+      "label": "King-nine is behind their range",
+      "fits": true
+    }
+  ],
+  "explanation": "The same cards against the same range as when you covered UTG, but now they have 20 BB and you have 9 BB. If you win, they are still in the tournament and you get no bounty. So the normal price counts: {equityNeeded}, against your {heroEquity}. Calling loses about {loss}. Also notice the other side: your own bounty is what tempts them. Players who cover you will push and call more loosely against you, so your calls against them can be a little wider, but only if you know they do it.",
+  "whatWouldChange": "If you covered UTG and the bounty were worth 6 BB, calling would be right.",
+  "concepts": [
+    "bounties",
+    "calling all-ins",
+    "stack depth"
+  ],
+  "assumptions": [
+    "It is a bounty tournament, but UTG covers you, so you cannot win their bounty.",
+    "UTG range (estimate): 22+, A7s+, ATo+, KTs+, KQo, QJs.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

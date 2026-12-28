@@ -1,0 +1,89 @@
+{
+  "format": "tournament",
+  "id": "opening-007",
+  "unit": 1,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 34,
+      "MP": 45,
+      "HJ": 40,
+      "CO": 38,
+      "BTN": 42,
+      "SB": 36,
+      "BB": 40
+    },
+    "hero": {
+      "position": "MP",
+      "cards": [
+        "Ac",
+        "5d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "open"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 2.2
+      },
+      "verdict": "inaccuracy"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Five players can still act",
+      "fits": true
+    },
+    {
+      "label": "A small kicker makes trouble",
+      "fits": true
+    },
+    {
+      "label": "An ace is always a raise",
+      "fits": false,
+      "note": "Offsuit aces need a good kicker or a late seat. This one has neither."
+    }
+  ],
+  "explanation": "An ace looks attractive, but this one has a weak partner. In middle position five players act after you, and a sensible opening range is about {openShare} of hands, with offsuit aces starting around ace-nine. When you raise A5 offsuit and get called, many of the calling hands are bigger aces. You then make a pair of aces and pay off a better one. The suited version is different, because it can make the best possible flush and a few extra straights. That small extra is enough to raise it here.",
+  "whatWouldChange": "The suited version, or a seat on the cutoff with the right table, would be good enough or close to it.",
+  "concepts": [
+    "opening ranges",
+    "position"
+  ],
+  "assumptions": [
+    "The answer follows the app’s opening chart: a common tight-aggressive standard, not a calculation.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

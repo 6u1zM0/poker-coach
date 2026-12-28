@@ -1,0 +1,97 @@
+{
+  "format": "tournament",
+  "id": "bubble-010",
+  "unit": 10,
+  "level": 3,
+  "hand": {
+    "stage": "bubble",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "CO": 2.5,
+      "BTN": 25,
+      "SB": 25,
+      "BB": 20
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Kc",
+        "Kd"
+      ]
+    },
+    "events": [
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "allin"
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "SB",
+    "range": "22+,A2+,K2s+,K7o+,Q5s+,Q9o+,J7s+,JTo,T7s+,97s+,87s,76s",
+    "payouts": [
+      1,
+      1,
+      1
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "A ticket is almost certain if I fold",
+      "fits": true
+    },
+    {
+      "label": "Kings can never be folded",
+      "fits": false,
+      "note": "In a satellite they can. More chips do not win a better ticket."
+    },
+    {
+      "label": "Extra chips have no value here",
+      "fits": true
+    }
+  ],
+  "explanation": "In a satellite, every winner gets the same ticket. Three tickets for four players, and one of them has 2.5 BB. With 20 BB, you are almost certain to get one if you simply fold. Winning this pot would not give you a second ticket. Losing it could cost you the first. Kings win {heroEquity} against this wide range, and you would need {moneyNeeded} for the call to be right. So even kings go in the muck. It is a strange feeling, and one of the purest examples of how prizes change poker.",
+  "whatWouldChange": "In a normal tournament with bigger prizes at the top, calling with kings would be right.",
+  "concepts": [
+    "bubble",
+    "ICM",
+    "satellites"
+  ],
+  "assumptions": [
+    "A satellite: 4 players left, 3 win the same ticket.",
+    "Small blind range (estimate): 22+, A2+, K2s+, K7o+, Q5s+, Q9o+, J7s+, JTo, T7s+, 97s+, 87s, 76s.",
+    "Prizes: 1, 1, 1 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

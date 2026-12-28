@@ -1,0 +1,90 @@
+{
+  "format": "tournament",
+  "id": "bubble-011",
+  "unit": 10,
+  "level": 2,
+  "hand": {
+    "stage": "bubble",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "CO": 3,
+      "BTN": 35,
+      "SB": 12,
+      "BB": 15
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Jc",
+        "4d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "CO",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push",
+    "payouts": [
+      50,
+      30,
+      20
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "I cover everybody and they want to survive",
+      "fits": true
+    },
+    {
+      "label": "Two players behind means I need a real hand",
+      "fits": false,
+      "note": "Usually yes. Here both would risk their prize by calling."
+    },
+    {
+      "label": "The short stack makes them fold even more",
+      "fits": true
+    }
+  ],
+  "explanation": "You have 35 BB and everyone else is trying to outlast the player with 3 BB. The two blinds can call only with great hands: the big blind’s balanced range is about {callShare} of hands. So you may push {pushShare} of hands, and jack-four gains about {pushGain}. Never fear that this looks reckless. When they call and win, you still have about 20 BB. Compare that with doing the same at a normal stage, where jack-four on the button loses chips. The bubble is when a big stack earns the most.",
+  "whatWouldChange": "If one of the blinds were a player who calls with any pair or ace, you would pick better hands.",
+  "concepts": [
+    "bubble",
+    "ICM",
+    "push/fold",
+    "big stack"
+  ],
+  "assumptions": [
+    "4 players left, 3 are paid.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Prizes: 50, 30, 20 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

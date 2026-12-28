@@ -1,0 +1,97 @@
+{
+  "format": "tournament",
+  "id": "opening-006",
+  "unit": 1,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 34,
+      "MP": 45,
+      "HJ": 40,
+      "CO": 38,
+      "BTN": 42,
+      "SB": 36,
+      "BB": 40
+    },
+    "hero": {
+      "position": "CO",
+      "cards": [
+        "Ad",
+        "8c"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "open"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 2.2
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Only three players left",
+      "fits": true
+    },
+    {
+      "label": "Any ace is good enough everywhere",
+      "fits": false,
+      "note": "From UTG this ace is a fold. The cutoff is late enough to add it."
+    },
+    {
+      "label": "An ace blocks better aces",
+      "fits": true
+    }
+  ],
+  "explanation": "The cutoff sits one seat before the button and opens about {openShare} of hands. Ace-eight offsuit falls just inside. Only three players can act behind you, and holding an ace makes it less likely that one of them has a bigger ace. The hand is not strong if you get heavy action, so do not fall in love with top pair. Its job is simple: win the {pot} before the flop, or play a small pot with a decent hand.",
+  "whatWouldChange": "If the button re-raised you often, the weakest aces would be the first hands to drop.",
+  "concepts": [
+    "opening ranges",
+    "position"
+  ],
+  "assumptions": [
+    "The answer follows the app’s opening chart: a common tight-aggressive standard, not a calculation.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

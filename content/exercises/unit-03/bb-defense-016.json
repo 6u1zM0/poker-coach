@@ -1,0 +1,119 @@
+{
+  "format": "tournament",
+  "id": "bb-defense-016",
+  "unit": 3,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 30,
+      "UTG+1": 34,
+      "MP": 25,
+      "HJ": 40,
+      "CO": 38,
+      "BTN": 40,
+      "SB": 33,
+      "BB": 45
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Jd",
+        "5s"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "UTG+1",
+    "range": "33+,A2s+,K9s+,Q9s+,J9s+,T9s,98s,87s,ATo+,KJo+,QJo"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 8
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Strong range, weak hand",
+      "fits": true
+    },
+    {
+      "label": "Raw equity is hard to realize here",
+      "fits": true
+    },
+    {
+      "label": "I never fold when the price is this good",
+      "fits": false,
+      "note": "Even at a good price some hands lose money, because you often have to fold before showdown."
+    }
+  ],
+  "explanation": "Price alone says you need {equityNeeded}, and your raw equity against this tight range is {heroEquity}. It looks like a call, yet it is a small losing one for most players. Jack-five offsuit rarely makes anything strong, you act first on every street, and an early raiser often has a big pair. You will give up on many flops before you see all five cards. Defending wide does not mean defending everything. Your weakest offsuit hands go against early raises first.",
+  "whatWouldChange": "Against a button raise of the same size, the call would be much closer, and often fine.",
+  "concepts": [
+    "big blind defense",
+    "position",
+    "pot odds"
+  ],
+  "assumptions": [
+    "UTG+1 range (estimate): 33+, A2s+, K9s+, Q9s+, J9s+, T9s, 98s, 87s, ATo+, KJo+, QJo.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

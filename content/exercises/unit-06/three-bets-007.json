@@ -1,0 +1,122 @@
+{
+  "format": "tournament",
+  "id": "three-bets-007",
+  "unit": 6,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 60,
+      "UTG+1": 55,
+      "MP": 70,
+      "HJ": 50,
+      "CO": 62,
+      "BTN": 58,
+      "SB": 45,
+      "BB": 60
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Ac",
+        "Jc"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "raise",
+        "to": 9.5
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BB",
+    "range": "99+,A9s+,A5s-A2s,KTs+,QTs+,JTs,T9s,AJo+,KQo"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "inaccuracy"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "I have position and a strong hand",
+      "fits": true
+    },
+    {
+      "label": "A 3-bet means aces or kings",
+      "fits": false,
+      "note": "From the big blind against your button raise it means about {villainRange} of hands, by our estimate."
+    },
+    {
+      "label": "The price is fair",
+      "fits": true
+    }
+  ],
+  "explanation": "The big blind knows that you raise many hands on the button, so their re-raise is not always a monster. Against our estimate, ace-jack suited has {heroEquity} equity, and the price asks for {equityNeeded}. You also act last on every street, which helps you win more than your raw share. Call and look at the flop. Going all-in for 58 BB folds out the hands you beat and gets called mostly by better ones. Folding a hand this good would let them run you over.",
+  "whatWouldChange": "If a tight player had 3-bet your UTG raise, ace-jack suited would be much closer to a fold.",
+  "concepts": [
+    "facing a 3-bet",
+    "position"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): 99+, A9s+, A5s-A2s, KTs+, QTs+, JTs, T9s, AJo+, KQo.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

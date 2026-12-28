@@ -1,0 +1,49 @@
+{
+  "format": "cash",
+  "id": "cash-012",
+  "unit": 15,
+  "level": 2,
+  "question": "Table talk. You can choose between two cash tables with the same stakes. Which one is better for you?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "Many players see the flop, and pots are often multiway",
+      "verdict": "best"
+    },
+    {
+      "label": "Everyone is tight and re-raises a lot",
+      "verdict": "mistake"
+    },
+    {
+      "label": "It does not matter much if both have unknown players",
+      "verdict": "acceptable"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Loose, passive players pay off good hands",
+      "fits": true
+    },
+    {
+      "label": "Tough players make me better",
+      "fits": false,
+      "note": "Perhaps, but it costs money. Study at home and choose easy games."
+    },
+    {
+      "label": "I may leave whenever I like",
+      "fits": true
+    }
+  ],
+  "explanation": "In a cash game you can choose your opponents, and that choice is worth more than many clever plays. Look for tables where many players call before the flop, large raises are rare, and hands are shown down often. There your good hands get paid. A table full of tight, aggressive players leaves little to win after rake. If a game turns bad, or you are tired, simply stand up. There is no bubble and no finish line. If all players are unknown, take a seat, watch one round, and decide then.",
+  "whatWouldChange": "If a loose table has very deep stacks and you are not used to them, start with a table you feel comfortable at.",
+  "concepts": [
+    "cash games",
+    "table selection"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "debatable"
+}

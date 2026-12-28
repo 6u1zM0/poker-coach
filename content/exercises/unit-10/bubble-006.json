@@ -1,0 +1,103 @@
+{
+  "format": "tournament",
+  "id": "bubble-006",
+  "unit": 10,
+  "level": 1,
+  "hand": {
+    "stage": "bubble",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "HJ": 14,
+      "CO": 3,
+      "BTN": 20,
+      "SB": 25,
+      "BB": 16
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Tc",
+        "8d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "allin"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "callPush",
+    "payouts": [
+      40,
+      30,
+      20,
+      10
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The price is excellent",
+      "fits": true
+    },
+    {
+      "label": "Losing costs me very little",
+      "fits": true
+    },
+    {
+      "label": "On the bubble I should avoid all calls",
+      "fits": false,
+      "note": "Avoid calls that can cripple you. Losing 2 BB from 16 is not such a call."
+    }
+  ],
+  "explanation": "Bubble caution is about protecting your stack, not about folding everything. You pay {toCall} for a pot of {pot}, so you need only {equityNeeded}. Ten-eight wins {heroEquity} against the short stack’s range, and if you lose you still have a healthy stack. If you win, a player busts and everyone left is paid. Calling gains about {callGain} even with prize money counted. The size of the risk decides, not the word “bubble”. Tight against stacks that can hurt you, relaxed against stacks that cannot.",
+  "whatWouldChange": "If the all-in were for 12 BB, ten-eight would be an easy fold.",
+  "concepts": [
+    "bubble",
+    "ICM",
+    "calling all-ins",
+    "big blind defense"
+  ],
+  "assumptions": [
+    "5 players left, 4 are paid.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Prizes: 40, 30, 20, 10 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

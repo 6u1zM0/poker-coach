@@ -1,0 +1,72 @@
+{
+  "format": "cash",
+  "id": "cash-007",
+  "unit": 15,
+  "level": 2,
+  "question": "Table talk. Cash game, river. The pot, including your opponent’s all-in of 97 BB, is 105 BB. You must call 97 BB and win half of the time. The rake is 3 BB. How much does calling earn on average?",
+  "check": {
+    "type": "quiz",
+    "unit": "BB",
+    "answer": {
+      "fn": "callEV",
+      "equity": 0.5,
+      "pot": 105,
+      "call": 97,
+      "rake": {
+        "percent": 0.05,
+        "cap": 3
+      }
+    },
+    "values": [
+      0,
+      2.5,
+      8,
+      52.5
+    ]
+  },
+  "numbers": {},
+  "options": [
+    {
+      "label": "0 BB",
+      "verdict": "mistake"
+    },
+    {
+      "label": "2.5 BB",
+      "verdict": "best"
+    },
+    {
+      "label": "8 BB",
+      "verdict": "mistake"
+    },
+    {
+      "label": "52.5 BB",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Half of 199 minus 97",
+      "fits": true
+    },
+    {
+      "label": "A coin flip is worth nothing",
+      "fits": false,
+      "note": "The chips already in the middle make this flip profitable."
+    },
+    {
+      "label": "Small edges count in cash games",
+      "fits": true
+    }
+  ],
+  "explanation": "If you call, the final pot is 202 BB. The house takes 3 BB, and you win 199 BB half of the time. That is 99.5 BB on average for a price of 97 BB: a profit of {answerBB}. In a cash game you should take it. You can buy new chips if you lose, and over many hands these small edges are your income. On the bubble of a tournament you would fold the same spot, because the lost stack would cost far more than the small gain is worth.",
+  "whatWouldChange": "With a win rate slightly below half, rake would turn the call into a loss.",
+  "concepts": [
+    "cash games",
+    "pot odds",
+    "variance"
+  ],
+  "assumptions": [
+    "The rake is capped at 3 BB, an assumption."
+  ],
+  "confidence": "computed"
+}

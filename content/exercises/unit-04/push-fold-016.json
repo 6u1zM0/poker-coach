@@ -1,0 +1,87 @@
+{
+  "format": "tournament",
+  "id": "push-fold-016",
+  "unit": 4,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 22,
+      "UTG+1": 13,
+      "MP": 24,
+      "HJ": 28,
+      "CO": 24,
+      "BTN": 25,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "UTG+1",
+      "cards": [
+        "5d",
+        "5c"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Pairs do fine when called by big cards",
+      "fits": true
+    },
+    {
+      "label": "13 BB leaves enough fold equity",
+      "fits": true
+    },
+    {
+      "label": "Small pairs should only look for a set",
+      "fits": false,
+      "note": "You have too few chips for that. With 13 BB the pair has to win on its own."
+    }
+  ],
+  "explanation": "Six players are behind you, so the balanced push is only about {pushShare} of hands. Pocket fives are in it. Many calling hands are two higher cards such as ace-king, and against those you are close to a coin flip. Bigger pairs beat you badly, but they are rarer. With the folds included, all-in gains about {pushGain}. A small raise with fives is difficult at this depth: you hate a re-raise and most flops. Calling is worse still, because you cannot afford to pay for sets that come once in eight flops.",
+  "whatWouldChange": "With 40 BB, a small raise or a fold would replace the all-in.",
+  "concepts": [
+    "push/fold",
+    "small pairs",
+    "position"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

@@ -1,0 +1,180 @@
+{
+  "format": "tournament",
+  "id": "turn-river-013",
+  "unit": 8,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 45,
+      "MP": 38,
+      "HJ": 50,
+      "CO": 42,
+      "BTN": 40,
+      "SB": 36,
+      "BB": 44
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "7s",
+        "7c"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Kh",
+          "7h",
+          "2c"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 3
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "5d"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 7
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "3h"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "allin"
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "BB",
+    "range": "K7s,K5s,22,55",
+    "combos": [
+      "Ah9h",
+      "Ah8h",
+      "Ah6h",
+      "Ah5h",
+      "Ah4h",
+      "QhJh",
+      "Th9h",
+      "9h8h",
+      "Jh9h",
+      "6h5h",
+      "JhTh",
+      "QhTh",
+      "Ah2h",
+      "Td9d",
+      "QdJd"
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Two pairs and smaller sets also bet like this",
+      "fits": true
+    },
+    {
+      "label": "The price is good enough",
+      "fits": true
+    },
+    {
+      "label": "The third heart means they have a flush",
+      "fits": false,
+      "note": "Often, but not always. By our estimate you still win {heroEquity} of the time."
+    }
+  ],
+  "explanation": "The third heart is a bad card, and the big blind now goes all-in. The first feeling is that they must have a flush. Slow down and count. Some of their flush draws got there, but two pairs and smaller sets also want to be paid, and a few missed draws bluff. Against our estimate, three sevens win {heroEquity} of the time. The price asks for {equityNeeded}, so calling gains about {callGain}. You will lose this call a bit more than half the time. It is still right, because the pot is already large.",
+  "whatWouldChange": "If a very passive player did this, there would be mostly flushes left and you would fold.",
+  "concepts": [
+    "river",
+    "facing an all-in",
+    "pot odds"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): K7s, K5s, 22, 55, plus A♥9♥, A♥8♥, A♥6♥, A♥5♥, A♥4♥, Q♥J♥, 10♥9♥, 9♥8♥, J♥9♥, 6♥5♥, J♥10♥, Q♥10♥, A♥2♥, 10♦9♦, Q♦J♦.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

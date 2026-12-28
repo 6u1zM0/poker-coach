@@ -1,0 +1,71 @@
+{
+  "format": "tournament",
+  "id": "c-bets-005",
+  "unit": 7,
+  "level": 2,
+  "question": "Table talk. The pot is 6 BB. You make a continuation bet of 2 BB with nothing. How often must it win the pot at once to break even?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "foldsNeeded",
+      "pot": 6,
+      "risk": 2
+    },
+    "values": [
+      0.15,
+      0.25,
+      0.4,
+      0.5
+    ]
+  },
+  "numbers": {
+    "bigPct": {
+      "fn": "foldsNeeded",
+      "pot": 6,
+      "risk": 4.5
+    }
+  },
+  "options": [
+    {
+      "label": "15%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "25%",
+      "verdict": "best"
+    },
+    {
+      "label": "40%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "50%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "I risk 2 to win 6",
+      "fits": true
+    },
+    {
+      "label": "It must work more than half the time",
+      "fits": false,
+      "note": "Only a bet of the full pot or more needs that."
+    },
+    {
+      "label": "Risk ÷ (risk + pot)",
+      "fits": true
+    }
+  ],
+  "explanation": "You risk 2 BB to win 6 BB, so divide 2 by 8: the bet breaks even when they fold {answerPct} of the time. On a dry flop most big blinds fold more often than that, so a small bet makes money with any two cards. That is the secret of the small c-bet. A larger bet of 4.5 BB would need {bigPct}. It must earn that extra risk, for example by charging draws or by building a pot with a strong hand. And in practice your bluffs improve sometimes, which makes the small bet even better.",
+  "whatWouldChange": "If your opponent never folds a pair or ace-high, bet less often without a real hand.",
+  "concepts": [
+    "c-bets",
+    "fold equity"
+  ],
+  "assumptions": [
+    "Your hand never wins after a call."
+  ],
+  "confidence": "computed"
+}

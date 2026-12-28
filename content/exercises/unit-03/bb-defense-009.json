@@ -1,0 +1,118 @@
+{
+  "format": "tournament",
+  "id": "bb-defense-009",
+  "unit": 3,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 30,
+      "UTG+1": 34,
+      "MP": 25,
+      "HJ": 40,
+      "CO": 38,
+      "BTN": 40,
+      "SB": 33,
+      "BB": 30
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Qh",
+        "6h"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BTN",
+    "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Great price",
+      "fits": true
+    },
+    {
+      "label": "Suited hands realize more equity",
+      "fits": true
+    },
+    {
+      "label": "Queen-six is ahead of the button",
+      "fits": false,
+      "note": "It is not: about {heroEquity} against their range. You need only {equityNeeded}."
+    }
+  ],
+  "explanation": "You already have a blind and the ante in the middle, so the call costs only {toCall} for a pot of {pot}. That needs {equityNeeded}. Against a wide button range, queen-six suited has {heroEquity} raw equity. You will not reach showdown every time, because you act first after the flop, but the gap is large enough to survive that. Suited hands also flop flush draws, which makes them easier to continue with. Plan to fold when you miss completely; the discount was the reason to look.",
+  "whatWouldChange": "Against a 4 BB raise, or from any seat except the big blind, you would fold this hand.",
+  "concepts": [
+    "big blind defense",
+    "pot odds",
+    "position"
+  ],
+  "assumptions": [
+    "Button range (estimate): 22+, A2s+, K3s+, Q6s+, J7s+, T7s+, 97s+, 86s+, 75s+, 65s, 54s, A2o+, K8o+, Q9o+, J9o+, T9o.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

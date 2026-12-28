@@ -1,0 +1,109 @@
+{
+  "format": "tournament",
+  "id": "all-in-calls-004",
+  "unit": 5,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 8,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Kh",
+        "9c"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "allin"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "callPush"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The button pushes about half of all hands",
+      "fits": true
+    },
+    {
+      "label": "King-nine cannot beat an all-in",
+      "fits": false,
+      "note": "Against {pushShare} of hands it wins {heroEquity} of the time."
+    },
+    {
+      "label": "I already have a blind in the pot",
+      "fits": true
+    }
+  ],
+  "explanation": "Eight big blinds on the button is a stack that must move. The balanced push is about {pushShare} of hands, including many queens, jacks and small suited cards that you beat. You win {heroEquity} of the time and need only {equityNeeded}. The call gains about {callGain}. If you feel you are “just hoping”, remember the price: you pay {toCall} for a pot of {pot}. You will lose this hand about half the time and still be right every time.",
+  "whatWouldChange": "Against an UTG push, or on the bubble with prize money close, king-nine would be a fold.",
+  "concepts": [
+    "calling all-ins",
+    "big blind defense"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

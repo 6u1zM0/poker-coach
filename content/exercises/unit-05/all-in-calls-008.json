@@ -1,0 +1,109 @@
+{
+  "format": "tournament",
+  "id": "all-in-calls-008",
+  "unit": 5,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 12,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "4h",
+        "4d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "allin"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "callPush"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "A pair beats most of a wide range before the flop",
+      "fits": true
+    },
+    {
+      "label": "Fours are too small",
+      "fits": false,
+      "note": "Every pair beats every unpaired hand before the board comes. You win {heroEquity} here."
+    },
+    {
+      "label": "The price is good",
+      "fits": true
+    }
+  ],
+  "explanation": "Small pairs look weak, but against a wide all-in they do well. The button pushes about {pushShare} of hands at this depth, and most of them are unpaired. Against two higher cards you are close to a coin flip, slightly ahead. Only bigger pairs hurt you, and there are not many. In total you win {heroEquity} of the time and need {equityNeeded}, so calling gains about {callGain}. You will not enjoy watching the board, because almost every card can hurt you. The maths does not mind.",
+  "whatWouldChange": "If UTG had pushed, more of their range would be bigger pairs and fours would be a fold or very close.",
+  "concepts": [
+    "calling all-ins",
+    "small pairs"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

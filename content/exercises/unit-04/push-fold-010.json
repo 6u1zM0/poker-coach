@@ -1,0 +1,75 @@
+{
+  "format": "tournament",
+  "id": "push-fold-010",
+  "unit": 4,
+  "level": 1,
+  "question": "Table talk. Blinds are 0.5 and 1 BB, and the big blind pays a 1 BB ante. If you fold every hand, how much does one full round cost you?",
+  "check": {
+    "type": "quiz",
+    "unit": "BB",
+    "answer": {
+      "fn": "startingPot",
+      "players": 8,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "values": [
+      1,
+      1.5,
+      2.5,
+      4
+    ]
+  },
+  "numbers": {
+    "lostPct": {
+      "fn": "fraction",
+      "part": 2.5,
+      "whole": 10
+    }
+  },
+  "options": [
+    {
+      "label": "1 BB",
+      "verdict": "mistake"
+    },
+    {
+      "label": "1.5 BB",
+      "verdict": "mistake"
+    },
+    {
+      "label": "2.5 BB",
+      "verdict": "best"
+    },
+    {
+      "label": "4 BB",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Both blinds plus the ante",
+      "fits": true
+    },
+    {
+      "label": "Only the big blind hurts",
+      "fits": false,
+      "note": "The small blind and the ante add up to more than the big blind itself."
+    },
+    {
+      "label": "Every seat comes round once",
+      "fits": true
+    }
+  ],
+  "explanation": "Once per round you pay the big blind, the small blind and the ante: {answerBB} in total. With 10 BB, that is {lostPct} of your stack gone in a single round, without playing a hand. After two rounds of waiting you have about 5 BB, and then opponents call you with almost anything because the price is so good. That is why short-stack strategy is active. You do not push because you are desperate. You push while your stack can still make people fold.",
+  "whatWouldChange": "With 40 BB the same round costs little, so you can be patient.",
+  "concepts": [
+    "push/fold",
+    "stack depth"
+  ],
+  "assumptions": [
+    "Every player pays both blinds and one ante once per round."
+  ],
+  "confidence": "computed"
+}

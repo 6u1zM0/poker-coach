@@ -1,0 +1,87 @@
+{
+  "id": "after-the-defense",
+  "title": "You called from the big blind. Now what?",
+  "unit": 3,
+  "concepts": [
+    "big blind defense",
+    "c-bets",
+    "pot odds"
+  ],
+  "numbers": {
+    "pricePct": {
+      "fn": "price",
+      "pot": 7.6,
+      "call": 1.7
+    },
+    "missPct": {
+      "fn": "inARow",
+      "chance": 0.675,
+      "times": 1
+    },
+    "midPct": {
+      "fn": "equity",
+      "hand": "7c6c",
+      "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o",
+      "board": "Jh7d3c"
+    },
+    "airPct": {
+      "fn": "equity",
+      "hand": "Jc9c",
+      "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o",
+      "board": "As8d4h"
+    },
+    "betPct": {
+      "fn": "foldsNeeded",
+      "pot": 5.9,
+      "risk": 1.7
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Calling more often from the big blind is only half of the skill. If you then fold every flop that does not hit you hard, the good price was wasted. If you never fold, you lose even more. This lecture is about the middle."
+    },
+    {
+      "type": "text",
+      "text": "After you call, you act first, so check most of the time to the player who raised. Many opponents then make a small bet with nearly their whole range. Such a bet asks for little equity, and they need few folds to profit: a bet of 1.7 BB into 5.9 BB works if you fold {betPct} of the time. So you cannot fold everything that missed."
+    },
+    {
+      "type": "example",
+      "text": "You called a button raise, and they bet 1.7 BB into 5.9 BB. You need {pricePct}. On J♥ 7♦ 3♣ with 7♣ 6♣, you have middle pair and {midPct} equity against a normal button range. That is an easy call. On A♠ 8♦ 4♥ with J♣ 9♣, you have {airPct}. It looks close, but you will rarely reach the showdown for free, so fold."
+    },
+    {
+      "type": "text",
+      "text": "Continue against a small bet with any pair, with real draws, and with two high cards that also have a small extra chance, such as a possible straight or flush. Give up with hands that have no pair and no draw, above all when the board shows an ace or a king."
+    },
+    {
+      "type": "text",
+      "text": "Look at the size. Against a large bet, you need more, so weak pairs without help can go. If they bet big again on the turn, most one-pair hands below top pair should give up too."
+    },
+    {
+      "type": "text",
+      "text": "Raise now and then. Very strong hands and strong draws are the best candidates. A check-raise wins bigger pots with your good hands and makes opponents think twice before they bet with nothing."
+    },
+    {
+      "type": "takeaway",
+      "text": "Against a small bet, keep every pair and every real draw. Let the complete misses go."
+    }
+  ],
+  "check": {
+    "question": "You defended with J♣ 9♣. The flop is A♠ 8♦ 4♥ and the button makes a small bet. What do you do?",
+    "options": [
+      {
+        "label": "Fold",
+        "correct": true
+      },
+      {
+        "label": "Call, because the bet is small",
+        "correct": false
+      },
+      {
+        "label": "Go all-in",
+        "correct": false
+      }
+    ],
+    "explanation": "No pair and no draw on an ace-high board: this is the kind of hand that should go."
+  }
+}

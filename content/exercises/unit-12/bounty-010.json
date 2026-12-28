@@ -1,0 +1,50 @@
+{
+  "format": "tournament",
+  "id": "bounty-010",
+  "unit": 12,
+  "level": 3,
+  "question": "Table talk. You have 8 BB in a bounty tournament, and the players in the blinds cover you. Compared with a normal tournament, how should your all-in range change?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "Fewer weak bluffs, because they call more often",
+      "verdict": "best"
+    },
+    {
+      "label": "More weak hands, because they fear the bounty",
+      "verdict": "mistake"
+    },
+    {
+      "label": "No change if I do not know the players",
+      "verdict": "acceptable"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "My bounty makes them call wider",
+      "fits": true
+    },
+    {
+      "label": "A bounty protects me",
+      "fits": false,
+      "note": "It works the other way round. Your bounty is a reward for calling you."
+    },
+    {
+      "label": "I need hands that win when called",
+      "fits": true
+    }
+  ],
+  "explanation": "Your bounty is a reward for everyone who covers you. So the blinds should call your all-in with more hands than usual, and most players do. That reduces your fold equity, and weak hands like nine-five lose their profit. Hands that do well when called, such as pairs, good aces and big kings, gain value, because worse hands now pay you off. So keep pushing your solid hands and drop the worst ones. If you know nothing about the players, staying near your normal range is a reasonable start.",
+  "whatWouldChange": "If you covered both blinds, you would have a chance at their bounties and could push wider.",
+  "concepts": [
+    "bounties",
+    "push/fold",
+    "fold equity"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "debatable"
+}

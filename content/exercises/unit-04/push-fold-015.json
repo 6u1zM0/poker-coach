@@ -1,0 +1,102 @@
+{
+  "format": "tournament",
+  "id": "push-fold-015",
+  "unit": 4,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 15,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Kd",
+        "4d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "It is right on the edge",
+      "fits": true
+    },
+    {
+      "label": "A suited king is an easy push",
+      "fits": false,
+      "note": "Not at 15 BB. The gain is only about {pushGain}, so close to nothing."
+    },
+    {
+      "label": "Suited cards help when called",
+      "fits": true
+    }
+  ],
+  "explanation": "This is the edge of the range. At 15 BB on the button, a balanced all-in is about {pushShare} of hands, and king-four suited is practically break-even. All-in and fold are therefore equally good answers. Do not spend energy on spots like this at the table. What decides is information: do the blinds call too tightly or too loosely? Remember also that at 15 BB a third option exists. Many good players make a small raise here and fold to a re-raise. We compare only all-in and fold.",
+  "whatWouldChange": "With 10 BB it would be a clear push. With 20 BB, a small raise is usually better than all-in.",
+  "concepts": [
+    "push/fold",
+    "small raise"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

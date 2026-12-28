@@ -1,0 +1,116 @@
+{
+  "format": "tournament",
+  "id": "all-in-calls-010",
+  "unit": 5,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 32,
+      "SB": 33,
+      "BB": 15
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Ks",
+        "Js"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "allin"
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "BB",
+    "range": "22+,A2s+,A7o+,K9s+,KTo+,QTs+,QJo,JTs"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Their range is wide because mine is wide",
+      "fits": true
+    },
+    {
+      "label": "The price is good",
+      "fits": true
+    },
+    {
+      "label": "A re-raise all-in means a monster",
+      "fits": false,
+      "note": "Not from 15 BB against a button raise. Good players do this with many hands."
+    }
+  ],
+  "explanation": "You raised from the button, and a good big blind knows your range is wide. So they can go all-in with many hands. Against our estimate, about {villainRange} of hands, king-jack suited wins {heroEquity}. You pay {toCall} for {pot} and need {equityNeeded}, so calling gains about {callGain}. When you raise with a short stack behind you, decide in advance which hands will call an all-in. That way you are never surprised, and you do not raise hands that hate being re-raised.",
+  "whatWouldChange": "If you had raised from UTG, their range would be much stronger and you would fold.",
+  "concepts": [
+    "calling all-ins",
+    "facing a re-shove",
+    "pot odds"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): 22+, A2s+, A7o+, K9s+, KTo+, QTs+, QJo, JTs.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

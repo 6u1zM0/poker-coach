@@ -1,0 +1,49 @@
+{
+  "format": "tournament",
+  "id": "final-table-001",
+  "unit": 11,
+  "level": 1,
+  "question": "Table talk. Final table, five players left. You have 12 BB. One player has 1.5 BB and pays the big blind next hand. Each place pays clearly more. How should you play this hand?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "Fold close hands and let the short stack risk elimination first",
+      "verdict": "best"
+    },
+    {
+      "label": "Go all-in quickly before the blinds hurt",
+      "verdict": "mistake"
+    },
+    {
+      "label": "Call all-ins as usual",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "I may gain a place without risk",
+      "fits": true
+    },
+    {
+      "label": "I should not care about one place",
+      "fits": false,
+      "note": "Each place pays clearly more. That is real money for simply folding."
+    },
+    {
+      "label": "They cannot avoid the blind",
+      "fits": true
+    }
+  ],
+  "explanation": "A pay jump is the difference between the prize for one place and the next. When another player is almost forced to go all-in in the next hand, folding a close hand has extra value: you may move up without risking anything. So drop the small edges for a hand or two. This does not mean folding aces, and it does not mean waiting for ever. With 12 BB, the blinds will reach you soon. Look at the stacks first, then at the blinds, then at your cards.",
+  "whatWouldChange": "If you were the shortest stack yourself, waiting would help the others, not you.",
+  "concepts": [
+    "final table",
+    "pay jumps"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "standard"
+}

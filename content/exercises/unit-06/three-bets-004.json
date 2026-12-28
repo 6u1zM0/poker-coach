@@ -1,0 +1,107 @@
+{
+  "format": "tournament",
+  "id": "three-bets-004",
+  "unit": 6,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 60,
+      "UTG+1": 55,
+      "MP": 70,
+      "HJ": 50,
+      "CO": 62,
+      "BTN": 58,
+      "SB": 45,
+      "BB": 60
+    },
+    "hero": {
+      "position": "CO",
+      "cards": [
+        "Kc",
+        "Qd"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "UTG",
+    "range": "44+,A3s+,K9s+,Q9s+,J9s+,T9s,98s,ATo+,KJo+"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 7
+      },
+      "verdict": "inaccuracy"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "UTG’s range contains many better hands",
+      "fits": true
+    },
+    {
+      "label": "Two big cards are always worth a call",
+      "fits": false,
+      "note": "Against late raises, yes. UTG has AK, AQ and big pairs far more often."
+    },
+    {
+      "label": "Three players can still act behind me",
+      "fits": true
+    }
+  ],
+  "explanation": "King-queen is a strong hand when you are first to raise. Facing an UTG raise it shrinks. Their range is only about {villainRange} of hands, and your equity against it is {heroEquity}. Worse, the hands that hurt you share your cards: ace-king and ace-queen beat you when you both make a pair. Folding is a sound, simple answer. Calling is acceptable if the players behind you are quiet. Re-raising turns a decent hand into a bluff, because only better hands continue.",
+  "whatWouldChange": "If the raise came from the hijack or the button, king-queen would be good enough to play.",
+  "concepts": [
+    "3-betting",
+    "position",
+    "domination"
+  ],
+  "assumptions": [
+    "UTG range (estimate): 44+, A3s+, K9s+, Q9s+, J9s+, T9s, 98s, ATo+, KJo+.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "debatable"
+}

@@ -1,0 +1,74 @@
+{
+  "format": "tournament",
+  "id": "bounty-003",
+  "unit": 12,
+  "level": 1,
+  "question": "Table talk. The small blind goes all-in and you cover them. The pot is 12 BB and the call costs 9 BB. Their bounty is worth about 5 BB. How much equity do you need?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "bountyPrice",
+      "pot": 12,
+      "call": 9,
+      "bounty": 5
+    },
+    "values": [
+      0.25,
+      0.35,
+      0.43,
+      0.5
+    ]
+  },
+  "numbers": {
+    "plainPct": {
+      "fn": "price",
+      "pot": 12,
+      "call": 9
+    }
+  },
+  "options": [
+    {
+      "label": "25%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "35%",
+      "verdict": "best"
+    },
+    {
+      "label": "43%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "50%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Add the bounty to the final pot",
+      "fits": true
+    },
+    {
+      "label": "The bounty does not change the price",
+      "fits": false,
+      "note": "You win it together with the pot, so it belongs in the sum. Without it you would need {plainPct}."
+    },
+    {
+      "label": "9 out of 26",
+      "fits": true
+    }
+  ],
+  "explanation": "Without a bounty you pay 9 BB for a final pot of 21 BB, so you need {plainPct}. With a bounty you win 5 BB more whenever you win the hand. Add it to the final pot: 9 out of 26 is {answerPct}. That difference turns many folds into calls. The method is always the same: pot, plus your call, plus the bounty in BB, then divide your call by the total. If you split the pot, you do not get the bounty, so this shortcut is very slightly generous.",
+  "whatWouldChange": "If they covered you, the bounty would not count and you would need {plainPct} again.",
+  "concepts": [
+    "bounties",
+    "pot odds",
+    "calling all-ins"
+  ],
+  "assumptions": [
+    "The bounty value of 5 BB is given.",
+    "No other betting and no prize-money pressure."
+  ],
+  "confidence": "computed"
+}

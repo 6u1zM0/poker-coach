@@ -1,0 +1,85 @@
+{
+  "id": "bluff-catching",
+  "title": "Catching bluffs with arithmetic, not courage",
+  "unit": 8,
+  "concepts": [
+    "bluff catching",
+    "river",
+    "pot odds"
+  ],
+  "numbers": {
+    "halfPct": {
+      "fn": "price",
+      "pot": 15,
+      "call": 5
+    },
+    "potPct": {
+      "fn": "price",
+      "pot": 20,
+      "call": 10
+    },
+    "twoThirdPct": {
+      "fn": "price",
+      "pot": 15,
+      "call": 6
+    },
+    "mixPct": {
+      "fn": "fraction",
+      "part": 8,
+      "whole": 24
+    },
+    "lowPct": {
+      "fn": "fraction",
+      "part": 3,
+      "whole": 19
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Your opponent makes a big bet on the river. You have one pair. It loses to every strong hand and beats every bluff. Such a hand is called a bluff-catcher, and the decision feels like a test of courage. It is not. It is a question of counting."
+    },
+    {
+      "type": "text",
+      "text": "Start with the price. A half-pot bet asks for {halfPct}, a full-pot bet for {potPct}. Then turn the question around: how many of their hands must be bluffs? With a bluff-catcher, your equity is simply the share of bluffs in their range."
+    },
+    {
+      "type": "example",
+      "text": "The pot is 10 BB and they bet 10 BB, so you need {potPct}. You count 16 combinations of strong hands and 8 of missed draws. Bluffs make up {mixPct} of the total: exactly break-even, so call or fold as you like. Now the same bet on a dry board: still 16 strong combinations, but you find only 3 bluffs. That is {lowPct}, far below the price. Fold, and do not wonder about it afterwards."
+    },
+    {
+      "type": "text",
+      "text": "Now look for the bluffs. Which draws were possible on the flop, and did they miss? If you can name several, a call is reasonable. If the board was dry and nothing could miss, there are few natural bluffs. If the most obvious draw just arrived, many of the old bluffs have become real hands."
+    },
+    {
+      "type": "text",
+      "text": "Then look at the player. Most people at low stakes bluff less on the river than strong theory suggests, especially after betting three times. A quiet player who suddenly bets big has it. Somebody who has already shown bluffs deserves more calls."
+    },
+    {
+      "type": "text",
+      "text": "One more tip: the exact strength of your pair matters less than you think. Second pair and top pair are often the same hand here. They beat the bluffs and lose to the rest."
+    },
+    {
+      "type": "takeaway",
+      "text": "Name the missed draws. If you cannot find enough of them for the price, fold."
+    }
+  ],
+  "check": {
+    "question": "A quiet player bets the full pot on the river. The board was dry and no draw missed. You have top pair. What now?",
+    "options": [
+      {
+        "label": "Fold",
+        "correct": true
+      },
+      {
+        "label": "Call, because top pair is strong",
+        "correct": false
+      },
+      {
+        "label": "Raise, to make them fold",
+        "correct": false
+      }
+    ],
+    "explanation": "You need {potPct} bluffs, and there are hardly any natural ones, least of all from a quiet player."
+  }
+}

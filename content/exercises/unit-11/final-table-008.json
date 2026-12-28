@@ -1,0 +1,93 @@
+{
+  "format": "tournament",
+  "id": "final-table-008",
+  "unit": 11,
+  "level": 3,
+  "hand": {
+    "stage": "final table",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "HJ": 2.5,
+      "CO": 14,
+      "BTN": 30,
+      "SB": 14,
+      "BB": 20
+    },
+    "hero": {
+      "position": "CO",
+      "cards": [
+        "Ac",
+        "Td"
+      ]
+    },
+    "events": [
+      {
+        "seat": "HJ",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push",
+    "payouts": [
+      34,
+      25,
+      18,
+      13,
+      10
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Prize money cancels most of the profit",
+      "fits": true
+    },
+    {
+      "label": "Ace-ten with 14 BB is a clear push",
+      "fits": false,
+      "note": "Without pay jumps, yes. Here the chip leader is behind you and a tiny stack is about to bust."
+    },
+    {
+      "label": "A 2.5 BB stack may bust soon",
+      "fits": true
+    }
+  ],
+  "explanation": "Without prizes this is a comfortable push. Now look around. The hijack has only 2.5 BB, and the chip leader sits right behind you on the button with 30 BB and can call without fear. Counted in prize money, all-in gains only about {pushGain}, which is almost nothing. Push or fold: both are fine. The balanced range shrinks to about {pushShare} of hands. When a small stack is about to bust and a big one can call you, your close pushes lose their value first.",
+  "whatWouldChange": "If the short stack had just bust, all-in would earn a little more, though it would still be close.",
+  "concepts": [
+    "final table",
+    "push/fold",
+    "pay jumps",
+    "ICM"
+  ],
+  "assumptions": [
+    "5 players left, all in the money.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Prizes: 34, 25, 18, 13, 10 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

@@ -1,0 +1,109 @@
+{
+  "format": "tournament",
+  "id": "all-in-calls-009",
+  "unit": 5,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 10,
+      "BTN": 25,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Qc",
+        "Jc"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "allin"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "callPush"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Live, suited cards at a good price",
+      "fits": true
+    },
+    {
+      "label": "Queen-high cannot call",
+      "fits": false,
+      "note": "It can when the price is right: you need {equityNeeded} and have {heroEquity}."
+    },
+    {
+      "label": "The cutoff pushes wide",
+      "fits": true
+    }
+  ],
+  "explanation": "Nothing about queen-high feels strong, and you are behind most hands the cutoff can have. But the gap is smaller than it feels. The balanced push is about {pushShare} of hands, and queen-jack suited wins {heroEquity} against it, thanks to straights, flushes and live cards. The price asks for {equityNeeded}. Calling gains about {callGain}. Notice that you are the underdog and still right to call. The blinds and antes in the middle pay for the difference.",
+  "whatWouldChange": "With queen-jack offsuit it is closer, and against a tight player it becomes a fold.",
+  "concepts": [
+    "calling all-ins",
+    "pot odds"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

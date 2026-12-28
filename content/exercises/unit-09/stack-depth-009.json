@@ -1,0 +1,144 @@
+{
+  "format": "tournament",
+  "id": "stack-depth-009",
+  "unit": 9,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 16,
+      "SB": 33,
+      "BB": 20
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Kh",
+        "Tc"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Kd",
+          "9s",
+          "4s"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 2.5
+      },
+      {
+        "seat": "BB",
+        "type": "allin"
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "BB",
+    "range": "K2s-K9s,KJo-K8o,99,44,98s,97s,T9s,J9s,A4s,A9s",
+    "combos": [
+      "QsJs",
+      "JsTs",
+      "8s7s",
+      "7s6s",
+      "As5s",
+      "As3s"
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Little money behind compared with the pot",
+      "fits": true
+    },
+    {
+      "label": "One pair cannot call an all-in",
+      "fits": false,
+      "note": "With 100 BB, often true. Here you started with 16 BB, and top pair is strong enough."
+    },
+    {
+      "label": "They can have draws and weaker pairs",
+      "fits": true
+    }
+  ],
+  "explanation": "You began with 16 BB, so on the flop the stacks were small compared with the pot. That makes top pair a hand for all your chips. You pay {toCall} for a pot of {pot} and need {equityNeeded}. Against pairs, weaker kings, draws and a few sets, you win {heroEquity} of the time, so calling gains about {callGain}. If you bet with top pair at this depth and then fold to a raise, you give up a hand that is ahead more often than not. Decide before you bet that you will call.",
+  "whatWouldChange": "With 100 BB stacks, an all-in like this would mean a much stronger hand, and folding would be right.",
+  "concepts": [
+    "stack depth",
+    "SPR",
+    "top pair"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): K2s-K9s, KJo-K8o, 99, 44, 98s, 97s, T9s, J9s, A4s, A9s, plus Q♠J♠, J♠10♠, 8♠7♠, 7♠6♠, A♠5♠, A♠3♠.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

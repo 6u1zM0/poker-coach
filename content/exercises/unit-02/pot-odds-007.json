@@ -1,0 +1,74 @@
+{
+  "format": "tournament",
+  "id": "pot-odds-007",
+  "unit": 2,
+  "level": 1,
+  "question": "Table talk. On the turn you hold 9♣ 8♦. The board is 7♠ 6♥ K♦ 2♣ and your opponent shows A♠ K♥. How often do you win?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "hit",
+      "outs": 8,
+      "cards": 44,
+      "seen": 1
+    },
+    "values": [
+      0.09,
+      0.18,
+      0.32,
+      0.5
+    ]
+  },
+  "numbers": {
+    "flopPct": {
+      "fn": "hit",
+      "outs": 8,
+      "cards": 45,
+      "seen": 2
+    }
+  },
+  "options": [
+    {
+      "label": "9%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "18%",
+      "verdict": "best"
+    },
+    {
+      "label": "32%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "50%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Eight outs, one card to come",
+      "fits": true
+    },
+    {
+      "label": "Eight outs give about a third",
+      "fits": false,
+      "note": "That is close with two cards to come ({flopPct}). On the turn only one card is left."
+    },
+    {
+      "label": "Any ten or five wins",
+      "fits": true
+    }
+  ],
+  "explanation": "You need a ten or a five to complete a straight. There are four of each, so you have eight outs. A nine or eight would not help, because a pair of kings still beats it. Of the 44 unknown cards, 8 win, which is about {answerPct}. The quick method: with one card to come, count about two points per out. With two cards to come, count about four per out, which overestimates slightly. From the flop the same draw gets there about {flopPct} of the time.",
+  "whatWouldChange": "With a gutshot, only four cards would help and your chance would be half as big.",
+  "concepts": [
+    "outs",
+    "draws",
+    "equity"
+  ],
+  "assumptions": [
+    "Your opponent’s two cards are known, so 44 cards are unknown."
+  ],
+  "confidence": "computed"
+}

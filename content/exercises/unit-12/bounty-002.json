@@ -1,0 +1,65 @@
+{
+  "format": "tournament",
+  "id": "bounty-002",
+  "unit": 12,
+  "level": 1,
+  "question": "Table talk. In a knockout tournament, half of each buy-in goes to the prize pool and half to a fixed bounty. A starting stack is 10,000 chips. The big blind is now 1,000. Roughly how many BB is one bounty worth?",
+  "check": {
+    "type": "quiz",
+    "unit": "BB",
+    "answer": {
+      "fn": "fraction",
+      "part": 10000,
+      "whole": 1000
+    },
+    "values": [
+      2,
+      5,
+      10,
+      20
+    ]
+  },
+  "numbers": {},
+  "options": [
+    {
+      "label": "2 BB",
+      "verdict": "mistake"
+    },
+    {
+      "label": "5 BB",
+      "verdict": "mistake"
+    },
+    {
+      "label": "10 BB",
+      "verdict": "best"
+    },
+    {
+      "label": "20 BB",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Half a buy-in bought 10,000 chips",
+      "fits": true
+    },
+    {
+      "label": "It is always worth 5 BB",
+      "fits": false,
+      "note": "The value in BB changes as the blinds go up. Divide again at every level."
+    },
+    {
+      "label": "The bounty costs the same half",
+      "fits": true
+    }
+  ],
+  "explanation": "Translate the bounty into chips. Half of the buy-in went to the prize pool, and that half bought 10,000 chips. The bounty costs the same amount, so it is worth roughly 10,000 chips as well. With a big blind of 1,000, that is {answerBB}. At a big blind of 200 it would have been 50 BB, and at 5,000 only 2 BB. So bounties are huge early and shrink as the tournament goes on. It is a rough guide, not an exact value, but good enough for the table.",
+  "whatWouldChange": "With the blinds twice as high, the same bounty would be worth half as many BB.",
+  "concepts": [
+    "bounties"
+  ],
+  "assumptions": [
+    "A rough guide: the prize-pool half bought one starting stack, and the bounty costs the same amount. ICM effects are ignored."
+  ],
+  "confidence": "computed"
+}

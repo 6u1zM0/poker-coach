@@ -1,0 +1,113 @@
+{
+  "format": "tournament",
+  "id": "stack-depth-005",
+  "unit": 9,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 35,
+      "BTN": 22,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "9h",
+        "9d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "raise",
+        "to": 2.2
+      }
+    ]
+  },
+  "check": {
+    "type": "jam",
+    "villain": "CO",
+    "range": "22+,A2s+,K6s+,Q8s+,J8s+,T8s+,97s+,87s,76s,A7o+,KTo+,QTo+,JTo",
+    "callRange": "77+,A9s+,ATo+,KJs+,KQo"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "They fold often and I do well when called",
+      "fits": true
+    },
+    {
+      "label": "22 BB is ideal for a re-shove",
+      "fits": true
+    },
+    {
+      "label": "A small re-raise saves chips",
+      "fits": false,
+      "note": "After a small re-raise you cannot fold any more anyway. All-in gives them the hardest decision."
+    }
+  ],
+  "explanation": "With 22 BB, a small re-raise would put about a third of your stack in the middle, and you could not fold afterwards. So go straight to all-in. The cutoff opens about {villainRange} of hands and by our estimate folds {foldShare} of them. When called, nines still win {calledEquity}. All-in gains about {jamGain} over folding. Calling leaves you guessing on every flop with an overcard, and those come more often than not. Medium pairs at this depth are made for the re-shove.",
+  "whatWouldChange": "With 60 BB you would only call, and use your position after the flop.",
+  "concepts": [
+    "stack depth",
+    "re-shoving",
+    "pairs"
+  ],
+  "assumptions": [
+    "The blinds are assumed to fold.",
+    "Cutoff range (estimate): 22+, A2s+, K6s+, Q8s+, J8s+, T8s+, 97s+, 87s, 76s, A7o+, KTo+, QTo+, JTo.",
+    "They call the all-in with 77+, A9s+, ATo+, KJs+, KQo and fold the rest (estimate).",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

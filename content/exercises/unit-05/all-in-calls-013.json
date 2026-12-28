@@ -1,0 +1,103 @@
+{
+  "format": "tournament",
+  "id": "all-in-calls-013",
+  "unit": 5,
+  "level": 3,
+  "question": "Table talk. Everyone has 10 BB. The small blind goes all-in after everybody folds. Both players play balanced ranges. About how many of all hands should the big blind call with?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "callShare",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 6,
+      "caller": 7
+    },
+    "values": [
+      0.15,
+      0.3,
+      0.54,
+      0.8
+    ]
+  },
+  "numbers": {
+    "sbPct": {
+      "fn": "pushShare",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 6
+    },
+    "j7Pct": {
+      "fn": "equity",
+      "hand": "Jh7h",
+      "range": "22+,A2+,K2+,Q2+,J2s+,T2s+,94s+,84s+,74s+,64s+,53s+,J5o+,T7o+,97o+"
+    }
+  },
+  "options": [
+    {
+      "label": "15%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "30%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "54%",
+      "verdict": "best"
+    },
+    {
+      "label": "80%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "They push most hands, so I call many",
+      "fits": true
+    },
+    {
+      "label": "Only good aces and pairs can call",
+      "fits": false,
+      "note": "That would be far too tight. They would profit from pushing any two cards."
+    },
+    {
+      "label": "The price is far below even money",
+      "fits": true
+    }
+  ],
+  "explanation": "The small blind should push about {sbPct} of hands. To stop them from stealing for free, the big blind has to call with about {answerPct}. Most players guess much lower. All aces, nearly all kings, most queens and good connected cards are included. If you call with only the top fifteen or thirty hands in a hundred, the small blind can push any two cards and profit. You do not need to be brave here. You need to know the number, and trust it when it feels uncomfortable.",
+  "whatWouldChange": "With 20 BB each, both the push and the call would be much tighter.",
+  "concepts": [
+    "calling all-ins",
+    "big blind defense"
+  ],
+  "assumptions": [
+    "Balanced ranges with 10 BB each and a 0.125 BB ante per player, found by the app’s own solver."
+  ],
+  "confidence": "computed"
+}

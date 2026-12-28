@@ -1,0 +1,114 @@
+{
+  "format": "tournament",
+  "id": "three-bets-012",
+  "unit": 6,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 60,
+      "UTG+1": 55,
+      "MP": 70,
+      "HJ": 50,
+      "CO": 62,
+      "BTN": 58,
+      "SB": 45,
+      "BB": 60
+    },
+    "hero": {
+      "position": "SB",
+      "cards": [
+        "As",
+        "Qs"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "BTN",
+        "type": "call"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "CO",
+    "range": "22+,A2s+,K6s+,Q8s+,J8s+,T8s+,97s+,87s,76s,A7o+,KTo+,QTo+,JTo"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 12
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Extra money from the caller",
+      "fits": true
+    },
+    {
+      "label": "I do not want to play out of position against two",
+      "fits": true
+    },
+    {
+      "label": "Two players in means I need aces or kings",
+      "fits": false,
+      "note": "The caller usually has a medium hand, and the raiser is squeezed between you two."
+    }
+  ],
+  "explanation": "One player raised and another called, so {pot} is already in the middle. A big re-raise here is called a squeeze. Ace-queen suited has {heroEquity} equity against the cutoff’s range alone, and the button usually would have re-raised a premium hand. Make it large, about 12 BB: two opponents, and you will be out of position. Often everybody folds and you win a nice pot at once. If one of them calls, you still hold a very good hand. Calling is playable but leaves you first to act against two ranges.",
+  "whatWouldChange": "If the first raise came from UTG, calling would be better than squeezing.",
+  "concepts": [
+    "3-betting",
+    "squeeze"
+  ],
+  "assumptions": [
+    "Cutoff range (estimate): 22+, A2s+, K6s+, Q8s+, J8s+, T8s+, 97s+, 87s, 76s, A7o+, KTo+, QTo+, JTo.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

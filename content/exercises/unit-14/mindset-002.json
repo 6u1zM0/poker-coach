@@ -1,0 +1,70 @@
+{
+  "format": "tournament",
+  "id": "mindset-002",
+  "unit": 14,
+  "level": 1,
+  "question": "Table talk. You play five coin flips in one evening. What is the chance that you lose all five?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "inARow",
+      "chance": 0.5,
+      "times": 5
+    },
+    "values": [
+      0.01,
+      0.03,
+      0.1,
+      0.2
+    ]
+  },
+  "numbers": {
+    "fourPct": {
+      "fn": "inARow",
+      "chance": 0.5,
+      "times": 4
+    }
+  },
+  "options": [
+    {
+      "label": "1%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "3%",
+      "verdict": "best"
+    },
+    {
+      "label": "10%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "20%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Halve it five times",
+      "fits": true
+    },
+    {
+      "label": "It is practically impossible",
+      "fits": false,
+      "note": "About one evening in 32. If you play often, it will happen to you."
+    },
+    {
+      "label": "One in 32",
+      "fits": true
+    }
+  ],
+  "explanation": "Multiply one half by itself five times: that is one in 32, or about {answerPct}. Rare for one evening, but if you play a few times a week, you will meet it several times a year. Losing four in a row happens {fourPct} of the time. When it does, it feels as if the site is against you or your game has fallen apart. Neither follows from it. Normal luck simply looks like this. Judge your decisions, not the last five results.",
+  "whatWouldChange": "If you were a clear favorite each time, losing five in a row would be much rarer, but still possible.",
+  "concepts": [
+    "variance"
+  ],
+  "assumptions": [
+    "Each flip is treated as exactly even."
+  ],
+  "confidence": "computed"
+}

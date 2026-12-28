@@ -1,0 +1,48 @@
+{
+  "format": "tournament",
+  "id": "mindset-004",
+  "unit": 14,
+  "level": 1,
+  "question": "Table talk. You lose a big pot to a lucky river card. You feel hot and want to win it back at once. What is the best next step?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "Fold the next hands or take a short break",
+      "verdict": "best"
+    },
+    {
+      "label": "Play more hands to win it back",
+      "verdict": "mistake"
+    },
+    {
+      "label": "Move up in stakes",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Anger makes me call and bluff too much",
+      "fits": true
+    },
+    {
+      "label": "The chips must come back quickly",
+      "fits": false,
+      "note": "There is no deadline. The next good decision is worth just as much in ten minutes."
+    },
+    {
+      "label": "The cards do not remember",
+      "fits": true
+    }
+  ],
+  "explanation": "Playing worse because of emotion is called tilt. It is expensive, because one angry decision can cost more than the bad beat itself. Decide in advance what you will do, while you are calm. For example: fold the next hands unless they are strong, breathe, stand up, drink some water. In a tournament you can skip a few hands for a small price. If the feeling stays, finish your session after this tournament. Poker continues tomorrow. Protecting your decisions is part of your skill, not a weakness.",
+  "whatWouldChange": "If you notice that you are calm and curious about the hand, simply play on.",
+  "concepts": [
+    "tilt"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "standard"
+}

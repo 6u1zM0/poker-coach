@@ -1,0 +1,102 @@
+{
+  "format": "tournament",
+  "id": "push-fold-009",
+  "unit": 4,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 10,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Jc",
+        "6h"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Too weak, even on the button",
+      "fits": true
+    },
+    {
+      "label": "Short stacks must push any two cards",
+      "fits": false,
+      "note": "Not at 10 BB. Two players can still call, and they need only a fair hand."
+    },
+    {
+      "label": "I still have time to wait",
+      "fits": true
+    }
+  ],
+  "explanation": "The button is a good seat to push from, but it does not turn every hand into a push. With 10 BB, a balanced range is about {pushShare} of hands: most aces and kings, pairs, and good connected cards. Jack-six offsuit is well below the line. When called it is usually behind and rarely has straights or flushes to help. Pushing loses about {loss} compared with folding. You have 10 BB, not 3 BB. You can afford to pass on a bad hand and use your fold equity with a better one.",
+  "whatWouldChange": "Against two blinds who hardly ever call, or with a suited hand such as J8 suited, a push would make sense.",
+  "concepts": [
+    "push/fold",
+    "discipline"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

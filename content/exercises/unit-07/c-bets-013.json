@@ -1,0 +1,135 @@
+{
+  "format": "tournament",
+  "id": "c-bets-013",
+  "unit": 7,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 60,
+      "UTG+1": 55,
+      "MP": 70,
+      "HJ": 50,
+      "CO": 62,
+      "BTN": 58,
+      "SB": 45,
+      "BB": 60
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Qd",
+        "Qs"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "raise",
+        "to": 10
+      },
+      {
+        "seat": "BTN",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Ac",
+          "8d",
+          "3s"
+        ]
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BTN",
+    "range": "TT-66,AJs-A7s,A5s,AQo-ATo,KJs+,KQo,QJs,JTs,T9s,98s,87s"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "check"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 6
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The ace is bad for my hand",
+      "fits": true
+    },
+    {
+      "label": "Worse pairs may bet or check behind",
+      "fits": true
+    },
+    {
+      "label": "I re-raised, so I must keep betting",
+      "fits": false,
+      "note": "Your range is strong here, but this exact hand no longer needs a big pot."
+    }
+  ],
+  "explanation": "You re-raised before the flop and got an ace, the card you did not want. Your range still likes this board, because you have many aces. This hand, however, sits in the middle. Queens beat all smaller pairs and lose to any ace. You have {heroEquity} equity against our estimate. Checking keeps the pot small and gives them a chance to bluff. A small bet is also common among strong players, because it makes hands like king-queen fold. Never go all-in: only an ace or better would call.",
+  "whatWouldChange": "With ace-king you would bet, because worse aces can call.",
+  "concepts": [
+    "c-bets",
+    "3-bet pots",
+    "showdown value"
+  ],
+  "assumptions": [
+    "Button range (estimate): TT-66, AJs-A7s, A5s, AQo-ATo, KJs+, KQo, QJs, JTs, T9s, 98s, 87s.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "debatable"
+}

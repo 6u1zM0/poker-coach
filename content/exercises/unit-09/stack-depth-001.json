@@ -1,0 +1,48 @@
+{
+  "format": "tournament",
+  "id": "stack-depth-001",
+  "unit": 9,
+  "level": 1,
+  "question": "Table talk. You have 60 BB. Your only remaining opponent in the hand has 12 BB. How deep are you playing?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "12 BB",
+      "verdict": "best"
+    },
+    {
+      "label": "60 BB",
+      "verdict": "mistake"
+    },
+    {
+      "label": "36 BB, the average",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "I can win or lose only what the shorter stack has",
+      "fits": true
+    },
+    {
+      "label": "My own stack decides",
+      "fits": false,
+      "note": "You can never lose more than 12 BB in this hand, whatever you hold."
+    },
+    {
+      "label": "Extra chips do not play",
+      "fits": true
+    }
+  ],
+  "explanation": "What counts is the smaller of the two stacks. It is called the effective stack. You cannot lose more than 12 BB to this player and cannot win more either, so your other 48 BB do not exist in this hand. That changes your strategy: play as if both of you had 12 BB. Forget about catching sets or making small speculative calls. Before every decision, look at the stacks of the players who are still in the hand, not only at your own.",
+  "whatWouldChange": "If a second opponent with 70 BB were also in the hand, you would have to think about both depths.",
+  "concepts": [
+    "stack depth"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "standard"
+}

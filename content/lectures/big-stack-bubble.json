@@ -1,0 +1,128 @@
+{
+  "id": "big-stack-bubble",
+  "title": "When you are the big stack",
+  "unit": 10,
+  "concepts": [
+    "bubble",
+    "big stack",
+    "push/fold"
+  ],
+  "numbers": {
+    "pushPct": {
+      "fn": "pushShare",
+      "stacks": [
+        3,
+        35,
+        12,
+        15
+      ],
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      },
+      "pusher": 1,
+      "payouts": [
+        50,
+        30,
+        20
+      ]
+    },
+    "chipPct": {
+      "fn": "pushShare",
+      "stacks": [
+        3,
+        35,
+        12,
+        15
+      ],
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      },
+      "pusher": 1
+    },
+    "callPct": {
+      "fn": "callShare",
+      "stacks": [
+        3,
+        35,
+        12,
+        15
+      ],
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      },
+      "pusher": 1,
+      "caller": 3,
+      "payouts": [
+        50,
+        30,
+        20
+      ]
+    },
+    "chipCallPct": {
+      "fn": "callShare",
+      "stacks": [
+        3,
+        35,
+        12,
+        15
+      ],
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      },
+      "pusher": 1,
+      "caller": 3
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "The bubble makes calling expensive. If you are the one with the most chips, that is wonderful news, because the others are the ones who have to call."
+    },
+    {
+      "type": "text",
+      "text": "Look for medium stacks. They have enough chips to reach the prizes by waiting, so they hate to risk everything. If you cover them, they lose their tournament when they call and lose, while you lose only a part of your stack. That difference is your weapon."
+    },
+    {
+      "type": "example",
+      "text": "Four are left and three are paid. You have 35 BB on the button. The blinds have 12 and 15 BB, and the cutoff, who folded, has 3 BB. If only chips counted, a balanced push would be about {chipPct} of hands and the big blind would call with {chipCallPct}. With prizes counted, the big blind can call with only about {callPct}. So you can push {pushPct} of hands. This assumes that the blinds understand the bubble. Watch how they react before you go that far."
+    },
+    {
+      "type": "text",
+      "text": "Do not attack everybody. A player with 1 or 2 BB has to call with almost anything, so you cannot make them fold. Another big stack can really hurt you and has less to fear. And some players simply do not know about the bubble, or do not care. Against them, use good hands only."
+    },
+    {
+      "type": "text",
+      "text": "You do not always need an all-in. With deep stacks, a small raise puts the same pressure on the blinds and risks less. An all-in makes sense when their stacks are short, around 15 BB or less."
+    },
+    {
+      "type": "text",
+      "text": "Should you let the short stack live? You do not need to hunt for the elimination. As long as the bubble lasts, your raises keep winning. But never fold a clearly good call just to keep the bubble going."
+    },
+    {
+      "type": "takeaway",
+      "text": "With a big stack on the bubble, put pressure on the medium stacks you cover, and leave the desperate ones alone."
+    }
+  ],
+  "check": {
+    "question": "You are the big stack on the bubble. Whose blind do you attack?",
+    "options": [
+      {
+        "label": "A medium stack that I cover",
+        "correct": true
+      },
+      {
+        "label": "A stack with 1 BB",
+        "correct": false
+      },
+      {
+        "label": "The other big stack",
+        "correct": false
+      }
+    ],
+    "explanation": "The medium stack has the most to lose by calling. A tiny stack has to call, and the other big stack can hurt you."
+  }
+}

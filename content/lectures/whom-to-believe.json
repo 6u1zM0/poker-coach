@@ -1,0 +1,210 @@
+{
+  "id": "whom-to-believe",
+  "title": "Do not give every all-in the same credit",
+  "unit": 5,
+  "concepts": [
+    "calling all-ins",
+    "position"
+  ],
+  "numbers": {
+    "utgPct": {
+      "fn": "pushShare",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 0
+    },
+    "btnPct": {
+      "fn": "pushShare",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 5
+    },
+    "sbPct": {
+      "fn": "pushShare",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 6
+    },
+    "cuPct": {
+      "fn": "callShare",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 0,
+      "caller": 7
+    },
+    "cbPct": {
+      "fn": "callShare",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 5,
+      "caller": 7
+    },
+    "csPct": {
+      "fn": "callShare",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 6,
+      "caller": 7
+    },
+    "uGainBB": {
+      "fn": "callGain",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 0,
+      "caller": 7,
+      "hand": "KcTd"
+    },
+    "sGainBB": {
+      "fn": "callGain",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 6,
+      "caller": 7,
+      "hand": "KcTd"
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "When somebody goes all-in, it is natural to think of aces. But an all-in from a short stack is not a message about aces. It is a normal move, and how strong it is depends mostly on the seat."
+    },
+    {
+      "type": "text",
+      "text": "Put yourself in their place. A player who pushes from UTG must get past seven opponents, so they need a good hand. A player who pushes from the small blind has to beat only you, so nearly any hand will do. They know this. You should know it too."
+    },
+    {
+      "type": "example",
+      "text": "Eight players have 10 BB each, with a small ante. Our solver gives these balanced pushes: about {utgPct} of hands from UTG, {btnPct} from the button and {sbPct} from the small blind. The big blind should call with about {cuPct}, {cbPct} and {csPct}. Take king-ten offsuit in the big blind. Against UTG, calling changes your stack by {uGainBB} compared with folding. Against the small blind, it is {sGainBB}. One hand, one bet size, two different answers."
+    },
+    {
+      "type": "text",
+      "text": "So the first question is not “what do I have?” but “what do they push from there?”. The second question is the price. You already have a blind in the pot, and often an ante too. That is why you rarely need to be the favorite to call from the big blind."
+    },
+    {
+      "type": "text",
+      "text": "Adjust for the person. Many cautious players at low stakes push fewer hands than they should, especially from the small blind. If you have seen somebody fold there again and again, trust their all-in more. If you know nothing, start from the balanced numbers."
+    },
+    {
+      "type": "text",
+      "text": "And adjust for the stage. All of this counts chips. On the bubble or at a final table, a lost call can cost you a prize, and then you need a much better hand."
+    },
+    {
+      "type": "takeaway",
+      "text": "Count how many players the pusher had to get past. The fewer there were, the wider you call."
+    }
+  ],
+  "check": {
+    "question": "Both players push 10 BB and you are in the big blind. Whose all-in do you call with more hands?",
+    "options": [
+      {
+        "label": "The small blind’s",
+        "correct": true
+      },
+      {
+        "label": "UTG’s",
+        "correct": false
+      },
+      {
+        "label": "Both the same",
+        "correct": false
+      }
+    ],
+    "explanation": "The small blind pushes about {sbPct} of hands and UTG only about {utgPct}, so you call the small blind far more often."
+  }
+}

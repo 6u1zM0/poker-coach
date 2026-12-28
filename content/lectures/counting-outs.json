@@ -1,0 +1,96 @@
+{
+  "id": "counting-outs",
+  "title": "Counting outs without fooling yourself",
+  "unit": 2,
+  "concepts": [
+    "outs",
+    "draws",
+    "implied odds"
+  ],
+  "numbers": {
+    "nineTwoPct": {
+      "fn": "hit",
+      "outs": 9,
+      "cards": 47,
+      "seen": 2
+    },
+    "nineOnePct": {
+      "fn": "hit",
+      "outs": 9,
+      "cards": 46,
+      "seen": 1
+    },
+    "eightTwoPct": {
+      "fn": "hit",
+      "outs": 8,
+      "cards": 47,
+      "seen": 2
+    },
+    "eightOnePct": {
+      "fn": "hit",
+      "outs": 8,
+      "cards": 46,
+      "seen": 1
+    },
+    "fourOnePct": {
+      "fn": "hit",
+      "outs": 4,
+      "cards": 46,
+      "seen": 1
+    },
+    "fifteenPct": {
+      "fn": "hit",
+      "outs": 15,
+      "cards": 47,
+      "seen": 2
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "An out is a card that turns your losing hand into a winning one. Counting outs is the fastest way to estimate your chances with a draw. There are three numbers worth learning by heart: a flush draw has nine outs, an open-ended straight draw has eight, and a gutshot has four."
+    },
+    {
+      "type": "text",
+      "text": "From there, use the rule of two and four. With one card to come, multiply your outs by two. With two cards to come, multiply by four. The rule is not perfect, but it is close enough at the table."
+    },
+    {
+      "type": "example",
+      "text": "You hold a flush draw on the flop. By the rule you have about 36 points with two cards to come; the exact figure is {nineTwoPct}. On the turn the rule gives 18 and the truth is {nineOnePct}. An open-ended draw has {eightTwoPct} from the flop and {eightOnePct} on the turn. A gutshot on the turn has only {fourOnePct}. A flush draw and an open-ended draw together have fifteen outs and arrive {fifteenPct} of the time."
+    },
+    {
+      "type": "text",
+      "text": "Now the part where many players fool themselves. Not every out is clean. If you have a straight draw and two hearts are on the board, the heart that completes your straight may give somebody a flush. An overcard is an out only if a pair of it would really win. Against two pair or a set, it does not. When you are unsure, count such cards as half an out."
+    },
+    {
+      "type": "text",
+      "text": "The second trap is the rule of four itself. It is only honest when you will see both cards without paying again, for example when somebody is all-in. If you face another bet on the turn, use the rule of two for each street."
+    },
+    {
+      "type": "text",
+      "text": "Good draws have a second way to win. If you bet and they fold, you do not need your outs at all. That is why strong draws are often played with a bet, and weak ones are often folded."
+    },
+    {
+      "type": "takeaway",
+      "text": "Outs times two for one card, times four for two cards. Then ask which of those outs are really clean."
+    }
+  ],
+  "check": {
+    "question": "You have a gutshot on the turn with one card to come. About how often do you hit it?",
+    "options": [
+      {
+        "label": "{fourOnePct}",
+        "correct": true
+      },
+      {
+        "label": "{eightOnePct}",
+        "correct": false
+      },
+      {
+        "label": "{eightTwoPct}",
+        "correct": false
+      }
+    ],
+    "explanation": "Four outs times two is about eight; the exact figure is {fourOnePct}."
+  }
+}

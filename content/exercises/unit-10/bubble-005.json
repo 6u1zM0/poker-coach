@@ -1,0 +1,92 @@
+{
+  "format": "tournament",
+  "id": "bubble-005",
+  "unit": 10,
+  "level": 3,
+  "hand": {
+    "stage": "bubble",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "HJ": 14,
+      "CO": 3,
+      "BTN": 20,
+      "SB": 25,
+      "BB": 16
+    },
+    "hero": {
+      "position": "CO",
+      "cards": [
+        "Kc",
+        "7d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "HJ",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push",
+    "payouts": [
+      40,
+      30,
+      20,
+      10
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "With 3 BB I have to act soon",
+      "fits": true
+    },
+    {
+      "label": "A king is good enough for my last chance",
+      "fits": true
+    },
+    {
+      "label": "On the bubble a short stack always waits",
+      "fits": false,
+      "note": "Nobody here is shorter than you. Waiting means the blinds take most of your stack."
+    }
+  ],
+  "explanation": "You are the shortest stack, so nobody will save you by busting first. In chips this push would be automatic. With prizes counted, it becomes much closer: a balanced push from here is about {pushShare} of hands, and king-seven gains only about {pushGain}. The big blind will call with nearly anything, because 3 BB is cheap for them, so you need cards that win at showdown. High cards beat pretty cards here. Folding is a small error, not a disaster, but the big blind reaches you in two hands, and then you have nothing left.",
+  "whatWouldChange": "If another player had only 1 BB, you would fold this hand and wait for them to bust.",
+  "concepts": [
+    "bubble",
+    "ICM",
+    "push/fold",
+    "short stack"
+  ],
+  "assumptions": [
+    "5 players left, 4 are paid.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Prizes: 40, 30, 20, 10 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

@@ -1,0 +1,107 @@
+{
+  "format": "tournament",
+  "id": "push-fold-013",
+  "unit": 4,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 25,
+      "SB": 6,
+      "BB": 27
+    },
+    "hero": {
+      "position": "SB",
+      "cards": [
+        "9s",
+        "5s"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Only one player can call",
+      "fits": true
+    },
+    {
+      "label": "The pot is large for my stack",
+      "fits": true
+    },
+    {
+      "label": "I am probably ahead",
+      "fits": false,
+      "note": "You rarely are. You profit because they sometimes fold and you still win some pots when called."
+    }
+  ],
+  "explanation": "Nine-five suited is nobody’s favorite, but look at the numbers. You have 6 BB, there is {pot} in the middle, and only the big blind can stop you. A balanced small blind push at this depth is about {pushShare} of hands. The big blind will call wide, with about {callShare} of hands. Even then your cards are usually live and win a fair share. All-in gains about {pushGain} over folding. Folding here means paying another round of blinds and pushing later with even less fold equity.",
+  "whatWouldChange": "With 20 BB you would look for a cheaper way to play, or fold.",
+  "concepts": [
+    "push/fold",
+    "fold equity",
+    "small blind"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

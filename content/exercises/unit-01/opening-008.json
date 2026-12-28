@@ -1,0 +1,101 @@
+{
+  "format": "tournament",
+  "id": "opening-008",
+  "unit": 1,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 34,
+      "MP": 45,
+      "HJ": 40,
+      "CO": 38,
+      "BTN": 42,
+      "SB": 36,
+      "BB": 40
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Qs",
+        "9h"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "open"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 2.2
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The button can open wide",
+      "fits": true
+    },
+    {
+      "label": "The blinds and ante are worth stealing",
+      "fits": true
+    },
+    {
+      "label": "Queen-nine is probably the best hand",
+      "fits": false,
+      "note": "It may be, but that is not the main reason. You profit from folds and from acting last."
+    }
+  ],
+  "explanation": "From an early seat this is an easy fold. On the button it is a raise. Only two players remain, there is {pot} in the middle, and your raise risks just 2.2 BB. Even when the big blind calls, you play the whole hand in position with cards that make decent pairs and some straights. A sound button range is about {openShare} of hands, and Q9 offsuit sits near its bottom edge. Skipping such hands is a small leak that repeats every time the button comes round.",
+  "whatWouldChange": "Against a big blind who re-raises all-in often, you would fold these edge hands.",
+  "concepts": [
+    "opening ranges",
+    "stealing"
+  ],
+  "assumptions": [
+    "The answer follows the app’s opening chart: a common tight-aggressive standard, not a calculation.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

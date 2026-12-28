@@ -1,0 +1,86 @@
+{
+  "id": "normal-luck",
+  "title": "What normal bad luck looks like",
+  "unit": 14,
+  "concepts": [
+    "variance",
+    "bankroll",
+    "tilt",
+    "results and decisions"
+  ],
+  "numbers": {
+    "aaPct": {
+      "fn": "equity",
+      "hand": "AsAh",
+      "range": "KK"
+    },
+    "onePct": {
+      "fn": "atLeastOnce",
+      "chance": 0.18,
+      "times": 5
+    },
+    "tenPct": {
+      "fn": "inARow",
+      "chance": 0.82,
+      "times": 10
+    },
+    "twentyPct": {
+      "fn": "inARow",
+      "chance": 0.82,
+      "times": 20
+    },
+    "fourPct": {
+      "fn": "inARow",
+      "chance": 0.5,
+      "times": 4
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "You play well for a week and lose every evening. Is something wrong with your game? Maybe. But first you should know what ordinary bad luck looks like, because it looks much worse than most people expect."
+    },
+    {
+      "type": "text",
+      "text": "Poker players call these swings variance. In tournaments it is especially strong, because most of the prize money goes to a few places. A good player loses the buy-in most of the time and earns it back with rare, big results."
+    },
+    {
+      "type": "example",
+      "text": "Aces beat kings {aaPct} of the time. If you get into that spot five times, you will lose at least one of them {onePct} of the time. Four lost coin flips in a row happen {fourPct} of the time. Now take a solid tournament player who reaches the prizes in 18 of 100 tournaments. Ten without any prize in a row happen {tenPct} of the time, and even twenty in a row {twentyPct}. Nothing is wrong in any of these cases."
+    },
+    {
+      "type": "text",
+      "text": "Two conclusions follow. The first is about money. Keep a bankroll that survives long dry spells. About 100 buy-ins is a common guide for tournaments with many players. If you fall below your limit, play smaller for a while. That is not a defeat, it is a plan."
+    },
+    {
+      "type": "text",
+      "text": "The second is about your head. Bad luck becomes expensive when it changes how you play. This is called tilt. You call to win it back, you bluff out of anger, you move up in stakes. Decide on a rule while you are calm. For example: after a painful loss, take a five-minute break, and after two, finish for the day."
+    },
+    {
+      "type": "text",
+      "text": "Finally, judge yourself by decisions. After a session, choose three hands where you were not sure. Ask whether the decision was right with what you knew then. Do not ask whether you won."
+    },
+    {
+      "type": "takeaway",
+      "text": "Long losing runs are normal. Protect your bankroll and your decisions, and let the results follow."
+    }
+  ],
+  "check": {
+    "question": "You have played ten tournaments without a prize. What does that tell you?",
+    "options": [
+      {
+        "label": "Almost nothing yet",
+        "correct": true
+      },
+      {
+        "label": "That I play badly",
+        "correct": false
+      },
+      {
+        "label": "That a prize must come soon",
+        "correct": false
+      }
+    ],
+    "explanation": "Very little. For a solid player with 18 results in 100, it happens {tenPct} of the time."
+  }
+}

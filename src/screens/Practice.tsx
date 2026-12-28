@@ -27,9 +27,11 @@ interface Props {
   /** The placement test records answers without showing them. */
   placement?: boolean
   review?: boolean
+  /** For authors: nothing is saved. */
+  preview?: boolean
 }
 
-export function Practice({ exercise: e, done, length = SET_LENGTH, onNext, onExit, placement, review }: Props) {
+export function Practice({ exercise: e, done, length = SET_LENGTH, onNext, onExit, placement, review, preview }: Props) {
   const [choice, setChoice] = useState<number | null>(null)
   const [reason, setReason] = useState<number | null>(null)
   const [answered, setAnswered] = useState(false)
@@ -46,7 +48,7 @@ export function Practice({ exercise: e, done, length = SET_LENGTH, onNext, onExi
       exerciseId: e.id, at: Date.now(), option: picked.label, verdict: picked.verdict,
       ...(why && { reason: why.label, reasonFits: why.fits }), ...(placement && { placement }),
     }
-    update((p) => ({ answers: [...p.answers, answer] }))
+    if (!preview) update((p) => ({ answers: [...p.answers, answer] }))
     if (placement) return onNext()
     setAnswered(true)
   }

@@ -1,0 +1,49 @@
+{
+  "format": "tournament",
+  "id": "c-bets-003",
+  "unit": 7,
+  "level": 1,
+  "question": "Table talk. You raised on the button and only the big blind called. Which flop is the best one for a small bet with almost any hand?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "K♠ 7♦ 2♣",
+      "verdict": "best"
+    },
+    {
+      "label": "9♥ 8♥ 6♠",
+      "verdict": "mistake"
+    },
+    {
+      "label": "7♠ 6♠ 5♦",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Few draws, and it favors the raiser",
+      "fits": true
+    },
+    {
+      "label": "Low cards never help the caller",
+      "fits": false,
+      "note": "The big blind calls with many low and middle cards. Those boards help them most."
+    },
+    {
+      "label": "They have nothing most of the time",
+      "fits": true
+    }
+  ],
+  "explanation": "Ask two questions about every flop. Whose range does it fit, and how many draws are there? King-seven-two of three suits is dry: it has no flush draw and hardly any straight draw. The raiser has more strong kings, while the big blind usually missed. A small bet there wins the pot often. The two connected boards are wet. They give the big blind pairs, straights and draws that will not fold. Seeing this difference quickly is worth more than knowing any fixed bet size.",
+  "whatWouldChange": "If you hold a strong hand or a big draw, you can bet the wet boards too, and larger.",
+  "concepts": [
+    "c-bets",
+    "board texture"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "standard"
+}

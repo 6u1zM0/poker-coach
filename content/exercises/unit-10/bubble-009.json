@@ -1,0 +1,96 @@
+{
+  "format": "tournament",
+  "id": "bubble-009",
+  "unit": 10,
+  "level": 3,
+  "hand": {
+    "stage": "bubble",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "CO": 15,
+      "BTN": 15,
+      "SB": 15,
+      "BB": 15
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Ac",
+        "8d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "allin"
+      }
+    ]
+  },
+  "check": {
+    "type": "callPush",
+    "payouts": [
+      50,
+      30,
+      20
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "acceptable"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Calling and losing ends my tournament",
+      "fits": true
+    },
+    {
+      "label": "Ace-eight crushes a small blind push",
+      "fits": false,
+      "note": "It wins {heroEquity} of the time against a push with nearly any hand. The bubble eats that whole advantage."
+    },
+    {
+      "label": "It is almost exactly break-even",
+      "fits": true
+    }
+  ],
+  "explanation": "All four players have 15 BB, and three are paid. The small blind knows you hate calling, so a balanced push here is almost every hand. Your ace-eight wins {heroEquity} against that and the pot price is only {equityNeeded}. In a normal situation you would call without thinking. Here a lost call means zero prize money, and the advantage disappears: the difference between fold and call is tiny. Both are fine. The point to remember is how much equity the bubble demands: far more than the price of the pot.",
+  "whatWouldChange": "With the prizes already secured, calling would be clearly right.",
+  "concepts": [
+    "bubble",
+    "ICM",
+    "calling all-ins"
+  ],
+  "assumptions": [
+    "4 players left, 3 are paid.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Prizes: 50, 30, 20 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

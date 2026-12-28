@@ -1,0 +1,164 @@
+{
+  "format": "tournament",
+  "id": "turn-river-011",
+  "unit": 8,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 100,
+      "UTG+1": 110,
+      "MP": 95,
+      "HJ": 105,
+      "CO": 100,
+      "BTN": 100,
+      "SB": 90,
+      "BB": 105
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Ks",
+        "Kc"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.5
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Td",
+          "7c",
+          "3s"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 3
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "8h"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 9
+      },
+      {
+        "seat": "BB",
+        "type": "raise",
+        "to": 28
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BB",
+    "range": "TT,88,77,33,J9s,96s,T8s,87s,T7s,JTs,98s",
+    "combos": [
+      "AhTh"
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "A big turn raise is rarely a bluff",
+      "fits": true
+    },
+    {
+      "label": "Calling means facing a huge river bet",
+      "fits": true
+    },
+    {
+      "label": "Kings are an overpair, so I cannot fold",
+      "fits": false,
+      "note": "With 100 BB behind, one pair is not a hand for the whole stack."
+    }
+  ],
+  "explanation": "They called the flop and now raise big when the eight completes straights and two pairs. At most stakes a turn check-raise is very strong. Against our estimate your kings have {heroEquity} equity, and the price asks for {equityNeeded}. That is already too little, and this is not the last bet. A large river bet will often follow, and you will not know what to do. Folding is the disciplined choice. Calling only makes sense against players who bluff here. All-in only gets called by better hands.",
+  "whatWouldChange": "With 30 BB stacks, one pair this strong would be committed and you would not fold.",
+  "concepts": [
+    "turn",
+    "facing a raise",
+    "overpair"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): TT, 88, 77, 33, J9s, 96s, T8s, 87s, T7s, JTs, 98s, plus A♥10♥.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

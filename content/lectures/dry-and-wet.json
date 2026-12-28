@@ -1,0 +1,82 @@
+{
+  "id": "dry-and-wet",
+  "title": "Dry boards, wet boards",
+  "unit": 7,
+  "concepts": [
+    "c-bets",
+    "board texture",
+    "multiway pots"
+  ],
+  "numbers": {
+    "smallPct": {
+      "fn": "foldsNeeded",
+      "pot": 6,
+      "risk": 2
+    },
+    "bigPct": {
+      "fn": "foldsNeeded",
+      "pot": 6,
+      "risk": 4.5
+    },
+    "dryPct": {
+      "fn": "equity",
+      "hand": "KhQh",
+      "range": "99-22,A9s-A2s,KTs-K2s,QJs-Q4s,JTs-J6s,T9s-T6s,98s-96s,87s-85s,76s-75s,65s-64s,54s,A9o-A2o,KJo-K7o,QJo-Q8o,JTo-J8o,T9o-T8o,98o,87o",
+      "board": "As7d2c"
+    },
+    "wetPct": {
+      "fn": "equity",
+      "hand": "KhQd",
+      "range": "99-22,A9s-A2s,KTs-K2s,QJs-Q4s,JTs-J6s,T9s-T6s,98s-96s,87s-85s,76s-75s,65s-64s,54s,A9o-A2o,KJo-K7o,QJo-Q8o,JTo-J8o,T9o-T8o,98o,87o",
+      "board": "9s8s7d"
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "You raise, the big blind calls, and the flop comes. Many players now bet every time because they raised. Others bet only when they hit. Both are too simple. The flop itself tells you what to do."
+    },
+    {
+      "type": "text",
+      "text": "Ask two questions. Whose hands does this board fit? And how many draws are there? High cards fit the raiser, who has more strong aces and kings. Low and middle connected cards fit the big blind, who calls with many of them."
+    },
+    {
+      "type": "example",
+      "text": "The pot is 6 BB. A bet of 2 BB needs folds {smallPct} of the time to break even, while 4.5 BB needs {bigPct}. You hold king-queen. On A♠ 7♦ 2♣ the board is dry and the ace fits your range, so bet 2 BB and take it down often. On 9♠ 8♠ 7♦ the same cards have only {wetPct} equity against a normal big blind range, few hands fold, and a check is better."
+    },
+    {
+      "type": "text",
+      "text": "A board with few draws is called dry. A small bet works well there. Your opponent missed most of the time and cannot continue, and you risk little when they did not. A board with many draws is called wet. There a small bluff gets called, so bluff less. But when you have a good hand, bet bigger and make the draws pay."
+    },
+    {
+      "type": "text",
+      "text": "Three things should make you careful: more than one opponent, a flop that favors the caller, and a player who never folds. In those cases, bet mostly with hands that can stand a call."
+    },
+    {
+      "type": "text",
+      "text": "Remember that checking is a real option. A check with ace-high on a wet board is not weak. It saves a bet, and you may still improve for free."
+    },
+    {
+      "type": "takeaway",
+      "text": "Bet small and often on dry, high boards. Slow down on wet, connected ones unless you have a real hand."
+    }
+  ],
+  "check": {
+    "question": "You raised, the big blind called, and you missed the flop. On which board is a small bet best?",
+    "options": [
+      {
+        "label": "K♠ 7♦ 2♣",
+        "correct": true
+      },
+      {
+        "label": "9♥ 8♥ 6♠",
+        "correct": false
+      },
+      {
+        "label": "7♠ 6♠ 5♦",
+        "correct": false
+      }
+    ],
+    "explanation": "King-seven-two is dry and fits the raiser. The other boards fit the caller and have many draws."
+  }
+}

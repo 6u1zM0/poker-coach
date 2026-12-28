@@ -1,0 +1,134 @@
+{
+  "format": "tournament",
+  "id": "c-bets-012",
+  "unit": 7,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 45,
+      "MP": 38,
+      "HJ": 50,
+      "CO": 42,
+      "BTN": 40,
+      "SB": 36,
+      "BB": 44
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Ac",
+        "As"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Qh",
+          "8h",
+          "4h"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BB",
+    "range": "99-22,A9s-A2s,KTs-K2s,QJs-Q4s,JTs-J6s,T9s-T6s,98s-96s,87s-85s,76s-75s,65s-64s,54s,A9o-A2o,KJo-K7o,QJo-Q8o,JTo-J8o,T9o-T8o,98o,87o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "check"
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 2
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Worse hands still call a small bet",
+      "fits": true
+    },
+    {
+      "label": "I have no heart, so I keep the pot under control",
+      "fits": true
+    },
+    {
+      "label": "Aces must protect themselves with a big bet",
+      "fits": false,
+      "note": "Made flushes and strong draws call anyway. A big bet mainly folds the hands you beat."
+    }
+  ],
+  "explanation": "All three flop cards are hearts. Your aces have {heroEquity} equity, so they are usually ahead, but you hold no heart and cannot improve to a flush. This calls for a small bet. Queens, eights and hands with one heart will pay 2 BB, and you lose little when somebody already has a flush. Checking sometimes is fine too. A large bet or all-in chases away what you beat and gets called by what beats you. On these boards, bet small and be ready to slow down when a fourth heart comes.",
+  "whatWouldChange": "With the ace of hearts in your hand, you could bet larger, because you would also have the best draw.",
+  "concepts": [
+    "c-bets",
+    "board texture",
+    "overpair"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): 99-22, A9s-A2s, KTs-K2s, QJs-Q4s, JTs-J6s, T9s-T6s, 98s-96s, 87s-85s, 76s-75s, 65s-64s, 54s, A9o-A2o, KJo-K7o, QJo-Q8o, JTo-J8o, T9o-T8o, 98o, 87o.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "debatable"
+}

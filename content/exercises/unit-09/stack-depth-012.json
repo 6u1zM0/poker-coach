@@ -1,0 +1,125 @@
+{
+  "format": "tournament",
+  "id": "stack-depth-012",
+  "unit": 9,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 28,
+      "BTN": 35,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "CO",
+      "cards": [
+        "As",
+        "Qd"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 6
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "jam",
+    "villain": "BTN",
+    "range": "TT+,A9s+,A5s-A2s,KTs+,QJs,JTs,AJo+,KQo",
+    "callRange": "TT+,AQs+,AKo,AJs,AQo"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "They have bluffs that must fold",
+      "fits": true
+    },
+    {
+      "label": "Too short to call and see",
+      "fits": true
+    },
+    {
+      "label": "A re-raise means I am beaten",
+      "fits": false,
+      "note": "They re-raise about {villainRange} of hands here by our estimate. Many of those are worse than ace-queen."
+    }
+  ],
+  "explanation": "You raised, and the button made it 6 BB. With 28 BB you have three options, and the middle one is the worst. Calling uses a fifth of your stack, leaves you out of position, and you miss two flops out of three. All-in makes them fold their bluffs and weaker hands, {foldShare} of the time by our estimate. When called, you still win {calledEquity}. Together, all-in gains about {jamGain} over folding. Holding an ace and a queen also makes AA, QQ and AK less likely.",
+  "whatWouldChange": "With 100 BB, you would call or fold instead, because all-in would risk too much.",
+  "concepts": [
+    "stack depth",
+    "facing a 3-bet",
+    "fold equity"
+  ],
+  "assumptions": [
+    "Button range (estimate): TT+, A9s+, A5s-A2s, KTs+, QJs, JTs, AJo+, KQo.",
+    "They call the all-in with TT+, AQs+, AKo, AJs, AQo and fold the rest (estimate).",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

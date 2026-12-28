@@ -1,0 +1,110 @@
+{
+  "format": "tournament",
+  "id": "stack-depth-006",
+  "unit": 9,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 35,
+      "BTN": 30,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "7h",
+        "6h"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "raise",
+        "to": 2.2
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "CO",
+    "range": "22+,A2s+,K6s+,Q8s+,J8s+,T8s+,97s+,87s,76s,A7o+,KTo+,QTo+,JTo"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 7
+      },
+      "verdict": "inaccuracy"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "30 BB is too shallow for big payoffs",
+      "fits": true
+    },
+    {
+      "label": "The blinds can still go all-in",
+      "fits": true
+    },
+    {
+      "label": "Suited connectors are always worth a call",
+      "fits": false,
+      "note": "They need deep stacks, because they win rarely but big."
+    }
+  ],
+  "explanation": "Seven-six suited looks playful, but look at the depth. You have 30 BB, and two players behind you may go all-in after your call, which forces you to fold. Your equity against the cutoff’s range is {heroEquity}, below their stronger cards. Hands like this earn when they make a hidden straight or flush and win a big stack. Here there is not much to win. Folding is fine and simple. Calling is acceptable if the blinds are passive. Against 100 BB stacks, the answer changes.",
+  "whatWouldChange": "With 100 BB each, calling in position becomes the best choice.",
+  "concepts": [
+    "stack depth",
+    "suited connectors"
+  ],
+  "assumptions": [
+    "Cutoff range (estimate): 22+, A2s+, K6s+, Q8s+, J8s+, T8s+, 97s+, 87s, 76s, A7o+, KTo+, QTo+, JTo.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "debatable"
+}

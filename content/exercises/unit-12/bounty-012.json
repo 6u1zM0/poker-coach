@@ -1,0 +1,107 @@
+{
+  "format": "tournament",
+  "id": "bounty-012",
+  "unit": 12,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 6,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 35,
+      "BTN": 25,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "CO",
+      "cards": [
+        "9s",
+        "9h"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "allin"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "UTG",
+    "range": "22+,A2s+,A8o+,K9s+,KTo+,QTs+,QJo,JTs"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "I want to play for the bounty alone",
+      "fits": true
+    },
+    {
+      "label": "A call keeps more players in, for a bigger pot",
+      "fits": false,
+      "note": "More players means more chances that somebody else wins the bounty."
+    },
+    {
+      "label": "Nines are strong against a short stack",
+      "fits": true
+    }
+  ],
+  "explanation": "UTG has only 6 BB, and you cover them. Nines win {heroEquity} against their range, and there is a bounty to win. The three players behind you want it too. If you only call, they get a good price to join, and each extra opponent lowers your chance to win. An all-in pushes them out unless they have a very strong hand. Playing alone against one short stack with extra chips and a bounty in the pot is called isolating. It is one of the best situations in this format.",
+  "whatWouldChange": "With a hand like aces you could also just call and welcome company, though all-in is still fine.",
+  "concepts": [
+    "bounties",
+    "isolation",
+    "3-betting"
+  ],
+  "assumptions": [
+    "UTG’s bounty is worth about 6 BB.",
+    "The verdicts are a judgement.",
+    "UTG range (estimate): 22+, A2s+, A8o+, K9s+, KTo+, QTs+, QJo, JTs.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

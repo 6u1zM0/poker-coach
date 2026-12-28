@@ -1,0 +1,108 @@
+{
+  "format": "tournament",
+  "id": "bubble-008",
+  "unit": 10,
+  "level": 2,
+  "hand": {
+    "stage": "bubble",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 18,
+      "HJ": 22,
+      "CO": 14,
+      "BTN": 30,
+      "SB": 4,
+      "BB": 16
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "9c",
+        "9d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "allin"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "callPush",
+    "payouts": [
+      35,
+      25,
+      18,
+      13,
+      9
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "A player with 4 BB is almost out",
+      "fits": true
+    },
+    {
+      "label": "Losing would leave me 2 BB",
+      "fits": true
+    },
+    {
+      "label": "A pair of nines is far ahead",
+      "fits": false,
+      "note": "You win {heroEquity} of the time. In chips that is plenty. On this bubble it is not."
+    }
+  ],
+  "explanation": "This fold hurts, and it is right. Nines win {heroEquity} against the cutoff’s balanced push, and the pot asks for only {equityNeeded}. Counted in chips, calling is clearly good. But you have 16 BB, the small blind has 4 BB, and one more elimination pays everybody. If you call and lose, you have 2 BB and will often finish just outside the prizes. With money counted, the call costs about {loss}. Only the very best hands, about {callShare} of them, are strong enough to risk a safe position.",
+  "whatWouldChange": "After the bubble bursts, or if the cutoff had 5 BB, nines would be an instant call.",
+  "concepts": [
+    "bubble",
+    "ICM",
+    "calling all-ins"
+  ],
+  "assumptions": [
+    "6 players left, 5 are paid.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Prizes: 35, 25, 18, 13, 9 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

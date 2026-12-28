@@ -1,0 +1,97 @@
+{
+  "format": "tournament",
+  "id": "final-table-004",
+  "unit": 11,
+  "level": 2,
+  "hand": {
+    "stage": "final table",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "HJ": 25,
+      "CO": 30,
+      "BTN": 6,
+      "SB": 18,
+      "BB": 21
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Qc",
+        "Td"
+      ]
+    },
+    "events": [
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push",
+    "payouts": [
+      34,
+      25,
+      18,
+      13,
+      10
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "6 BB will not last another round",
+      "fits": true
+    },
+    {
+      "label": "Queen-high is not worth my last chips",
+      "fits": false,
+      "note": "Waiting costs 2.5 BB every round, and with 3 BB nobody will fold."
+    },
+    {
+      "label": "Two live cards when called",
+      "fits": true
+    }
+  ],
+  "explanation": "You are the shortest stack with 6 BB. Every other player is comfortable and would love to see you bust while they fold. So choose your spot before the blinds choose it for you. On the button only two players are left. A balanced push is about {pushShare} of hands, and queen-ten gains about {pushGain}. The prizes make it closer than it would be in chips, which is why much weaker hands should be folded. The {pot} in the middle would add more than a third to your stack.",
+  "whatWouldChange": "With 12 BB you could be a little more patient, and with a 1 BB stack at the table you would fold.",
+  "concepts": [
+    "final table",
+    "push/fold",
+    "short stack",
+    "ICM"
+  ],
+  "assumptions": [
+    "5 players left, all in the money.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Prizes: 34, 25, 18, 13, 10 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

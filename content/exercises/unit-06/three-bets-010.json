@@ -1,0 +1,99 @@
+{
+  "format": "tournament",
+  "id": "three-bets-010",
+  "unit": 6,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 60,
+      "UTG+1": 55,
+      "MP": 70,
+      "HJ": 50,
+      "CO": 62,
+      "BTN": 58,
+      "SB": 45,
+      "BB": 60
+    },
+    "hero": {
+      "position": "MP",
+      "cards": [
+        "Jd",
+        "Js"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "UTG",
+    "range": "44+,A3s+,K9s+,Q9s+,J9s+,T9s,98s,ATo+,KJo+"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 7
+      },
+      "verdict": "acceptable"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Strong, but a 4-bet would be horrible",
+      "fits": true
+    },
+    {
+      "label": "In position a call is comfortable",
+      "fits": true
+    },
+    {
+      "label": "Jacks are the fourth-best hand, so always re-raise",
+      "fits": false,
+      "note": "Against UTG, your re-raise folds out worse hands and leaves you against the top of the range."
+    }
+  ],
+  "explanation": "Jacks have {heroEquity} equity against UTG’s range of about {villainRange} of hands, so you are certainly playing. The question is how. If you re-raise, solid players fold the weaker hands and continue mostly with queens or better and ace-king. If they raise again, you are guessing for all your chips. Calling keeps their weaker pairs and aces in, and you will have position on UTG. Raising is still a reasonable choice, especially against players who call too much. Folding is out of the question.",
+  "whatWouldChange": "Against a cutoff or button raise, re-raising with jacks becomes clearly best.",
+  "concepts": [
+    "3-betting",
+    "pairs",
+    "position"
+  ],
+  "assumptions": [
+    "UTG range (estimate): 44+, A3s+, K9s+, Q9s+, J9s+, T9s, 98s, ATo+, KJo+.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "debatable"
+}

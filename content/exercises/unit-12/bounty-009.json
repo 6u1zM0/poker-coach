@@ -1,0 +1,50 @@
+{
+  "format": "tournament",
+  "id": "bounty-009",
+  "unit": 12,
+  "level": 3,
+  "question": "Table talk. You are on the bubble of a bounty tournament. You cover a player who goes all-in for most of your stack. How do the bubble and the bounty influence your call?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "The bounty makes me looser, the bubble makes me tighter; I must weigh both",
+      "verdict": "best"
+    },
+    {
+      "label": "Only the bounty matters",
+      "verdict": "mistake"
+    },
+    {
+      "label": "Only the bubble matters",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "They pull in opposite directions",
+      "fits": true
+    },
+    {
+      "label": "A bounty is certain money, so always call",
+      "fits": false,
+      "note": "It is certain only if you win the hand. A loss would nearly bust you."
+    },
+    {
+      "label": "The size of each effect depends on the stacks",
+      "fits": true
+    }
+  ],
+  "explanation": "Two forces act at the same time. The bounty adds a direct prize when you win, so you need less equity. The bubble makes losing chips more expensive, so you need more. Which one wins depends on the numbers. A big bounty and a small risk to your stack: call wide. A small bounty and a call for nearly everything you have: stay tight. In most cheap online bounty tournaments, a big part of the money is in the bounties, so the bubble matters less than in a normal tournament, but it does not disappear.",
+  "whatWouldChange": "If a loss cost you only a few chips, the bounty would clearly win.",
+  "concepts": [
+    "bounties",
+    "bubble",
+    "ICM"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "standard"
+}

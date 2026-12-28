@@ -27,8 +27,10 @@ export interface Exercise {
     rake?: Rake
     hero: { position: string; cards: string[]; stackBB: number }
     players: Player[]
-    /** Everything in the middle, current bets included. */
+    /** What you can win: everything in the middle, except the part of a bet that your stack cannot match. */
     pot: number
+    /** True when somebody bet more than you can match. */
+    capped?: boolean
     board: string[]
     story: string[]
     payouts?: number[]
@@ -55,7 +57,7 @@ export interface Lecture {
   check: { question: string; options: { label: string; correct: boolean }[]; explanation: string }
 }
 
-export interface GlossaryEntry { term: string; aliases?: string[]; definition: string }
+export interface GlossaryEntry { term: string; aliases?: string[]; definition: string; /** A word everybody knows: in the glossary, but not underlined in texts. */ basic?: true }
 export interface Unit { id: number; title: string; summary: string }
 
 export interface ContentBundle {

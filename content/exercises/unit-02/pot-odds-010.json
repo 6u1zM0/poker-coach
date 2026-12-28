@@ -1,0 +1,77 @@
+{
+  "format": "tournament",
+  "id": "pot-odds-010",
+  "unit": 2,
+  "level": 2,
+  "question": "Table talk. You bluff the river with no chance to win if called. The pot is 10 BB and you bet 5 BB. How often must your opponent fold for the bluff to break even?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "foldsNeeded",
+      "pot": 10,
+      "risk": 5
+    },
+    "values": [
+      0.25,
+      0.3333333333333333,
+      0.5,
+      0.6666666666666666
+    ]
+  },
+  "numbers": {
+    "potPct": {
+      "fn": "foldsNeeded",
+      "pot": 10,
+      "risk": 10
+    },
+    "pricePct": {
+      "fn": "price",
+      "pot": 15,
+      "call": 5
+    }
+  },
+  "options": [
+    {
+      "label": "25%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "33%",
+      "verdict": "best"
+    },
+    {
+      "label": "50%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "67%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "My bet ÷ (pot + my bet)",
+      "fits": true
+    },
+    {
+      "label": "It is the same as the caller’s price",
+      "fits": false,
+      "note": "The caller needs {pricePct}, because their call also goes into the pot. Your bluff needs {answerPct}."
+    },
+    {
+      "label": "I risk 5 to win 10",
+      "fits": true
+    }
+  ],
+  "explanation": "You risk 5 BB to win 10 BB. The bluff breaks even when folds happen {answerPct} of the time: once they fold, you win 10; twice they call, you lose 5 each time. The formula is your bet divided by the pot plus your bet. A bluff the size of the pot needs {potPct}. Smaller bluffs need fewer folds, but they also get called more often, so choose a size that makes the hands you target uncomfortable.",
+  "whatWouldChange": "If your hand could still win sometimes when called, you would need fewer folds than that.",
+  "concepts": [
+    "fold equity",
+    "bluffing"
+  ],
+  "assumptions": [
+    "Your hand never wins when called.",
+    "No rake."
+  ],
+  "confidence": "computed"
+}

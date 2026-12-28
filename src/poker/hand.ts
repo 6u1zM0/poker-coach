@@ -34,6 +34,8 @@ export interface HandState {
   board: Card[]
   /** Everything in the middle, including current bets. */
   pot: number
+  /** The part of the pot the next player can win: bets larger than their stack do not count in full. */
+  toWin: number
   toAct: string | null
   /** What the next player must add to call, capped by their stack. */
   toCall: number
@@ -106,10 +108,14 @@ export function playHand({ stacks, blinds, events }: HandSetup): HandState {
   const total = pot + players.reduce((t, p) => t + p.behind, 0)
   if (Math.abs(total - start) > 1e-6) throw new Error('Chips do not add up')
   const next = queue.length ? find(queue[0]) : null
+  const toCall = next ? Math.min(currentBet - next.bet, next.behind) : 0
+  // Only a player whose whole stack is needed to call meets a bet that is too large to match.
+  const cap = next && next.bet + next.behind < currentBet ? next.bet + next.behind : Infinity
+  const toWin = pot - players.reduce((t, p) => t + Math.max(0, p.bet - cap), 0)
   return {
-    players, board, pot, currentBet,
+    players, board, pot, toWin, currentBet,
     toAct: next?.seat ?? null,
-    toCall: next ? Math.min(currentBet - next.bet, next.behind) : 0,
+    toCall,
     minRaiseTo: currentBet + lastRaise,
   }
 }

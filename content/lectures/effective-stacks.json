@@ -1,0 +1,76 @@
+{
+  "id": "effective-stacks",
+  "title": "How deep are you really?",
+  "unit": 9,
+  "concepts": [
+    "stack depth",
+    "SPR",
+    "implied odds"
+  ],
+  "numbers": {
+    "setPct": {
+      "fn": "hit",
+      "outs": 2,
+      "cards": 50,
+      "seen": 3
+    },
+    "sprPts": {
+      "fn": "fraction",
+      "part": 20,
+      "whole": 10
+    },
+    "deepPts": {
+      "fn": "fraction",
+      "part": 95,
+      "whole": 6
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Before you play a hand, look at two stacks: yours and that of the player you will face. Only the smaller one matters. If you have 80 BB and they have 12 BB, you are playing a 12 BB hand. The rest of your chips does not exist for this opponent."
+    },
+    {
+      "type": "text",
+      "text": "Depth changes which hands are good. With 100 BB, small pairs and suited cards gain value, because they sometimes make hidden strong hands and win a whole stack. With 40 BB, big cards and medium pairs become more important. With 25 BB, you raise small and think ahead about an all-in. With 12 BB or fewer, you mostly go all-in or fold."
+    },
+    {
+      "type": "example",
+      "text": "You hold pocket fours and somebody raises to 2.5 BB. A set comes on {setPct} of flops. If the smaller stack is 100 BB, you can win about forty times your call, and calling makes sense. If it is 20 BB, you can win only about eight times your call, and the misses cost more than the hits bring. The cards and the raise are the same. The depth decides."
+    },
+    {
+      "type": "text",
+      "text": "After the flop, use the same idea. Divide the smaller remaining stack by the pot. This is the stack-to-pot ratio, or SPR. With an SPR around 2 or lower, a good top pair is usually strong enough for all your chips. With an SPR above 10, one pair should almost never play for everything."
+    },
+    {
+      "type": "text",
+      "text": "This is also why one common mistake is so costly. Tournament players get used to short stacks, where top pair is a monster. Then they sit down with 100 BB and lose everything with the same hand."
+    },
+    {
+      "type": "text",
+      "text": "So make the plan early. Before you bet the flop, know what you will do if they go all-in. If the answer is “I have no idea”, choose a smaller pot."
+    },
+    {
+      "type": "takeaway",
+      "text": "Check the smaller stack before every hand. It tells you which hands are worth playing, and how far to go."
+    }
+  ],
+  "check": {
+    "question": "On the flop the pot is 10 BB and the smaller stack is 20 BB. You have top pair with a good kicker. How should you see your hand?",
+    "options": [
+      {
+        "label": "Usually strong enough for all the chips",
+        "correct": true
+      },
+      {
+        "label": "Only good for one small bet",
+        "correct": false
+      },
+      {
+        "label": "A hand to fold to any bet",
+        "correct": false
+      }
+    ],
+    "explanation": "The stack-to-pot ratio is {sprPts}. That is low, so a good top pair is usually strong enough to go all the way."
+  }
+}

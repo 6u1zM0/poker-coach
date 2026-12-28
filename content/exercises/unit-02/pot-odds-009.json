@@ -1,0 +1,149 @@
+{
+  "format": "tournament",
+  "id": "pot-odds-009",
+  "unit": 2,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 34,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 16,
+      "SB": 25,
+      "BB": 30
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Qd",
+        "Td"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Ks",
+          "9h",
+          "4d"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 2
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "2s"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "allin"
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "BTN",
+    "range": "AA,AK,KQ,KJ,KTs,99,44,K9s,A5s"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Only four outs",
+      "fits": true
+    },
+    {
+      "label": "The price is far too high",
+      "fits": true
+    },
+    {
+      "label": "I already invested 4 BB",
+      "fits": false,
+      "note": "Those chips belong to the pot now. Only the next {toCall} matter."
+    }
+  ],
+  "explanation": "Queen-ten needs a jack to complete a straight. That is only four outs with one card to come. You are asked to pay {toCall} for a pot of {pot}, so you need {equityNeeded}, and against this range you have about {heroEquity}. The gap is huge: calling loses about {loss}. The flop call against a small bet was already optimistic. When the big bet comes on the turn, let it go without regret. Paying to complete a gutshot is one of the most common leaks in home games.",
+  "whatWouldChange": "Almost no realistic price makes a turn call right with a gutshot; you would need to pay a tiny bet.",
+  "concepts": [
+    "pot odds",
+    "draws",
+    "outs"
+  ],
+  "assumptions": [
+    "Button range (estimate): AA, AK, KQ, KJ, KTs, 99, 44, K9s, A5s.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

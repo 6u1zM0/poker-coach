@@ -1,0 +1,168 @@
+{
+  "format": "tournament",
+  "id": "turn-river-004",
+  "unit": 8,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 45,
+      "MP": 38,
+      "HJ": 50,
+      "CO": 42,
+      "BTN": 40,
+      "SB": 36,
+      "BB": 44
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Kd",
+        "Jc"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Kh",
+          "8s",
+          "5d"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 2
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "3c"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 6
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "9s"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 15
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "BTN",
+    "range": "AA,AKs,AKo,KQs,88,55,33,K9s,99,A5s,76s"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Few bluffs in a line this strong",
+      "fits": true
+    },
+    {
+      "label": "Better kings and sets beat me",
+      "fits": true
+    },
+    {
+      "label": "Top pair is too good to fold",
+      "fits": false,
+      "note": "Against three growing bets, top pair only beats bluffs. You must ask how many there are."
+    }
+  ],
+  "explanation": "Three bets, each larger than the last: by our estimate, this line is mostly strong. You pay {toCall} for a pot of {pot}, so you need {equityNeeded}. Against ace-king, king-queen, sets and a few bluffs, king-jack wins {heroEquity}. Calling loses about {loss}. At this point your hand is a bluff-catcher: it beats bluffs and nothing else. The call depends completely on how often this player bluffs. Most players at small stakes do not bluff enough on the river after betting twice.",
+  "whatWouldChange": "If many draws had missed, or if you had seen this player bluff rivers, you would call.",
+  "concepts": [
+    "river",
+    "bluff catching",
+    "pot odds"
+  ],
+  "assumptions": [
+    "Button range (estimate): AA, AKs, AKo, KQs, 88, 55, 33, K9s, 99, A5s, 76s.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

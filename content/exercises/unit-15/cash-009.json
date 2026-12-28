@@ -1,0 +1,153 @@
+{
+  "format": "cash",
+  "id": "cash-009",
+  "unit": 15,
+  "level": 2,
+  "hand": {
+    "stage": "cash game",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "none"
+      }
+    },
+    "rake": {
+      "percent": 0.05,
+      "cap": 3
+    },
+    "stacks": {
+      "UTG": 100,
+      "HJ": 100,
+      "CO": 100,
+      "BTN": 100,
+      "SB": 100,
+      "BB": 100
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "As",
+        "Kh"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.5
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Kd",
+          "8c",
+          "5h"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 2.5
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "6s"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 7.5
+      },
+      {
+        "seat": "BB",
+        "type": "raise",
+        "to": 26
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BB",
+    "range": "88,66,55,K8s,K6s,86s,65s,85s,97s,74s,76s,K5s"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "A turn check-raise with deep stacks is very strong",
+      "fits": true
+    },
+    {
+      "label": "Top pair with the best kicker must call",
+      "fits": false,
+      "note": "With 20 BB, yes. Here you may have to call another 60 BB on the river."
+    },
+    {
+      "label": "They called the flop and raise when the board connects",
+      "fits": true
+    }
+  ],
+  "explanation": "The big blind calls the flop and then raises big on the turn, on a card that completes straights and two pairs. By our estimate you have {heroEquity} equity, and the call alone needs {equityNeeded}. After it, about 70 BB would still be behind, and most opponents bet the river too. That makes the real price much higher. One pair is a hand for a medium pot, not for 100 BB. This is where tournament players lose the most when they switch to cash games: they are used to short stacks, where top pair is enough.",
+  "whatWouldChange": "With 25 BB stacks, top pair with an ace would be strong enough to go all the way.",
+  "concepts": [
+    "cash games",
+    "stack depth",
+    "facing a raise"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): 88, 66, 55, K8s, K6s, 86s, 65s, 85s, 97s, 74s, 76s, K5s.",
+    "Rake: 5 BB from every 100 BB in the pot, at most 3 BB. This is an assumption; check the rake of your own game."
+  ],
+  "confidence": "standard"
+}

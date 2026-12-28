@@ -1,0 +1,181 @@
+{
+  "format": "tournament",
+  "id": "turn-river-009",
+  "unit": 8,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 45,
+      "MP": 38,
+      "HJ": 50,
+      "CO": 42,
+      "BTN": 40,
+      "SB": 36,
+      "BB": 44
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Js",
+        "Jc"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Jh",
+          "8c",
+          "4d"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 2
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "8d"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 5
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "2s"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      }
+    ]
+  },
+  "check": {
+    "type": "riverBet",
+    "villain": "BB",
+    "range": "A8s,K8s,Q8s,98s,87s,86s,T8o,98o,87o,KJ,QJ,JTs,J9s,99,77,A4s",
+    "calls": [
+      {
+        "range": "A8s,K8s,Q8s,98s,87s,86s,T8o,98o,87o,KJ,QJ,JTs,J9s,99,77"
+      },
+      {
+        "range": "A8s,K8s,Q8s,98s,87s,86s,T8o,98o,87o,KJ"
+      }
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "check"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 6
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 19
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Eights cannot fold",
+      "fits": true
+    },
+    {
+      "label": "A big bet wins more even if some hands fold",
+      "fits": true
+    },
+    {
+      "label": "A small bet gets called by everyone",
+      "fits": false,
+      "note": "True, but three calls of 6 BB earn less than two calls of 19 BB."
+    }
+  ],
+  "explanation": "You have a full house, and the board gives them three of a kind with any eight. The question is only how much to bet. A small bet is called by nearly everything. A bet of 19 BB loses the weaker pairs, but eights are very unlikely to fold, and by our estimate there are many of them. The large bet earns clearly more on average. When you hold a very strong hand, do not ask how to get a call. Ask which size earns the most over all the hands they can have.",
+  "whatWouldChange": "If the board were dry and they mostly had weak pairs, a smaller bet would earn more.",
+  "concepts": [
+    "river",
+    "value",
+    "bet sizing"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): A8s, K8s, Q8s, 98s, 87s, 86s, T8o, 98o, 87o, KJ, QJ, JTs, J9s, 99, 77, A4s.",
+    "They call bet 1 with A8s, K8s, Q8s, 98s, 87s, 86s, T8o, 98o, 87o, KJ, QJ, JTs, J9s, 99, 77, and never raise (estimate).",
+    "They call bet 2 with A8s, K8s, Q8s, 98s, 87s, 86s, T8o, 98o, 87o, KJ, and never raise (estimate).",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

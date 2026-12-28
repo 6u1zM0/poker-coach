@@ -1,0 +1,92 @@
+{
+  "format": "tournament",
+  "id": "final-table-007",
+  "unit": 11,
+  "level": 2,
+  "hand": {
+    "stage": "final table",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "BTN": 20,
+      "SB": 25,
+      "BB": 15
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Kc",
+        "Qd"
+      ]
+    },
+    "events": [
+      {
+        "seat": "BTN",
+        "type": "allin"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "callPush",
+    "payouts": [
+      50,
+      30,
+      20
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The button’s range is wide three-handed",
+      "fits": true
+    },
+    {
+      "label": "Just good enough with pay jumps counted",
+      "fits": true
+    },
+    {
+      "label": "King-high never calls an all-in",
+      "fits": false,
+      "note": "Against {pushShare} of hands it wins {heroEquity} of the time."
+    }
+  ],
+  "explanation": "Three-handed, the button should push many hands, here about {pushShare} at 20 BB. King-queen wins {heroEquity} of the time and the pot price is {equityNeeded}. In chips it would be an easy call. With the jump from third to second place counted, a call still gains about {callGain}. It is a small edge, so folding would be a minor error only. Your balanced calling range is about {callShare} of hands. As stacks get shorter, both the push and the call get much wider.",
+  "whatWouldChange": "If the small blind had only 2 BB, you would fold and wait for them to bust.",
+  "concepts": [
+    "final table",
+    "calling all-ins",
+    "three-handed",
+    "ICM"
+  ],
+  "assumptions": [
+    "3 players left; the top three prizes are 50, 30 and 20.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Prizes: 50, 30, 20 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

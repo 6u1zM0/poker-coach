@@ -1,0 +1,118 @@
+{
+  "format": "tournament",
+  "id": "three-bets-003",
+  "unit": 6,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 60,
+      "UTG+1": 55,
+      "MP": 70,
+      "HJ": 50,
+      "CO": 62,
+      "BTN": 58,
+      "SB": 45,
+      "BB": 60
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Qs",
+        "Qd"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BTN",
+    "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 10
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Queens want a bigger pot now",
+      "fits": true
+    },
+    {
+      "label": "An overcard may come, so keep it small",
+      "fits": false,
+      "note": "That is a reason to raise now, while you are far ahead."
+    },
+    {
+      "label": "Many worse hands will continue",
+      "fits": true
+    }
+  ],
+  "explanation": "Queens have {heroEquity} equity against a button range. That is the kind of advantage you want to pay for right away. You are out of position, so choose a larger size, around 10 BB. Pairs, good aces and suited hands will call, and almost all of them are behind you now. If you only call, the pot stays small, and an ace or king falls on many flops before you have earned anything. Slow play feels clever, but against solid players it mostly costs money.",
+  "whatWouldChange": "Against a very tight UTG raiser, calling with queens would be more reasonable.",
+  "concepts": [
+    "3-betting",
+    "value"
+  ],
+  "assumptions": [
+    "Button range (estimate): 22+, A2s+, K3s+, Q6s+, J7s+, T7s+, 97s+, 86s+, 75s+, 65s, 54s, A2o+, K8o+, Q9o+, J9o+, T9o.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

@@ -1,0 +1,123 @@
+{
+  "format": "tournament",
+  "id": "three-bets-008",
+  "unit": 6,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 60,
+      "UTG+1": 55,
+      "MP": 70,
+      "HJ": 50,
+      "CO": 62,
+      "BTN": 58,
+      "SB": 45,
+      "BB": 60
+    },
+    "hero": {
+      "position": "UTG",
+      "cards": [
+        "Ah",
+        "Js"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "raise",
+        "to": 7
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "MP",
+    "range": "TT+,AQs+,AKo,AQo,KQs,A5s"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 17
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Their range is strong against an UTG raise",
+      "fits": true
+    },
+    {
+      "label": "Ace-king and ace-queen dominate me",
+      "fits": true
+    },
+    {
+      "label": "I must defend my raise",
+      "fits": false,
+      "note": "You defend with your best hands. Offsuit ace-jack is not one of them here."
+    }
+  ],
+  "explanation": "A solid player re-raises UTG with real strength, because UTG’s own range is strong. Our estimate is about {villainRange} of hands. Ace-jack offsuit has {heroEquity} against it, and the price needs {equityNeeded}. That looks almost playable, but you will be out of position, and when an ace comes you can lose a big pot to ace-king or ace-queen. Hands that are often second best make the most expensive mistakes. Give up the 2.2 BB and move on.",
+  "whatWouldChange": "With the suited version, or against a loose re-raiser, calling would be reasonable.",
+  "concepts": [
+    "facing a 3-bet",
+    "domination"
+  ],
+  "assumptions": [
+    "Middle position range (estimate): TT+, AQs+, AKo, AQo, KQs, A5s.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

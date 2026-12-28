@@ -1,0 +1,135 @@
+{
+  "format": "tournament",
+  "id": "c-bets-004",
+  "unit": 7,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 45,
+      "MP": 38,
+      "HJ": 50,
+      "CO": 42,
+      "BTN": 40,
+      "SB": 36,
+      "BB": 44
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Kd",
+        "Jh"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Ks",
+          "Ts",
+          "6d"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BB",
+    "range": "99-22,A9s-A2s,KTs-K2s,QJs-Q4s,JTs-J6s,T9s-T6s,98s-96s,87s-85s,76s-75s,65s-64s,54s,A9o-A2o,KJo-K7o,QJo-Q8o,JTo-J8o,T9o-T8o,98o,87o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "check"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 1.5
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 4
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Many worse hands can call",
+      "fits": true
+    },
+    {
+      "label": "Draws should pay to see the next card",
+      "fits": true
+    },
+    {
+      "label": "Checking traps them",
+      "fits": false,
+      "note": "It also gives flush and straight draws a free card. On wet boards, that is costly."
+    }
+  ],
+  "explanation": "Top pair with a good kicker is a strong hand here: you have {heroEquity} equity against the big blind’s range. The board is wet. Spades, queens, jacks and nines give them many draws, and they also have weaker kings and tens. All of these can call a solid bet. About two thirds of the pot, 4 BB into {pot}, makes them pay. A tiny bet gives draws a great price. A check earns nothing and lets the turn decide. When you are ahead and the board is dangerous, bet bigger.",
+  "whatWouldChange": "On a dry board like K♠ 7♦ 2♣, a smaller bet would do the same job.",
+  "concepts": [
+    "c-bets",
+    "board texture",
+    "value"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): 99-22, A9s-A2s, KTs-K2s, QJs-Q4s, JTs-J6s, T9s-T6s, 98s-96s, 87s-85s, 76s-75s, 65s-64s, 54s, A9o-A2o, KJo-K7o, QJo-Q8o, JTo-J8o, T9o-T8o, 98o, 87o.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

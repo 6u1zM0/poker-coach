@@ -1,5 +1,6 @@
 /**
- * Plays the built app in a browser, checks the layout, and saves screenshots.
+ * Plays the built app in a browser, opens every exercise, checks the layout and
+ * the offline mode, and saves screenshots.
  * Needs Playwright with Chromium installed. Run: npm run build && npm run screenshots [folder]
  */
 const { chromium } = require('playwright')
@@ -19,6 +20,23 @@ const SIZES = {
 }
 const problems = []
 
+/** Returns everything that is off screen, too small to tap, or overlapping. */
+const checkLayout = (page) => page.evaluate(() => {
+    const out = []
+    const inside = (e) => { const r = e.getBoundingClientRect(); return r.top >= -1 && r.left >= -1 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1 }
+    for (const b of document.querySelectorAll('.option, .chip, footer button')) if (!inside(b)) out.push(`"${b.textContent}" is off screen`)
+    for (const b of document.querySelectorAll('.option, .chip, footer button, .quiet')) if (b.getBoundingClientRect().height < 43.5) out.push(`"${b.textContent}" is too small to tap`)
+    const boxes = [...document.querySelectorAll('.plate, .hole .card, .board .card, .pot, .bet')].map((e) => [e.className + ' ' + e.textContent, e.getBoundingClientRect(), e])
+    for (let i = 0; i < boxes.length; i++) for (let j = 0; j < i; j++) {
+      const [a, r, ea] = boxes[i], [b, s, eb] = boxes[j]
+      if (ea.closest('.you') && eb.closest('.you')) continue
+      const w = Math.min(r.right, s.right) - Math.max(r.left, s.left), h = Math.min(r.bottom, s.bottom) - Math.max(r.top, s.top)
+      if (w > 2 && h > 2) out.push(`"${a}" overlaps "${b}"`)
+    }
+    if (document.documentElement.scrollWidth > innerWidth) out.push('page scrolls sideways')
+    return out
+})
+
 async function play(browser, name, size) {
   const landscape = size.width > size.height
   const page = await (await browser.newContext({ viewport: { width: size.width, height: size.height }, deviceScaleFactor: 2, hasTouch: !!size.touch, isMobile: !!size.mobile })).newPage()
@@ -27,6 +45,18 @@ async function play(browser, name, size) {
   page.on('pageerror', (e) => say('page', e.message))
   page.on('console', (m) => m.type() === 'error' && say('console', m.text()))
   await page.goto(`http://localhost:${PORT}/`)
+  await shot('welcome')
+  // Landscape sizes take the placement test, the others skip it.
+  if (landscape) {
+    await page.getByText('Take the test').click()
+    for (let i = 0; i < content.placement.length; i++) {
+      for (const p of await checkLayout(page)) say(`placement ${i + 1}`, p)
+      await page.locator('.option').nth(i % 2).click()
+      await page.locator('footer .primary').click()
+    }
+    await shot('placement-result')
+    await page.getByText('Go to the learning path').click()
+  } else await page.locator('.welcome .quiet').click()
   await shot('home')
   let scrolls = 0
   const seen = new Set()
@@ -40,21 +70,7 @@ async function play(browser, name, size) {
       })
       seen.add(id)
       const where = `exercise ${set * 10 + i + 1}`
-      const layout = () => page.evaluate(() => {
-        const out = []
-        const inside = (e) => { const r = e.getBoundingClientRect(); return r.top >= -1 && r.left >= -1 && r.bottom <= innerHeight + 1 && r.right <= innerWidth + 1 }
-        for (const b of document.querySelectorAll('.option, .chip, footer button')) if (!inside(b)) out.push(`"${b.textContent}" is off screen`)
-        for (const b of document.querySelectorAll('.option, .chip, footer button, .quiet')) if (b.getBoundingClientRect().height < 43.5) out.push(`"${b.textContent}" is too small to tap`)
-        const boxes = [...document.querySelectorAll('.plate, .hole .card, .board .card, .pot, .bet')].map((e) => [e.className + ' ' + e.textContent, e.getBoundingClientRect(), e])
-        for (let i = 0; i < boxes.length; i++) for (let j = 0; j < i; j++) {
-          const [a, r, ea] = boxes[i], [b, s, eb] = boxes[j]
-          if (ea.closest('.you') && eb.closest('.you')) continue
-          const w = Math.min(r.right, s.right) - Math.max(r.left, s.left), h = Math.min(r.bottom, s.bottom) - Math.max(r.top, s.top)
-          if (w > 2 && h > 2) out.push(`"${a}" overlaps "${b}"`)
-        }
-        if (document.documentElement.scrollWidth > innerWidth) out.push('page scrolls sideways')
-        return out
-      })
+      const layout = () => checkLayout(page)
       if (landscape) for (const p of await layout()) say(where, p)
       else for (const p of (await layout()).filter((x) => !x.includes('off screen'))) say(where, p)
       const board = await page.locator('.board').count()
@@ -84,14 +100,61 @@ async function play(browser, name, size) {
     await page.getByText('Finish this set').click()
   }
   await page.reload()
-  const tried = await page.locator('.unit-state').allTextContents()
-  if (landscape && seen.size !== content.exercises.length) say('selection', `${seen.size} different exercises in two sets`)
-  if (landscape && !tried.includes('5 of 5 tried')) say('storage', `progress was lost: ${tried.slice(0, 4)}`)
-  await page.getByText('Settings').click()
+  if (landscape && seen.size < 19) say('selection', `only ${seen.size} different exercises in two sets`)
+  await shot('home-later')
+  for (const name of ['My leaks', 'Library', 'Glossary']) {
+    await page.locator('.hello nav').getByText(name).click()
+    if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth)) say(name, 'scrolls sideways')
+    if (name === 'Library' && (await page.locator('.shelf li').count()) !== sets) say(name, 'a lecture is missing after a restart')
+    await shot(name.toLowerCase().replace(' ', '-'))
+    await page.getByText('Back', { exact: true }).click()
+  }
+  await page.locator('.hello nav').getByText('Settings').click()
   if (!(await page.getByText('1 saved').count())) say('settings', 'the disagreement was not kept')
   await shot('settings')
   await page.context().close()
   console.log(`${name}: ${sets * 10} exercises played, ${landscape ? `${scrolls} explanations need scrolling` : 'done'}`)
+}
+
+/** Opens every exercise and every answer once at this size. */
+async function every(browser, name, size, part, parts) {
+  const page = await (await browser.newContext({ viewport: { width: size.width, height: size.height }, hasTouch: !!size.touch, isMobile: !!size.mobile, serviceWorkers: 'block', reducedMotion: 'reduce' })).newPage()
+  page.on('pageerror', (e) => problems.push(`${name}: ${e.message}`))
+  const landscape = size.width > size.height
+  let long = 0
+  for (const e of content.exercises.filter((_, i) => i % parts === part)) {
+    const say = (what) => problems.push(`${name} ${e.id}: ${what}`)
+    const check = async () => { for (const p of await checkLayout(page)) if (landscape || !p.includes('off screen')) say(p) }
+    await page.goto(`http://localhost:${PORT}/?exercise=${e.id}`)
+    await page.locator('.option').first().waitFor()
+    await check()
+    await page.locator('.option').nth(e.options.findIndex((o) => o.verdict === 'best')).click()
+    await page.locator('footer .primary').click()
+    await page.locator('.answer').waitFor()
+    await page.waitForTimeout(30)
+    await check()
+    const over = await page.evaluate(() => { const b = document.querySelector('.answer'); return b.scrollHeight - b.clientHeight })
+    if (landscape && over > 1) { long++; if (process.env.VERBOSE) console.log(name, e.id, 'text overflows by', over) }
+  }
+  await page.context().close()
+  return long
+}
+
+/** Loads the app once, cuts the connection, and opens it again. */
+async function offline(browser) {
+  const ctx = await browser.newContext()
+  const page = await ctx.newPage()
+  await page.goto(`http://localhost:${PORT}/`)
+  await page.evaluate(() => navigator.serviceWorker.ready)
+  await page.waitForFunction(() => navigator.serviceWorker.controller)
+  await ctx.setOffline(true)
+  await page.reload()
+  await page.getByText('Skip', { exact: true }).click()
+  await page.locator('.hello .primary').click()
+  await page.locator('.option').first().waitFor()
+  if (!(await page.evaluate(() => document.fonts.check('16px "Atkinson Hyperlegible Next Variable"')))) problems.push('offline: the font is missing')
+  await ctx.close()
+  console.log('offline: the app opens and starts a set without a connection')
 }
 
 ;(async () => {
@@ -100,7 +163,12 @@ async function play(browser, name, size) {
   try {
     await new Promise((ok, no) => { server.stdout.on('data', (d) => String(d).includes('localhost') && ok()); server.on('exit', () => no(new Error('The preview server stopped'))) })
     const browser = await chromium.launch()
-    await Promise.all(Object.entries(SIZES).map(([n, s]) => play(browser, n, s).catch((e) => problems.push(`${n}: ${e.message}`))))
+    const guard = (n, p) => p.catch((e) => problems.push(`${n}: ${e.message}`))
+    await Promise.all([...Object.entries(SIZES).map(([n, s]) => guard(n, play(browser, n, s))), guard('offline', offline(browser))])
+    if (!process.env.QUICK) for (const n of ['ipad-small-landscape', 'ipad-landscape', 'iphone']) {
+      const long = await Promise.all([0, 1, 2, 3].map((k) => guard(n, every(browser, n, SIZES[n], k, 4))))
+      console.log(`${n}: all ${content.exercises.length} exercises opened${n === 'iphone' ? '' : `, ${long.reduce((a, b) => a + b, 0)} explanations need scrolling`}`)
+    }
     await browser.close()
   } finally { process.kill(-server.pid) }
   if (problems.length) { console.error(`${problems.length} problem(s):\n${[...new Set(problems)].slice(0, 60).join('\n')}`); process.exitCode = 1 } else console.log('No layout problems')

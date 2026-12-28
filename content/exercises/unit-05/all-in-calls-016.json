@@ -1,0 +1,118 @@
+{
+  "format": "tournament",
+  "id": "all-in-calls-016",
+  "unit": 5,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 30,
+      "UTG+1": 34,
+      "MP": 25,
+      "HJ": 40,
+      "CO": 38,
+      "BTN": 40,
+      "SB": 33,
+      "BB": 15
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Ah",
+        "Qc"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "call"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BTN",
+    "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "A lot of chips are already in the middle",
+      "fits": true
+    },
+    {
+      "label": "The caller usually has a medium hand",
+      "fits": true
+    },
+    {
+      "label": "Two players show strength",
+      "fits": false,
+      "note": "The button opens wide, and the small blind would often have re-raised a very strong hand."
+    }
+  ],
+  "explanation": "This is a squeeze: one player raised, another only called, and you go all-in. The pot already holds {pot}, almost half your stack. The button has a wide range of about {villainRange} of hands and now has to worry about two opponents. The small blind only called, which usually means a hand they did not want to re-raise. Ace-queen is far ahead of both ranges, with {heroEquity} against the button’s alone. Calling would mean playing out of position against two players with about 12 BB left, and you would miss most flops.",
+  "whatWouldChange": "With 60 BB you would make a normal re-raise instead of going all-in.",
+  "concepts": [
+    "re-shoving",
+    "squeeze",
+    "fold equity"
+  ],
+  "assumptions": [
+    "Button range (estimate): 22+, A2s+, K3s+, Q6s+, J7s+, T7s+, 97s+, 86s+, 75s+, 65s, 54s, A2o+, K8o+, Q9o+, J9o+, T9o.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

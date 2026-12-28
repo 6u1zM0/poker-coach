@@ -1,0 +1,65 @@
+{
+  "format": "tournament",
+  "id": "all-in-calls-005",
+  "unit": 5,
+  "level": 1,
+  "question": "Table talk. Blinds are 0.5 and 1 BB with a 1 BB ante from the big blind. The small blind goes all-in for 10 BB. You are the big blind and cover them. How much equity do you need?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "price",
+      "pot": 12,
+      "call": 9
+    },
+    "values": [
+      0.25,
+      0.43,
+      0.5,
+      0.6
+    ]
+  },
+  "numbers": {},
+  "options": [
+    {
+      "label": "25%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "43%",
+      "verdict": "best"
+    },
+    {
+      "label": "50%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "60%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "I pay 9 BB for a final pot of 21 BB",
+      "fits": true
+    },
+    {
+      "label": "An all-in needs at least half",
+      "fits": false,
+      "note": "Only if there were no other chips in the pot. Your blind and the ante improve the price."
+    },
+    {
+      "label": "My blind is already in the middle",
+      "fits": true
+    }
+  ],
+  "explanation": "Count what is in the middle: 10 BB from the small blind, your 1 BB blind and your 1 BB ante. That is 12 BB. You add 9 BB, so the final pot is 21 BB, and you need 9 of 21: {answerPct}. You do not need to be the favorite. Many players wait for a hand that wins more often than it loses, and fold hands that would have made money. Learn to feel this gap. In the big blind, against wide all-ins, it is where a lot of your profit hides.",
+  "whatWouldChange": "Near the bubble, prize money raises the requirement well above the chip price.",
+  "concepts": [
+    "calling all-ins",
+    "pot odds"
+  ],
+  "assumptions": [
+    "No prize-money pressure and no rake."
+  ],
+  "confidence": "computed"
+}

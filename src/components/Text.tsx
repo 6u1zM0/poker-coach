@@ -3,7 +3,7 @@ import { content } from '../content/bundle.ts'
 import type { GlossaryEntry } from '../content/types.ts'
 
 const byWord = new Map<string, GlossaryEntry>()
-for (const g of content.glossary) for (const w of [g.term, ...(g.aliases ?? [])]) byWord.set(w.toLowerCase(), g)
+for (const g of content.glossary) if (!g.basic) for (const w of [g.term, ...(g.aliases ?? [])]) byWord.set(w.toLowerCase(), g)
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 // Longest first, so "big blind ante" wins over "big blind". "BB" after a number is a unit, not a word to explain.
@@ -76,8 +76,14 @@ export function Term({ word, children }: { word: string; children?: ReactNode })
   )
 }
 
-/** Text in which every poker word can be tapped. */
+/** Text in which poker words can be tapped. Only the first use of a word is marked, to keep the text calm. */
 export function RichText({ children }: { children: string }) {
   const text = plainSuits(children)
-  return <>{text.split(PATTERN).map((part, i) => (i % 2 ? <Term key={i} word={part} /> : part))}</>
+  const seen = new Set<GlossaryEntry>()
+  return <>{text.split(PATTERN).map((part, i) => {
+    const entry = i % 2 ? byWord.get(part.toLowerCase()) : undefined
+    if (!entry || seen.has(entry)) return part
+    seen.add(entry)
+    return <Term key={i} word={part} />
+  })}</>
 }

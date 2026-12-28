@@ -1,0 +1,71 @@
+{
+  "format": "tournament",
+  "id": "opening-010",
+  "unit": 1,
+  "level": 2,
+  "question": "Table talk. Suppose each opponent has a 1-in-20 chance of a premium hand. You open UTG at an eight-player table. How often does at least one of the seven players behind you have one?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "atLeastOnce",
+      "chance": 0.05,
+      "times": 7
+    },
+    "values": [
+      0.05,
+      0.15,
+      0.3,
+      0.6
+    ]
+  },
+  "numbers": {
+    "btnPct": {
+      "fn": "atLeastOnce",
+      "chance": 0.05,
+      "times": 2
+    }
+  },
+  "options": [
+    {
+      "label": "5%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "15%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "30%",
+      "verdict": "best"
+    },
+    {
+      "label": "60%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Seven chances add up",
+      "fits": true
+    },
+    {
+      "label": "Each player has the same small chance",
+      "fits": false,
+      "note": "True for one player, but all seven get a try."
+    },
+    {
+      "label": "I look at the chance that nobody has it",
+      "fits": true
+    }
+  ],
+  "explanation": "Work with the opposite: the chance that nobody has a premium hand. Each player misses 19 times out of 20. For all seven to miss, that must happen seven times in a row. What remains is about {answerPct}: nearly one deal in three. On the button only two players are left, and the same sum gives about {btnPct}. This is the whole reason early seats play tight. You are not facing one opponent but the best hand among many.",
+  "whatWouldChange": "At a six-player table UTG has only five players behind, so you can open more hands there.",
+  "concepts": [
+    "position",
+    "opening ranges"
+  ],
+  "assumptions": [
+    "The players’ hands are treated as independent, which is very nearly true."
+  ],
+  "confidence": "computed"
+}

@@ -1,0 +1,49 @@
+{
+  "format": "cash",
+  "id": "cash-001",
+  "unit": 15,
+  "level": 1,
+  "question": "Table talk. What is the biggest difference between a cash game and a tournament?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "Each chip is worth its money value, and I can buy more",
+      "verdict": "best"
+    },
+    {
+      "label": "Cash games have bigger bluffs",
+      "verdict": "mistake"
+    },
+    {
+      "label": "The hand rankings are different",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "No bubble and no pay jumps",
+      "fits": true
+    },
+    {
+      "label": "Survival matters most",
+      "fits": false,
+      "note": "In a tournament. In a cash game you can buy new chips after losing a stack."
+    },
+    {
+      "label": "The blinds stay the same",
+      "fits": true
+    }
+  ],
+  "explanation": "In a cash game, 50 BB won and 50 BB lost have the same value. There is no bubble, no pay jump and no ICM. The blinds never go up, and you can buy new chips whenever you are below the maximum. So you take every edge, even a small one, as long as your bankroll is big enough. Stacks are usually deep, around 100 BB, so more decisions happen on the turn and river. The other new factor is the rake: the house takes a small part of most pots.",
+  "whatWouldChange": "If the money on the table is so important that losing it scares you, you are playing too high, and your decisions will suffer.",
+  "concepts": [
+    "cash games",
+    "ICM"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "standard"
+}

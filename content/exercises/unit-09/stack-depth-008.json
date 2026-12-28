@@ -1,0 +1,66 @@
+{
+  "format": "tournament",
+  "id": "stack-depth-008",
+  "unit": 9,
+  "level": 2,
+  "question": "Table talk. After the flop the pot is 10 BB, and the shorter stack has 20 BB left. What is the stack-to-pot ratio (SPR)?",
+  "check": {
+    "type": "quiz",
+    "unit": "number",
+    "answer": {
+      "fn": "fraction",
+      "part": 20,
+      "whole": 10
+    },
+    "values": [
+      0.5,
+      1,
+      2,
+      5
+    ]
+  },
+  "numbers": {},
+  "options": [
+    {
+      "label": "0.5",
+      "verdict": "mistake"
+    },
+    {
+      "label": "1",
+      "verdict": "mistake"
+    },
+    {
+      "label": "2",
+      "verdict": "best"
+    },
+    {
+      "label": "5",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Remaining stack ÷ pot",
+      "fits": true
+    },
+    {
+      "label": "Pot ÷ stack",
+      "fits": false,
+      "note": "That is upside down. The ratio tells how many pots you still have to play for."
+    },
+    {
+      "label": "It tells me how committed I am",
+      "fits": true
+    }
+  ],
+  "explanation": "Divide the shorter remaining stack by the pot: 20 ÷ 10 = {answerPts}. The stack-to-pot ratio tells you how big a commitment the hand is. At 2 or lower, one or two normal bets put all the chips in, so top pair is usually strong enough to go all the way. Around 5, be more careful with one pair. Above 10, the biggest pots are mostly won by two pair or better. Work it out on the flop, before you bet, and you will know in advance how far you want to go.",
+  "whatWouldChange": "With 100 BB behind and the same pot, the ratio would be 10 and one pair would lose much of its value.",
+  "concepts": [
+    "stack depth",
+    "SPR"
+  ],
+  "assumptions": [
+    "The shorter remaining stack is divided by the pot on the flop."
+  ],
+  "confidence": "computed"
+}

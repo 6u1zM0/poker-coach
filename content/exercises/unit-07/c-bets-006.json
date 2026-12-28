@@ -1,0 +1,135 @@
+{
+  "format": "tournament",
+  "id": "c-bets-006",
+  "unit": 7,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 45,
+      "MP": 38,
+      "HJ": 50,
+      "CO": 42,
+      "BTN": 40,
+      "SB": 36,
+      "BB": 44
+    },
+    "hero": {
+      "position": "HJ",
+      "cards": [
+        "Ac",
+        "Qd"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "call"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Js",
+          "9s",
+          "8h"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BB",
+    "range": "99-22,A9s-A2s,KTs-K2s,QJs-Q4s,JTs-J6s,T9s-T6s,98s-96s,87s-85s,76s-75s,65s-64s,54s,A9o-A2o,KJo-K7o,QJo-Q8o,JTo-J8o,T9o-T8o,98o,87o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "check"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 3
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 6
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Two opponents and a dangerous board",
+      "fits": true
+    },
+    {
+      "label": "I raised, so I must bet",
+      "fits": false,
+      "note": "The more opponents, the less often they all missed. This board hits both of them."
+    },
+    {
+      "label": "I have a chance to improve for free",
+      "fits": true
+    }
+  ],
+  "explanation": "Two things have changed from the usual spot. You have two opponents, so the chance that both have nothing is much smaller. And the board is as wet as it gets: pairs, straights, flush draws. A bluff would need both players to fold, which hardly ever happens here. You do have a gutshot, because a ten gives you a straight, and an ace or queen may help. So check and take the free or cheap card if you can get it. Against several players, bet mostly when your hand can stand a call.",
+  "whatWouldChange": "Heads-up on a dry king-high board, a small bet with the same hand would be fine.",
+  "concepts": [
+    "c-bets",
+    "multiway pots",
+    "board texture"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): 99-22, A9s-A2s, KTs-K2s, QJs-Q4s, JTs-J6s, T9s-T6s, 98s-96s, 87s-85s, 76s-75s, 65s-64s, 54s, A9o-A2o, KJo-K7o, QJo-Q8o, JTo-J8o, T9o-T8o, 98o, 87o.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

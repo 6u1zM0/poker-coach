@@ -35,7 +35,10 @@ export function varyExercise(e: Exercise, seen: number): Exercise {
       return w[0] === w[0].toUpperCase() ? to[0].toUpperCase() + to.slice(1) : to
     })
   const { hand } = e
-  const matters = !!hand.payouts
+  const matters = !!hand.payouts || hand.stage === 'bubble' || hand.stage === 'final table'
+  const live = Math.max(...hand.players.filter((p) => !p.folded).map((p) => p.behind + p.bet))
+  // A stack larger than everyone still in the hand stays larger, so the effective stacks never change.
+  const floor = (b: number) => Math.max(6, Math.min(b, Math.ceil(live)))
   return {
     ...e,
     question: text(e.question),
@@ -48,8 +51,8 @@ export function varyExercise(e: Exercise, seen: number): Exercise {
       hero: { ...hand.hero, cards: hand.hero.cards.map(card) },
       board: hand.board.map(card),
       story: hand.story.map(text),
-      players: hand.players.map((p) => p.folded && !matters && p.behind > 5
-        ? { ...p, behind: Math.max(6, Math.round(p.behind * (0.75 + rand() * 0.5))) } : p),
+      players: hand.players.map((p) => p.folded && !matters && p.behind > live
+        ? { ...p, behind: Math.max(floor(p.behind), Math.round(p.behind * (0.75 + rand() * 0.5))) } : p),
     },
   }
 }

@@ -1,0 +1,50 @@
+{
+  "format": "tournament",
+  "id": "bubble-014",
+  "unit": 10,
+  "level": 1,
+  "question": "Table talk. It is the bubble. You have a big stack. Whose blinds are the best to attack?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "A medium stack that I cover, while a shorter stack is about to bust",
+      "verdict": "best"
+    },
+    {
+      "label": "A stack with 1 BB",
+      "verdict": "inaccuracy"
+    },
+    {
+      "label": "The only other big stack, who covers me",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "They have the most to lose by calling",
+      "fits": true
+    },
+    {
+      "label": "The shortest stack is the easiest victim",
+      "fits": false,
+      "note": "With 1 BB they must call with almost anything. Nobody folds at that price."
+    },
+    {
+      "label": "They will fold to outlast the short stack",
+      "fits": true
+    }
+  ],
+  "explanation": "Medium stacks suffer the most on the bubble. They have enough chips to reach the prizes by waiting, so they cannot call without a great hand. If you cover them, a lost pot does not even bust you. The tiny stack is different: it must play almost any hand, so you cannot make it fold. The other big stack can hurt you badly and is under less pressure. So raise when medium stacks are in the blinds, and stay out of the way of the player who covers you.",
+  "whatWouldChange": "Once everyone is paid, medium stacks loosen up and the easy steals disappear.",
+  "concepts": [
+    "bubble",
+    "big stack",
+    "ICM"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "standard"
+}

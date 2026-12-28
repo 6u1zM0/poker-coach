@@ -1,0 +1,91 @@
+{
+  "format": "tournament",
+  "id": "bubble-003",
+  "unit": 10,
+  "level": 1,
+  "question": "Table talk. Four players are left and three are paid: 50, 30 and 20. You have half of all the chips; the others hold 20, 20 and 10 of every 100 chips. What share of the prize money are your chips worth?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "icm",
+      "stacks": [
+        50,
+        20,
+        20,
+        10
+      ],
+      "payouts": [
+        50,
+        30,
+        20
+      ],
+      "player": 0
+    },
+    "values": [
+      0.25,
+      0.37,
+      0.5,
+      0.6
+    ]
+  },
+  "numbers": {
+    "shortPct": {
+      "fn": "icm",
+      "stacks": [
+        50,
+        20,
+        20,
+        10
+      ],
+      "payouts": [
+        50,
+        30,
+        20
+      ],
+      "player": 3
+    }
+  },
+  "options": [
+    {
+      "label": "25%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "37%",
+      "verdict": "best"
+    },
+    {
+      "label": "50%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "60%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "First place pays only half the prize money",
+      "fits": true
+    },
+    {
+      "label": "Half the chips, so half the money",
+      "fits": false,
+      "note": "You cannot win more than first prize, and that is only half of the pool."
+    },
+    {
+      "label": "Even the short stack still has real value",
+      "fits": true
+    }
+  ],
+  "explanation": "Half the chips are worth about {answerPct} of the prize money, not half. Even if you win every time, you get only the first prize, and sometimes you will finish second or lower. The missing part belongs to the others: the shortest stack, with a tenth of the chips, still owns about {shortPct} of the money, because a prize is so close. This is why chips become less valuable the more you have. It is also why risking a comfortable stack for a coin flip near the bubble is usually a bad trade.",
+  "whatWouldChange": "If first place took the whole prize pool, half the chips would be worth exactly half the money.",
+  "concepts": [
+    "ICM",
+    "bubble"
+  ],
+  "assumptions": [
+    "The ICM model: your chance of each place follows from the chip stacks. Skill and seat are ignored."
+  ],
+  "confidence": "computed"
+}

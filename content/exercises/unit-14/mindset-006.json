@@ -1,0 +1,71 @@
+{
+  "format": "tournament",
+  "id": "mindset-006",
+  "unit": 14,
+  "level": 2,
+  "question": "Table talk. To survive a short-stack phase you must win three all-ins in a row, each as an 80-to-20 favorite. How often do you win all three?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "inARow",
+      "chance": 0.8,
+      "times": 3
+    },
+    "values": [
+      0.24,
+      0.51,
+      0.64,
+      0.8
+    ]
+  },
+  "numbers": {
+    "twoPct": {
+      "fn": "inARow",
+      "chance": 0.8,
+      "times": 2
+    }
+  },
+  "options": [
+    {
+      "label": "24%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "51%",
+      "verdict": "best"
+    },
+    {
+      "label": "64%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "80%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Multiply the chances",
+      "fits": true
+    },
+    {
+      "label": "I am a big favorite, so nearly always",
+      "fits": false,
+      "note": "Each time, yes. All three together is only about half."
+    },
+    {
+      "label": "Fold equity avoids these risks",
+      "fits": true
+    }
+  ],
+  "explanation": "Multiply 0.8 by itself three times: about {answerPct}. After two, you are at {twoPct}. So even a player who always gets the chips in as a strong favorite goes out about half the time in such a phase. This explains two things. Going deep in a tournament is rare, even for excellent players. And pots you win without a showdown are precious, because a fold by your opponent wins every single time. That is one more reason to like fold equity.",
+  "whatWouldChange": "If you could win one of those pots without a showdown, you would need only two wins, or about {twoPct}.",
+  "concepts": [
+    "variance",
+    "tournaments"
+  ],
+  "assumptions": [
+    "Each all-in is treated as independent, with an 80-to-20 advantage."
+  ],
+  "confidence": "computed"
+}

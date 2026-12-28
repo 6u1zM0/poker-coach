@@ -1,0 +1,149 @@
+{
+  "id": "pay-jumps",
+  "title": "Moving up without playing a hand",
+  "unit": 11,
+  "concepts": [
+    "final table",
+    "pay jumps",
+    "ICM"
+  ],
+  "numbers": {
+    "withGainBB": {
+      "fn": "pushGain",
+      "stacks": [
+        2.5,
+        14,
+        30,
+        14,
+        20
+      ],
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      },
+      "pusher": 1,
+      "hand": "AcTd"
+    },
+    "moneyPct": {
+      "fn": "pushShare",
+      "stacks": [
+        2.5,
+        14,
+        30,
+        14,
+        20
+      ],
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      },
+      "pusher": 1,
+      "payouts": [
+        34,
+        25,
+        18,
+        13,
+        10
+      ]
+    },
+    "chipPct": {
+      "fn": "pushShare",
+      "stacks": [
+        2.5,
+        14,
+        30,
+        14,
+        20
+      ],
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      },
+      "pusher": 1
+    },
+    "shortPct": {
+      "fn": "icm",
+      "stacks": [
+        2.5,
+        14,
+        30,
+        14,
+        20
+      ],
+      "payouts": [
+        34,
+        25,
+        18,
+        13,
+        10
+      ],
+      "player": 0
+    },
+    "leadPct": {
+      "fn": "icm",
+      "stacks": [
+        2.5,
+        14,
+        30,
+        14,
+        20
+      ],
+      "payouts": [
+        34,
+        25,
+        18,
+        13,
+        10
+      ],
+      "player": 2
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "At a final table, every player who leaves makes everybody else richer. The difference between one prize and the next is called a pay jump. Sometimes the best way to earn money is to fold and watch."
+    },
+    {
+      "type": "text",
+      "text": "That does not mean playing scared. It means knowing whose turn it is to take risks. If you are the shortest stack, it is yours. Nobody will save you, and waiting costs you blinds and fold equity. If somebody else is much shorter, let that player move first."
+    },
+    {
+      "type": "example",
+      "text": "Five players are left with 2.5, 14, 30, 14 and 20 BB. You are in the cutoff with 14 BB, and the hijack with 2.5 BB has folded. If only chips counted, you could push about {chipPct} of hands. With prizes of 34, 25, 18, 13 and 10, it is about {moneyPct}. By the ICM model, the 2.5 BB stack still owns {shortPct} of the prize money, and the leader, with 30 BB, only {leadPct}. Survival has a price, even with few chips."
+    },
+    {
+      "type": "text",
+      "text": "So before each hand, look at the stacks. Who is the shortest, and when does the big blind reach them? Who covers you? If a tiny stack must play in the next hand or two, drop your close hands. When that player is gone, go back to normal."
+    },
+    {
+      "type": "text",
+      "text": "Be careful with calls against bigger stacks, and relaxed with calls against small ones. Losing 5 BB out of 25 is a setback. Losing everything while three shorter stacks watch is a disaster."
+    },
+    {
+      "type": "text",
+      "text": "And do not forget the first prize. It is usually the largest jump of all. Players who only try to climb one more place arrive at the end with no chips. Fold the close hands, but take the clearly good ones."
+    },
+    {
+      "type": "takeaway",
+      "text": "Find the shortest stack before every hand. If it is not you, let them take the risk in close spots."
+    }
+  ],
+  "check": {
+    "question": "You have 14 BB at the final table. Another player has 1 BB and posts the big blind next hand. You have a close push. What is best?",
+    "options": [
+      {
+        "label": "Fold and wait one hand",
+        "correct": true
+      },
+      {
+        "label": "Push, since the hand is close",
+        "correct": false
+      },
+      {
+        "label": "Fold everything until only two are left",
+        "correct": false
+      }
+    ],
+    "explanation": "That player is almost forced to play next hand. Folding a close spot may move you up without any risk."
+  }
+}

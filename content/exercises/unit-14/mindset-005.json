@@ -1,0 +1,49 @@
+{
+  "format": "tournament",
+  "id": "mindset-005",
+  "unit": 14,
+  "level": 2,
+  "question": "Table talk. You called an all-in needing a bit less than half, with a hand that wins six times out of ten. You lost. Was the call right?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "Yes, the decision was good and the result was bad",
+      "verdict": "best"
+    },
+    {
+      "label": "No, because I lost",
+      "verdict": "mistake"
+    },
+    {
+      "label": "Nobody can know",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "I had more equity than the price asked for",
+      "fits": true
+    },
+    {
+      "label": "The result shows whether it was right",
+      "fits": false,
+      "note": "One result shows almost nothing. The same call wins money over a hundred tries."
+    },
+    {
+      "label": "I judge by what I knew then",
+      "fits": true
+    }
+  ],
+  "explanation": "A decision is good or bad before the cards come. You needed a bit less than half, and you had more than that. So the call was right, and it stays right when you lose. If you change a good habit because of one bad result, luck is teaching you poker, and luck is a terrible teacher. It works the other way too: a bad call that wins is still a bad call. After a session, pick two or three hands, ignore who won, and check only the decision.",
+  "whatWouldChange": "If you learned later that their range was much stronger than you thought, you would improve your estimate for next time.",
+  "concepts": [
+    "results and decisions",
+    "variance"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "standard"
+}

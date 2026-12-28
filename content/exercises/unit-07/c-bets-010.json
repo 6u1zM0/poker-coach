@@ -1,0 +1,134 @@
+{
+  "format": "tournament",
+  "id": "c-bets-010",
+  "unit": 7,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 45,
+      "MP": 38,
+      "HJ": 50,
+      "CO": 42,
+      "BTN": 40,
+      "SB": 36,
+      "BB": 44
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "As",
+        "5s"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Ks",
+          "8s",
+          "3d"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BB",
+    "range": "99-22,A9s-A2s,KTs-K2s,QJs-Q4s,JTs-J6s,T9s-T6s,98s-96s,87s-85s,76s-75s,65s-64s,54s,A9o-A2o,KJo-K7o,QJo-Q8o,JTo-J8o,T9o-T8o,98o,87o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "check"
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 2.5
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "They can fold now, and I can still improve",
+      "fits": true
+    },
+    {
+      "label": "I should wait until the flush arrives",
+      "fits": false,
+      "note": "Then you win only when it comes. Betting adds a second way to win."
+    },
+    {
+      "label": "My flush would be the best one",
+      "fits": true
+    }
+  ],
+  "explanation": "You have nothing yet, but you hold the best possible flush draw. A bet with a draw is called a semi-bluff: you win when they fold, and you can still win when they call. With {heroEquity} equity against their whole range, you do not fear a call. A flop with a king also favors your raising range, so many hands will give up. A medium bet of 2.5 BB does the work. Checking is acceptable because a free card also has value, but it wins the pot less often.",
+  "whatWouldChange": "Against a player who never folds, take the free card more often and bet when you hit.",
+  "concepts": [
+    "c-bets",
+    "semi-bluff",
+    "draws"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): 99-22, A9s-A2s, KTs-K2s, QJs-Q4s, JTs-J6s, T9s-T6s, 98s-96s, 87s-85s, 76s-75s, 65s-64s, 54s, A9o-A2o, KJo-K7o, QJo-Q8o, JTo-J8o, T9o-T8o, 98o, 87o.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

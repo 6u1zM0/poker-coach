@@ -1,0 +1,109 @@
+{
+  "format": "tournament",
+  "id": "all-in-calls-015",
+  "unit": 5,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 25,
+      "SB": 15,
+      "BB": 27
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Ac",
+        "3d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "allin"
+      }
+    ]
+  },
+  "check": {
+    "type": "callPush"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "An ace is ahead of most of their range",
+      "fits": true
+    },
+    {
+      "label": "15 BB is too much for a weak ace",
+      "fits": false,
+      "note": "The size changes the price, not the logic. You need {equityNeeded} and have {heroEquity}."
+    },
+    {
+      "label": "They push many hands without an ace",
+      "fits": true
+    }
+  ],
+  "explanation": "A 15 BB all-in looks serious, but it still comes from the small blind after everyone folded. The balanced push is about {pushShare} of hands, and most of those have no ace. Ace-three wins {heroEquity} against it, compared with {equityNeeded} needed. Calling gains about {callGain}. The balanced calling range is about {callShare} of hands and includes every ace. Your kicker rarely matters here. What matters is how many of their hands have two lower cards, and that is most of them.",
+  "whatWouldChange": "Against a careful player who only pushes strong hands with 15 BB and makes small raises otherwise, fold weak aces.",
+  "concepts": [
+    "calling all-ins",
+    "big blind defense"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

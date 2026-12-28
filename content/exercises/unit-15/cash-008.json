@@ -1,0 +1,108 @@
+{
+  "format": "cash",
+  "id": "cash-008",
+  "unit": 15,
+  "level": 2,
+  "hand": {
+    "stage": "cash game",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "none"
+      }
+    },
+    "rake": {
+      "percent": 0.05,
+      "cap": 3
+    },
+    "stacks": {
+      "UTG": 100,
+      "HJ": 100,
+      "CO": 100,
+      "BTN": 100,
+      "SB": 100,
+      "BB": 100
+    },
+    "hero": {
+      "position": "SB",
+      "cards": [
+        "Ac",
+        "Jc"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.5
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BTN",
+    "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 11
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Winning before the flop avoids a bad position",
+      "fits": true
+    },
+    {
+      "label": "Calling is cheaper",
+      "fits": false,
+      "note": "It invites the big blind and leaves you first to act on every street, in a raked pot."
+    },
+    {
+      "label": "Ace-jack suited is strong against the button",
+      "fits": true
+    }
+  ],
+  "explanation": "The small blind is the most expensive seat in a cash game. You act first after the flop, and if you only call, the big blind can come in cheaply. A simple and strong rule: from the small blind, re-raise or fold most of the time. Ace-jack suited has {heroEquity} equity against the button’s range, easily good enough to re-raise. Make it about 11 BB, because you will be out of position. You will often win the pot at once, and when you are called, you hold a hand that can make strong pairs and flushes.",
+  "whatWouldChange": "Against a tight UTG raise, ace-jack suited would be much closer, and folding would be fine.",
+  "concepts": [
+    "cash games",
+    "small blind",
+    "3-betting",
+    "rake"
+  ],
+  "assumptions": [
+    "Button range (estimate): 22+, A2s+, K3s+, Q6s+, J7s+, T7s+, 97s+, 86s+, 75s+, 65s, 54s, A2o+, K8o+, Q9o+, J9o+, T9o.",
+    "Rake: 5 BB from every 100 BB in the pot, at most 3 BB. This is an assumption; check the rake of your own game."
+  ],
+  "confidence": "standard"
+}

@@ -17,7 +17,7 @@ export function Table({ hand }: { hand: NonNullable<Exercise['hand']> }) {
     <div className="table" role="group" aria-label="Poker table">
       <div className="felt" />
       <div className="centre">
-        <div className="pot"><span>Pot</span> <b>{bb(hand.pot)} BB</b></div>
+        <div className="pot"><span>{hand.capped ? 'You can win' : 'Pot'}</span> <b>{bb(hand.pot)} BB</b></div>
         {board.length > 0 && <div className="board">{board.map((c) => <Card key={c} card={c} />)}</div>}
         {board.length > 0 && bets > 0 && <div className="pot-note">bets included</div>}
       </div>

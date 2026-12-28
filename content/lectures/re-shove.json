@@ -1,0 +1,82 @@
+{
+  "id": "re-shove",
+  "title": "The re-shove: your best weapon with 12 to 20 BB",
+  "unit": 5,
+  "concepts": [
+    "re-shoving",
+    "fold equity",
+    "stack depth"
+  ],
+  "numbers": {
+    "btnPct": {
+      "fn": "share",
+      "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o"
+    },
+    "utgPct": {
+      "fn": "share",
+      "range": "44+,A3s+,K9s+,Q9s+,J9s+,T9s,98s,ATo+,KJo+"
+    },
+    "needPct": {
+      "fn": "foldsNeeded",
+      "pot": 4.7,
+      "risk": 14
+    },
+    "callPct": {
+      "fn": "share",
+      "range": "22+,A2s+,A8o+,K9s+,KTo+,QTs+,QJo"
+    },
+    "eqPct": {
+      "fn": "equity",
+      "hand": "Ts9s",
+      "range": "22+,A2s+,A8o+,K9s+,KTo+,QTs+,QJo"
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "With 12 to 20 BB you are in a special zone. You are too short to call raises and look for a good flop, but you still have enough chips to hurt somebody. The move that fits this stack is the re-shove: another player raises small, and you go all-in over the top."
+    },
+    {
+      "type": "text",
+      "text": "It works because of what the raiser holds. From late seats, players open many hands, but they do not want to play most of them for all their chips. Each time they fold, you win their raise, the blinds and the ante without seeing a flop."
+    },
+    {
+      "type": "example",
+      "text": "The button raises to 2.2 BB, and you have 16 BB in the big blind with ten-nine suited. The button opens about {btnPct} of hands in our chart. If we estimate that they continue with {callPct} of all hands, they fold about half of what they opened. A hand with no chance at all would need about {needPct} folds. But yours wins {eqPct} when called, so the all-in makes a clear profit."
+    },
+    {
+      "type": "text",
+      "text": "Choose three things. First, the opponent: somebody who opens many hands, usually from the cutoff or the button. Second, the stack: with fewer than about 10 BB they will call too often, and with much more than 20 BB you risk too much. Third, the hand: pairs, aces, and suited cards next to each other do well, because they still win a fair share when called."
+    },
+    {
+      "type": "text",
+      "text": "Weak hands that are dominated, such as king-four offsuit, are poor choices. When you are called, you are often in terrible shape."
+    },
+    {
+      "type": "text",
+      "text": "There are also bad moments. Do not re-shove against somebody who has just shown that they never fold. Be careful against raises from UTG, because that range is strong. And on the bubble, think twice when the raiser covers you."
+    },
+    {
+      "type": "takeaway",
+      "text": "Re-shove against wide openers, with 12 to 20 BB, and with hands that do not mind a call."
+    }
+  ],
+  "check": {
+    "question": "You have 16 BB and pocket sevens in the big blind. Against which raise is the all-in best?",
+    "options": [
+      {
+        "label": "A button raise",
+        "correct": true
+      },
+      {
+        "label": "A UTG raise",
+        "correct": false
+      },
+      {
+        "label": "Any raise, equally",
+        "correct": false
+      }
+    ],
+    "explanation": "The button opens about {btnPct} of hands and must fold many of them. UTG opens only {utgPct}, so they fold less often."
+  }
+}

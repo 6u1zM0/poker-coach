@@ -1,0 +1,125 @@
+{
+  "format": "tournament",
+  "id": "all-in-calls-003",
+  "unit": 5,
+  "level": 1,
+  "question": "Table talk. Two players each go all-in for 10 BB when everyone before them has folded. One sits UTG, the other in the small blind. Whose all-in should you call more often from the big blind?",
+  "check": {
+    "type": "concept"
+  },
+  "numbers": {
+    "utgPct": {
+      "fn": "pushShare",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 0
+    },
+    "sbPct": {
+      "fn": "pushShare",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 6
+    },
+    "cuPct": {
+      "fn": "callShare",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 0,
+      "caller": 7
+    },
+    "csPct": {
+      "fn": "callShare",
+      "stacks": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10
+      ],
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      },
+      "pusher": 6,
+      "caller": 7
+    }
+  },
+  "options": [
+    {
+      "label": "The small blind’s",
+      "verdict": "best"
+    },
+    {
+      "label": "UTG’s",
+      "verdict": "mistake"
+    },
+    {
+      "label": "Both the same",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "They have fewer players to get through",
+      "fits": true
+    },
+    {
+      "label": "All-in means a big hand",
+      "fits": false,
+      "note": "With 10 BB it often means “good enough for this seat”. The seat tells you how strong."
+    },
+    {
+      "label": "Their range is much wider",
+      "fits": true
+    }
+  ],
+  "explanation": "UTG has to get past seven players, so a balanced push is only about {utgPct} of hands. The small blind has to beat only you, and pushes about {sbPct}. Your calls should follow: about {cuPct} of hands against UTG and {csPct} against the small blind. This is the cure for giving raisers too much credit. Do not react to the word “all-in”. Look at the seat, count how many players they had to worry about, and picture the whole range before you look at your own cards again.",
+  "whatWouldChange": "If you had seen this small blind fold many times before, their range would be narrower and you would call less.",
+  "concepts": [
+    "calling all-ins",
+    "position"
+  ],
+  "assumptions": [
+    "Balanced ranges with 10 BB each and a 0.125 BB ante per player, found by the app’s own solver."
+  ],
+  "confidence": "standard"
+}

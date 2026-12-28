@@ -1,0 +1,109 @@
+{
+  "format": "tournament",
+  "id": "all-in-calls-002",
+  "unit": 5,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 9,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 25,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Ks",
+        "Jh"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "allin"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "callPush"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "acceptable"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "UTG pushes a strong range",
+      "fits": true
+    },
+    {
+      "label": "It is too close to matter much",
+      "fits": true
+    },
+    {
+      "label": "King-jack is always good against short stacks",
+      "fits": false,
+      "note": "Look at the seat. UTG has seven players behind and pushes only about {pushShare} of hands."
+    }
+  ],
+  "explanation": "UTG pushed 9 BB with seven players still to act. A balanced range there is about {pushShare} of hands: pairs, aces and strong suited cards. Many of these beat king-jack or share a card with it. You win {heroEquity} of the time and need {equityNeeded}, so the call is almost exactly break-even. Fold or call, neither is an error. Compare this with a small blind push, where king-jack is an instant call. The same hand and price, but a very different range.",
+  "whatWouldChange": "If you know that this player only pushes big pairs and big aces, fold without a second thought.",
+  "concepts": [
+    "calling all-ins",
+    "position"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

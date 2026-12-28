@@ -1,0 +1,108 @@
+{
+  "format": "tournament",
+  "id": "stack-depth-011",
+  "unit": 9,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 17,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Kc",
+        "Td"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "open"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 2
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "acceptable"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "A small raise risks less",
+      "fits": true
+    },
+    {
+      "label": "17 BB is between two strategies",
+      "fits": true
+    },
+    {
+      "label": "All-in is the only play with a short stack",
+      "fits": false,
+      "note": "Below about 12 BB, nearly. At 17 BB a small raise wins the same blinds for less risk."
+    }
+  ],
+  "explanation": "Seventeen big blinds is the grey zone. All-in is simple and still earns, because the blinds must fold a lot. A raise to 2 BB wins the same {pot} when they fold, and risks far less when somebody wakes up with a big hand. The cost is that you must sometimes fold to a re-shove. King-ten offsuit is comfortable as a button raise, within about {openShare} of hands. If the blinds re-shove very often, go all-in yourself. If they are quiet, choose the small raise.",
+  "whatWouldChange": "With 10 BB, all-in would be clearly better than a small raise.",
+  "concepts": [
+    "stack depth",
+    "opening ranges",
+    "small raise"
+  ],
+  "assumptions": [
+    "The answer follows the app’s opening chart: a common tight-aggressive standard, not a calculation.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "debatable"
+}

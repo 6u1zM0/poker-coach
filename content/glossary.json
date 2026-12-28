@@ -257,5 +257,393 @@
   {
     "term": "UTG+1",
     "definition": "The seat just after UTG. It is still an early position, so play strong hands."
+  },
+  {
+    "term": "3-bet",
+    "definition": "A re-raise before the flop, after somebody has already raised.",
+    "aliases": [
+      "3-bets",
+      "3-betting"
+    ]
+  },
+  {
+    "term": "4-bet",
+    "definition": "A raise after a 3-bet: the third raise before the flop.",
+    "aliases": [
+      "4-bets"
+    ]
+  },
+  {
+    "term": "re-raise",
+    "definition": "A raise after somebody else has already raised.",
+    "aliases": [
+      "re-raises",
+      "re-raised",
+      "re-raising"
+    ]
+  },
+  {
+    "term": "re-shove",
+    "definition": "Going all-in after somebody else has raised.",
+    "aliases": [
+      "re-shoves",
+      "re-shoving"
+    ]
+  },
+  {
+    "term": "continuation bet",
+    "definition": "A bet on the flop by the player who made the last raise before the flop. Often shortened to c-bet.",
+    "aliases": [
+      "c-bet",
+      "c-bets",
+      "continuation bets"
+    ]
+  },
+  {
+    "term": "semi-bluff",
+    "definition": "A bet with a hand that is probably behind now but can still improve to win.",
+    "aliases": [
+      "semi-bluffs"
+    ]
+  },
+  {
+    "term": "overpair",
+    "definition": "A pocket pair higher than every card on the board.",
+    "aliases": [
+      "overpairs"
+    ]
+  },
+  {
+    "term": "kicker",
+    "definition": "The side card that decides between two hands with the same pair.",
+    "aliases": [
+      "kickers"
+    ]
+  },
+  {
+    "term": "bluff-catcher",
+    "definition": "A hand that beats only bluffs and loses to every real value bet.",
+    "aliases": [
+      "bluff-catchers"
+    ]
+  },
+  {
+    "term": "thin value",
+    "definition": "A bet with a hand only slightly better than the hands that will call it."
+  },
+  {
+    "term": "value bet",
+    "definition": "A bet that you want worse hands to call.",
+    "aliases": [
+      "value bets",
+      "for value"
+    ]
+  },
+  {
+    "term": "pot control",
+    "definition": "Keeping the pot small with a medium-strength hand, usually by checking."
+  },
+  {
+    "term": "check-raise",
+    "definition": "Checking first, then raising after somebody bets.",
+    "aliases": [
+      "check-raises"
+    ]
+  },
+  {
+    "term": "squeeze",
+    "definition": "A big re-raise after one player raised and another called.",
+    "aliases": [
+      "squeezing"
+    ]
+  },
+  {
+    "term": "second barrel",
+    "definition": "A second bet on the turn after betting the flop.",
+    "aliases": [
+      "barrel"
+    ]
+  },
+  {
+    "term": "rake",
+    "definition": "The part of the pot that the house keeps as its fee.",
+    "aliases": [
+      "raked"
+    ]
+  },
+  {
+    "term": "bounty",
+    "definition": "A prize you win for knocking a player out of the tournament.",
+    "aliases": [
+      "bounties"
+    ]
+  },
+  {
+    "term": "progressive knockout",
+    "definition": "A bounty tournament in which part of each bounty is paid at once and the rest is added to the winner’s own bounty.",
+    "aliases": [
+      "progressive"
+    ]
+  },
+  {
+    "term": "implied odds",
+    "definition": "Money you can expect to win later in the hand if you hit your draw, on top of the current pot."
+  },
+  {
+    "term": "SPR",
+    "definition": "Stack-to-pot ratio: the smaller remaining stack divided by the pot. A low number means you are close to playing for everything.",
+    "aliases": [
+      "stack-to-pot ratio"
+    ]
+  },
+  {
+    "term": "effective stack",
+    "definition": "The smaller of two stacks: the most either player can win or lose against the other.",
+    "aliases": [
+      "effective stacks"
+    ]
+  },
+  {
+    "term": "limp",
+    "definition": "Entering the pot by only calling the big blind instead of raising.",
+    "aliases": [
+      "limps",
+      "limping",
+      "limper",
+      "limpers",
+      "limped"
+    ]
+  },
+  {
+    "term": "calling station",
+    "definition": "A player who calls too often and rarely folds.",
+    "aliases": [
+      "calling stations"
+    ]
+  },
+  {
+    "term": "tilt",
+    "definition": "Playing worse because of anger or frustration."
+  },
+  {
+    "term": "variance",
+    "definition": "The normal swings of luck around your average result."
+  },
+  {
+    "term": "bankroll",
+    "definition": "The money you set aside only for poker."
+  },
+  {
+    "term": "buy-in",
+    "definition": "The price to enter a tournament or to sit down at a cash table.",
+    "aliases": [
+      "buy-ins"
+    ]
+  },
+  {
+    "term": "satellite",
+    "definition": "A tournament whose prizes are tickets for a bigger tournament.",
+    "aliases": [
+      "satellites"
+    ]
+  },
+  {
+    "term": "pay jump",
+    "definition": "The difference between the prize for one place and the next.",
+    "aliases": [
+      "pay jumps"
+    ]
+  },
+  {
+    "term": "dominated",
+    "definition": "Sharing a card with an opponent whose other card is better, such as KJ against AK.",
+    "aliases": [
+      "dominate",
+      "dominates"
+    ]
+  },
+  {
+    "term": "dry board",
+    "definition": "A board with few possible draws. Also simply called dry.",
+    "aliases": [
+      "dry"
+    ]
+  },
+  {
+    "term": "wet board",
+    "definition": "A board with many possible draws and connected cards. Also simply called wet.",
+    "aliases": [
+      "wet"
+    ]
+  },
+  {
+    "term": "heads-up",
+    "definition": "Only two players in the hand, or left in the tournament."
+  },
+  {
+    "term": "flush",
+    "definition": "Five cards of the same suit.",
+    "aliases": [
+      "flushes"
+    ]
+  },
+  {
+    "term": "straight",
+    "definition": "Five cards in a row, of any suits.",
+    "aliases": [
+      "straights"
+    ]
+  },
+  {
+    "term": "full house",
+    "definition": "Three cards of one rank and two of another."
+  },
+  {
+    "term": "three of a kind",
+    "definition": "Three cards of the same rank."
+  },
+  {
+    "term": "two pair",
+    "definition": "Two different pairs in one hand.",
+    "aliases": [
+      "two pairs"
+    ]
+  },
+  {
+    "term": "second pair",
+    "definition": "A pair made with the second-highest card on the board.",
+    "aliases": [
+      "middle pair"
+    ]
+  },
+  {
+    "term": "steal",
+    "definition": "Raising mainly to win the blinds and antes at once.",
+    "aliases": [
+      "steals",
+      "stealing"
+    ]
+  },
+  {
+    "term": "opening chart",
+    "definition": "A list of the hands you raise when everybody before you has folded.",
+    "aliases": [
+      "opening range",
+      "opening ranges"
+    ]
+  },
+  {
+    "term": "premium hand",
+    "definition": "One of the very best starting hands, such as aces, kings, queens or ace-king.",
+    "aliases": [
+      "premium hands"
+    ]
+  },
+  {
+    "term": "isolate",
+    "definition": "Raising so that you play against one particular player alone.",
+    "aliases": [
+      "isolating"
+    ]
+  },
+  {
+    "term": "suited connectors",
+    "definition": "Two cards of the same suit next to each other in rank, such as 7♥ 6♥."
+  },
+  {
+    "term": "blocker",
+    "definition": "A card in your hand that makes certain hands less likely for your opponents.",
+    "aliases": [
+      "blockers"
+    ]
+  },
+  {
+    "term": "river",
+    "definition": "The fifth and last card on the board, and the betting round after it."
+  },
+  {
+    "term": "cover",
+    "definition": "Having at least as many chips as your opponent.",
+    "aliases": [
+      "covers"
+    ]
+  },
+  {
+    "term": "chip leader",
+    "definition": "The player with the most chips."
+  },
+  {
+    "term": "solver",
+    "definition": "A program that calculates balanced strategies. This app’s own solver covers only all-in-or-fold decisions before the flop."
+  },
+  {
+    "term": "open-ended straight draw",
+    "definition": "Four cards in a row that make a straight with a card at either end: eight outs.",
+    "aliases": [
+      "open-ended draw",
+      "open-ended"
+    ]
+  },
+  {
+    "term": "slow play",
+    "definition": "Playing a very strong hand quietly to hide its strength."
+  },
+  {
+    "term": "cash game",
+    "definition": "A game in which chips are worth real money and you can leave or buy more chips at any time.",
+    "aliases": [
+      "cash games"
+    ]
+  },
+  {
+    "term": "final table",
+    "definition": "The last table of a tournament, where the biggest prizes are decided."
+  },
+  {
+    "term": "exploit",
+    "definition": "Leaving balanced play to profit from a particular player’s mistake.",
+    "aliases": [
+      "exploiting"
+    ]
+  },
+  {
+    "term": "multiway",
+    "definition": "With three or more players in the pot."
+  },
+  {
+    "term": "pocket pair",
+    "definition": "Two private cards of the same rank.",
+    "aliases": [
+      "pocket pairs"
+    ]
+  },
+  {
+    "term": "small raise",
+    "definition": "A raise of about 2 to 3 BB when you are first to enter the pot."
+  },
+  {
+    "term": "bet",
+    "definition": "Putting chips in when nobody has bet yet on this street.",
+    "basic": true
+  },
+  {
+    "term": "raise",
+    "definition": "Making an existing bet bigger.",
+    "basic": true
+  },
+  {
+    "term": "call",
+    "definition": "Matching the current bet to stay in the hand.",
+    "basic": true
+  },
+  {
+    "term": "check",
+    "definition": "Passing the action without betting, when there is nothing to call.",
+    "basic": true
+  },
+  {
+    "term": "fold",
+    "definition": "Giving up your hand and any chips you have put in.",
+    "basic": true
   }
 ]

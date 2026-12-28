@@ -1,0 +1,103 @@
+{
+  "format": "tournament",
+  "id": "final-table-009",
+  "unit": 11,
+  "level": 2,
+  "hand": {
+    "stage": "final table",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "HJ": 2.5,
+      "CO": 14,
+      "BTN": 30,
+      "SB": 14,
+      "BB": 20
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Ac",
+        "Qd"
+      ]
+    },
+    "events": [
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "allin"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "callPush",
+    "payouts": [
+      34,
+      25,
+      18,
+      13,
+      10
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Strong enough even against a careful range",
+      "fits": true
+    },
+    {
+      "label": "I should fold and wait for the 2.5 BB stack",
+      "fits": false,
+      "note": "With weaker hands, yes. Ace-queen is good enough to call anyway."
+    },
+    {
+      "label": "Losing would not eliminate me",
+      "fits": true
+    }
+  ],
+  "explanation": "The cutoff also knows about the short stack, so a balanced push is only about {pushShare} of hands. Ace-queen wins {heroEquity} against it. The pot asks for {equityNeeded}, and prize money asks for more. The call still gains about {callGain}. It helps that you cover the cutoff: if you lose, you have 5 BB and are still in the game. Your balanced calling range is tiny, about {callShare} of hands. Ace-ten is not in it, although it looks similar. Two pips make the difference at a final table.",
+  "whatWouldChange": "With ace-ten, or if the cutoff covered you, folding would be better.",
+  "concepts": [
+    "final table",
+    "calling all-ins",
+    "ICM"
+  ],
+  "assumptions": [
+    "5 players left, all in the money.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Prizes: 34, 25, 18, 13, 10 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

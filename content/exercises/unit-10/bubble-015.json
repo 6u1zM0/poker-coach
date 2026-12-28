@@ -1,0 +1,49 @@
+{
+  "format": "tournament",
+  "id": "bubble-015",
+  "unit": 10,
+  "level": 2,
+  "question": "Table talk. The bubble has just burst and everybody is paid. What usually happens in the next hands?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "Short stacks go all-in with many more hands",
+      "verdict": "best"
+    },
+    {
+      "label": "Everyone plays even tighter",
+      "verdict": "mistake"
+    },
+    {
+      "label": "Nothing changes",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "They waited for this moment",
+      "fits": true
+    },
+    {
+      "label": "Every place still pays more, so they wait",
+      "fits": false,
+      "note": "The next prizes are usually only a little bigger. A double-up is worth more to them now."
+    },
+    {
+      "label": "Their ranges become wider, so I call wider",
+      "fits": true
+    }
+  ],
+  "explanation": "Players with small stacks have been waiting for one thing: to get paid. Now that they are, the next few places usually pay almost the same, so a double-up matters more than surviving two more hands. Expect all-ins from many players with much weaker hands. Your answer is to call more often, because the pressure of prize money has dropped for you as well. Go back to comparing your equity with the pot odds. Many players stay in bubble mode too long and fold the hands that would now earn the most.",
+  "whatWouldChange": "At a final table, where each place pays clearly more, caution returns.",
+  "concepts": [
+    "bubble",
+    "calling all-ins"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "standard"
+}

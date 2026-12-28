@@ -1,0 +1,157 @@
+{
+  "format": "tournament",
+  "id": "pot-odds-008",
+  "unit": 2,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 34,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 38,
+      "SB": 30,
+      "BB": 32
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "9h",
+        "8h"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Kc",
+          "9d",
+          "4s"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "check"
+      },
+      {
+        "deal": [
+          "2h"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "check"
+      },
+      {
+        "deal": [
+          "6c"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 2.4
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "BTN",
+    "range": "KJ,KT,K8s,K7s,A9,66,QJ,QTs,JTs,T8s,A5s,A3s"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The price is small",
+      "fits": true
+    },
+    {
+      "label": "Missed draws may bet here",
+      "fits": true
+    },
+    {
+      "label": "Second pair is too strong to fold",
+      "fits": false,
+      "note": "Hand strength alone does not decide. Against a big bet from a tight player you could fold it."
+    }
+  ],
+  "explanation": "The button checked twice and now bets a little under half the pot. You pay {toCall} to win {pot}, so you need {equityNeeded}. Nothing scary arrived on the river, and many of their hands missed: queen-jack, jack-ten and small aces have no other way to win than to bet. Against this estimated range your pair of nines wins {heroEquity} of the time. You do not have to be sure you are ahead. You only have to win often enough for the price.",
+  "whatWouldChange": "If the button had bet the flop and the turn too, their range would be stronger and a fold would be close.",
+  "concepts": [
+    "pot odds",
+    "bluff catching"
+  ],
+  "assumptions": [
+    "Button range (estimate): KJ, KT, K8s, K7s, A9, 66, QJ, QTs, JTs, T8s, A5s, A3s.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

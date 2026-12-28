@@ -1,0 +1,109 @@
+{
+  "format": "tournament",
+  "id": "final-table-003",
+  "unit": 11,
+  "level": 2,
+  "hand": {
+    "stage": "final table",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 12,
+      "HJ": 20,
+      "CO": 35,
+      "BTN": 9,
+      "SB": 16,
+      "BB": 8
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Ac",
+        "7d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "allin"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "callPush",
+    "payouts": [
+      30,
+      22,
+      17,
+      13,
+      10,
+      8
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The button pushes wide with 9 BB",
+      "fits": true
+    },
+    {
+      "label": "I am short and need chips",
+      "fits": true
+    },
+    {
+      "label": "A weak ace should wait for a better spot",
+      "fits": false,
+      "note": "With 6 BB left after folding, better spots rarely come in time."
+    }
+  ],
+  "explanation": "You are the shortest stack in the big blind, and the button goes all-in. A balanced push from that seat is about {pushShare} of hands, so ace-seven wins {heroEquity}. The pot asks for {equityNeeded}. With prizes counted, you need a little more than that, and you still gain about {callGain} by calling. Your balanced calling range is about {callShare} of hands, clearly tighter than it would be without pay jumps, but every decent ace is in it. Being the shortest stack means that nobody else will bust to help you.",
+  "whatWouldChange": "If UTG had pushed instead, with a much tighter range, ace-seven would be a fold.",
+  "concepts": [
+    "final table",
+    "calling all-ins",
+    "ICM"
+  ],
+  "assumptions": [
+    "6 players left, all in the money.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Prizes: 30, 22, 17, 13, 10, 8 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

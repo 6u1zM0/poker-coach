@@ -1,0 +1,71 @@
+{
+  "format": "tournament",
+  "id": "pot-odds-006",
+  "unit": 2,
+  "level": 1,
+  "question": "Table talk. The pot is 8 BB and your opponent bets 8 BB, a full pot. How much equity do you need to call if there is no more betting?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "price",
+      "pot": 16,
+      "call": 8
+    },
+    "values": [
+      0.25,
+      0.3333333333333333,
+      0.5
+    ]
+  },
+  "numbers": {
+    "halfPct": {
+      "fn": "price",
+      "pot": 12,
+      "call": 4
+    },
+    "smallPct": {
+      "fn": "price",
+      "pot": 10,
+      "call": 2
+    }
+  },
+  "options": [
+    {
+      "label": "25%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "33%",
+      "verdict": "best"
+    },
+    {
+      "label": "50%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "My call ÷ final pot",
+      "fits": true
+    },
+    {
+      "label": "It is even money, so half",
+      "fits": false,
+      "note": "You risk 8 BB to win 16 BB: the pot and the bet. That is better than even money."
+    },
+    {
+      "label": "I pay one of three equal parts",
+      "fits": true
+    }
+  ],
+  "explanation": "You call 8 BB. The final pot will be 8 BB from before, plus 8 BB from your opponent, plus your 8 BB: 24 BB. You pay one third, so you need {answerPct}. Learn three prices by heart and you can handle almost every river decision. A quarter-pot bet asks for {smallPct}. A half-pot bet asks for {halfPct}. A full-pot bet asks for {answerPct}. Your opponent chooses the size; your job is to know the price and compare it with your chance of winning.",
+  "whatWouldChange": "A half-pot bet of 4 BB would lower the price to {halfPct}.",
+  "concepts": [
+    "pot odds"
+  ],
+  "assumptions": [
+    "No betting after your call.",
+    "No rake."
+  ],
+  "confidence": "computed"
+}

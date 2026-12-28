@@ -1,0 +1,115 @@
+{
+  "format": "tournament",
+  "id": "three-bets-013",
+  "unit": 6,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 60,
+      "UTG+1": 55,
+      "MP": 70,
+      "HJ": 50,
+      "CO": 62,
+      "BTN": 58,
+      "SB": 45,
+      "BB": 60
+    },
+    "hero": {
+      "position": "SB",
+      "cards": [
+        "Kh",
+        "Th"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BTN",
+    "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 9.5
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Re-raising can win the pot at once",
+      "fits": true
+    },
+    {
+      "label": "Calling is cheap because I have half a blind in",
+      "fits": false,
+      "note": "It also lets the big blind in at a great price, and you will be first to act."
+    },
+    {
+      "label": "Good chances when called",
+      "fits": true
+    }
+  ],
+  "explanation": "The small blind is the worst seat after the flop, because you always act first. If you only call, the big blind gets a cheap look, and you play a small pot from a bad place. That is why many strong players re-raise or fold here most of the time. King-ten suited has {heroEquity} equity against a wide button range, blocks some strong kings, and makes good draws. A raise to 9.5 BB wins the pot right away fairly often. Calling is still acceptable, mostly when the big blind is passive.",
+  "whatWouldChange": "Against an early raise, king-ten suited in the small blind would be a fold.",
+  "concepts": [
+    "3-betting",
+    "small blind",
+    "position"
+  ],
+  "assumptions": [
+    "Button range (estimate): 22+, A2s+, K3s+, Q6s+, J7s+, T7s+, 97s+, 86s+, 75s+, 65s, 54s, A2o+, K8o+, Q9o+, J9o+, T9o.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "debatable"
+}

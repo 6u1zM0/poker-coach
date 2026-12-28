@@ -1,0 +1,66 @@
+{
+  "format": "tournament",
+  "id": "pot-odds-013",
+  "unit": 2,
+  "level": 3,
+  "question": "Table talk. You call with a pocket pair to catch a set. How often will the flop bring at least one more card of your rank?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "hit",
+      "outs": 2,
+      "cards": 50,
+      "seen": 3
+    },
+    "values": [
+      0.04,
+      0.12,
+      0.2,
+      0.33
+    ]
+  },
+  "numbers": {},
+  "options": [
+    {
+      "label": "4%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "12%",
+      "verdict": "best"
+    },
+    {
+      "label": "20%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "33%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Two outs, three cards",
+      "fits": true
+    },
+    {
+      "label": "Three cards, so about a third",
+      "fits": false,
+      "note": "Each card has only 2 chances in 50, and there are three of them."
+    },
+    {
+      "label": "Roughly one flop in eight",
+      "fits": true
+    }
+  ],
+  "explanation": "Two cards of your rank remain among 50 unknown cards, and the flop shows three. The chance to catch at least one is about {answerPct}, or roughly one flop in eight. So seven times out of eight your small pair stays small. If you call a raise only to hit a set, the wins must pay for all those misses. A common guide is that you want stacks of at least fifteen to twenty times the call. That money you expect to win later is called implied odds.",
+  "whatWouldChange": "With short stacks the reward is too small, so small pairs become all-in or fold hands.",
+  "concepts": [
+    "outs",
+    "implied odds"
+  ],
+  "assumptions": [
+    "50 unknown cards, two of them of your rank."
+  ],
+  "confidence": "computed"
+}

@@ -1,0 +1,53 @@
+{
+  "format": "tournament",
+  "id": "mindset-009",
+  "unit": 14,
+  "level": 3,
+  "question": "Table talk. You have one hour this week to get better at poker. Which use of it helps most?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "Review three hands where I was unsure",
+      "verdict": "best"
+    },
+    {
+      "label": "Practise one weak topic with exercises",
+      "verdict": "acceptable"
+    },
+    {
+      "label": "Play four extra tables at once",
+      "verdict": "mistake"
+    },
+    {
+      "label": "Look only at my biggest losing pots",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Unsure moments show the gaps",
+      "fits": true
+    },
+    {
+      "label": "The biggest losses show the biggest mistakes",
+      "fits": false,
+      "note": "Often they were only bad luck. Small, frequent errors cost more over time."
+    },
+    {
+      "label": "Honest review beats more volume",
+      "fits": true
+    }
+  ],
+  "explanation": "Playing more is not the same as improving. The best material is the hands where you did not know what to do. Write them down while you play, then later ask: what was the price, what range did they have, and what would change my answer? Focused practice on one weak topic is just as useful. Studying only the biggest losing pots misleads you, because many of them were coin flips. And many tables at once leave no time to think. One honest hour a week is worth a lot.",
+  "whatWouldChange": "If you play rarely and forget the basics, exercises first and hand review later may suit you better.",
+  "concepts": [
+    "study",
+    "results and decisions"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "debatable"
+}

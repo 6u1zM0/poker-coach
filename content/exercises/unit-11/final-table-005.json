@@ -1,0 +1,103 @@
+{
+  "format": "tournament",
+  "id": "final-table-005",
+  "unit": 11,
+  "level": 1,
+  "hand": {
+    "stage": "final table",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "HJ": 25,
+      "CO": 30,
+      "BTN": 6,
+      "SB": 18,
+      "BB": 21
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Kc",
+        "Jd"
+      ]
+    },
+    "events": [
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "allin"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "callPush",
+    "payouts": [
+      34,
+      25,
+      18,
+      13,
+      10
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Losing leaves me with plenty of chips",
+      "fits": true
+    },
+    {
+      "label": "Winning knocks a player out",
+      "fits": true
+    },
+    {
+      "label": "At a final table I only call with pairs and aces",
+      "fits": false,
+      "note": "Against 6 BB from the button that is far too tight."
+    }
+  ],
+  "explanation": "The short stack pushes from the button with a wide range, about {pushShare} of hands. King-jack wins {heroEquity} against it, and you need {equityNeeded}. You risk 5 BB out of 21. When you win, a player is out and you move up one place. Calling gains about {callGain} with prize money counted. Always ask what a loss would do to you. Here you would still have 14 BB. The same call for your whole stack would need a much better hand.",
+  "whatWouldChange": "If the all-in came from the chip leader for all your chips, you would fold king-jack.",
+  "concepts": [
+    "final table",
+    "calling all-ins",
+    "big blind defense"
+  ],
+  "assumptions": [
+    "5 players left, all in the money.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Prizes: 34, 25, 18, 13, 10 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

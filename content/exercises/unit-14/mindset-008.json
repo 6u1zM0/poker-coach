@@ -1,0 +1,49 @@
+{
+  "format": "tournament",
+  "id": "mindset-008",
+  "unit": 14,
+  "level": 2,
+  "question": "Table talk. After a good month your bankroll has grown from 100 to 160 buy-ins for your usual $1 tournaments. When is it reasonable to try $2 tournaments?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "Try a few now, and go back down if I drop below a limit I set",
+      "verdict": "best"
+    },
+    {
+      "label": "Wait until I have 100 buy-ins for $2",
+      "verdict": "acceptable"
+    },
+    {
+      "label": "Move everything to $5, because I am running well",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "A small test with a clear limit is safe",
+      "fits": true
+    },
+    {
+      "label": "I am running well, so go higher",
+      "fits": false,
+      "note": "A good run is partly luck. It says nothing about the next one."
+    },
+    {
+      "label": "Going back down is part of the plan",
+      "fits": true
+    }
+  ],
+  "explanation": "Your $160 is 80 buy-ins for $2 tournaments. That is a little below the usual guide of 100, so a careful test is fine: play a few, keep most of your games at $1, and decide in advance when you will go back, for example at $120. Waiting until you have $200 is the more cautious way and just as good. Jumping to $5 leaves you 32 buy-ins, and one normal losing run would wipe out your month. Moving down again is not a failure. It keeps you in the game.",
+  "whatWouldChange": "If poker is a small, fixed entertainment budget for you, you can choose stakes by enjoyment instead.",
+  "concepts": [
+    "bankroll",
+    "moving up"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "debatable"
+}

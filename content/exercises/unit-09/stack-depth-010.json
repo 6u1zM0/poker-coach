@@ -1,0 +1,170 @@
+{
+  "format": "tournament",
+  "id": "stack-depth-010",
+  "unit": 9,
+  "level": 3,
+  "hand": {
+    "stage": "early",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 120,
+      "UTG+1": 110,
+      "MP": 95,
+      "HJ": 105,
+      "CO": 110,
+      "BTN": 100,
+      "SB": 90,
+      "BB": 130
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Ah",
+        "Ad"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.5
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "9d",
+          "6c",
+          "2s"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 3.5
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "7h"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 9
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "8s"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "bet",
+        "to": 32
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BB",
+    "range": "99,66,22,77,T9s,T8s,97s,98s,87s,76s,86s,54s,JTs,A9s,K9s"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Any ten or five makes a straight on this board",
+      "fits": true
+    },
+    {
+      "label": "Aces are the best starting hand",
+      "fits": false,
+      "note": "They were. With four cards to a straight on the board, one pair is a small hand."
+    },
+    {
+      "label": "They bet big into me",
+      "fits": true
+    }
+  ],
+  "explanation": "The board reads nine, six, two, seven, eight. Any ten or any five completes a straight, and the big blind bets 32 BB, more than the pot. With deep stacks this costs real money. Your aces beat only a bluff or an overplayed pair. The price asks for {equityNeeded}; our estimate gives you {heroEquity}, and even that includes hands which many players would just check. Deep-stacked poker rewards those who can let aces go. Losing a medium pot here is a success, not bad luck.",
+  "whatWouldChange": "On a dry river such as 2♥, you would call a normal-sized bet.",
+  "concepts": [
+    "stack depth",
+    "overpair",
+    "river"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): 99, 66, 22, 77, T9s, T8s, 97s, 98s, 87s, 76s, 86s, 54s, JTs, A9s, K9s.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

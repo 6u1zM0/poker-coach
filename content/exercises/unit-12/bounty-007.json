@@ -1,0 +1,68 @@
+{
+  "format": "tournament",
+  "id": "bounty-007",
+  "unit": 12,
+  "level": 2,
+  "question": "Table talk. In a progressive knockout, half of a bounty is paid to you at once and the other half is added to your own head. A player’s bounty is worth 12 BB in total. How much do you receive right away?",
+  "check": {
+    "type": "quiz",
+    "unit": "BB",
+    "answer": {
+      "fn": "product",
+      "of": [
+        12,
+        0.5
+      ]
+    },
+    "values": [
+      3,
+      6,
+      12,
+      24
+    ]
+  },
+  "numbers": {},
+  "options": [
+    {
+      "label": "3 BB",
+      "verdict": "mistake"
+    },
+    {
+      "label": "6 BB",
+      "verdict": "best"
+    },
+    {
+      "label": "12 BB",
+      "verdict": "mistake"
+    },
+    {
+      "label": "24 BB",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Half now, half on my own head",
+      "fits": true
+    },
+    {
+      "label": "All of it is mine",
+      "fits": false,
+      "note": "The second half counts only if you win the tournament. Otherwise it goes to whoever knocks you out."
+    },
+    {
+      "label": "Only cash in hand is certain",
+      "fits": true
+    }
+  ],
+  "explanation": "You get {answerBB} worth of money immediately. The other half makes your own head more valuable. You collect that part only if you win the whole tournament, so do not count it fully. For a decision at the table, use the half you receive now, and maybe add a little for the rest. One side effect is important: with a big bounty on your head, everybody who covers you will want to play against you. Expect more calls, and bluff less.",
+  "whatWouldChange": "In a tournament with fixed bounties, you would receive the whole amount at once.",
+  "concepts": [
+    "bounties",
+    "progressive bounties"
+  ],
+  "assumptions": [
+    "The common half-and-half rule. Check the rules of your own tournament."
+  ],
+  "confidence": "computed"
+}

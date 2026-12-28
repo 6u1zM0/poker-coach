@@ -1,0 +1,146 @@
+{
+  "format": "tournament",
+  "id": "turn-river-006",
+  "unit": 8,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 45,
+      "MP": 38,
+      "HJ": 50,
+      "CO": 42,
+      "BTN": 40,
+      "SB": 36,
+      "BB": 44
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Ah",
+        "Qh"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "9c",
+          "6d",
+          "2h"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 2
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Kh"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BB",
+    "range": "99-22,A9s,K9s,QJs,JTs,T9s,98s,97s,87s,76s,86s,75s,A6s,A2s,65s,54s,T9o,98o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "check"
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 5.5
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The king fits my range better than theirs",
+      "fits": true
+    },
+    {
+      "label": "I now have a flush draw too",
+      "fits": true
+    },
+    {
+      "label": "I missed twice, so stop",
+      "fits": false,
+      "note": "This card improves your story and your hand: you now have a flush draw and overcards."
+    }
+  ],
+  "explanation": "The turn king is a good card to keep betting. You raised before the flop, so you hold more kings than the big blind, who called with middle pairs and draws. Those hands suddenly face an overcard and a bigger bet. You have also picked up the best flush draw, so you have {heroEquity} equity even when called. A second bet, called a second barrel, puts real pressure on nines and sixes. Checking to see a free river is a fine alternative, but it lets their medium pairs relax.",
+  "whatWouldChange": "A blank turn such as 3♠ would help nobody, and checking would be better.",
+  "concepts": [
+    "turn",
+    "bluffing",
+    "board texture"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): 99-22, A9s, K9s, QJs, JTs, T9s, 98s, 97s, 87s, 76s, 86s, 75s, A6s, A2s, 65s, 54s, T9o, 98o.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "debatable"
+}

@@ -1,0 +1,104 @@
+{
+  "format": "cash",
+  "id": "cash-004",
+  "unit": 15,
+  "level": 1,
+  "hand": {
+    "stage": "cash game",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "none"
+      }
+    },
+    "rake": {
+      "percent": 0.05,
+      "cap": 3
+    },
+    "stacks": {
+      "UTG": 100,
+      "HJ": 100,
+      "CO": 100,
+      "BTN": 100,
+      "SB": 100,
+      "BB": 100
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "5d",
+        "5s"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "raise",
+        "to": 2.5
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "UTG",
+    "range": "33+,A2s+,K9s+,Q9s+,J9s+,T9s,98s,87s,ATo+,KJo+,QJo"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 8
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "100 BB behind pays for the misses",
+      "fits": true
+    },
+    {
+      "label": "Fives are weak, so fold",
+      "fits": false,
+      "note": "In a short-stacked tournament, often. With 100 BB a set can win a whole stack."
+    },
+    {
+      "label": "I have position",
+      "fits": true
+    }
+  ],
+  "explanation": "Small pairs earn most of their money by making a set, about once in eight flops. You pay {toCall}, and there are almost 100 BB to win behind it. UTG has a strong range with many big pairs, exactly the hands that pay off a set. You are also in position. If you miss and they bet, fold without regret. Re-raising throws this advantage away: it makes the pot big when you have a small pair and lets them raise again. Deep stacks are the reason this is a call.",
+  "whatWouldChange": "With 25 BB stacks, a call hoping for a set would lose money.",
+  "concepts": [
+    "cash games",
+    "small pairs",
+    "implied odds",
+    "stack depth"
+  ],
+  "assumptions": [
+    "UTG range (estimate): 33+, A2s+, K9s+, Q9s+, J9s+, T9s, 98s, 87s, ATo+, KJo+, QJo.",
+    "Rake: 5 BB from every 100 BB in the pot, at most 3 BB. This is an assumption; check the rake of your own game."
+  ],
+  "confidence": "standard"
+}

@@ -1,0 +1,81 @@
+{
+  "id": "seat-first",
+  "title": "Look at your seat before your cards",
+  "unit": 1,
+  "concepts": [
+    "opening ranges",
+    "position"
+  ],
+  "numbers": {
+    "utgPct": {
+      "fn": "share",
+      "range": "44+,A3s+,K9s+,Q9s+,J9s+,T9s,98s,ATo+,KJo+"
+    },
+    "coPct": {
+      "fn": "share",
+      "range": "22+,A2s+,K6s+,Q8s+,J8s+,T8s+,97s+,87s,76s,A7o+,KTo+,QTo+,JTo"
+    },
+    "btnPct": {
+      "fn": "share",
+      "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o"
+    },
+    "sevenPct": {
+      "fn": "atLeastOnce",
+      "chance": 0.05,
+      "times": 7
+    },
+    "twoPct": {
+      "fn": "atLeastOnce",
+      "chance": 0.05,
+      "times": 2
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "Most players look at their two cards and ask: is this hand good? A better question is: is this hand good enough for this seat? The same cards can be a clear fold in one seat and an automatic raise in another."
+    },
+    {
+      "type": "text",
+      "text": "There are two reasons. The first is simple counting. Say each opponent has one chance in twenty to hold a premium hand. With seven players behind you, at least one of them has it {sevenPct} of the time. With only the two blinds left, it happens {twoPct} of the time."
+    },
+    {
+      "type": "example",
+      "text": "You hold king-ten offsuit. Our chart opens about {utgPct} of hands from UTG, and this hand is not one of them. Better kings and aces are waiting behind you too often. In the cutoff the chart opens {coPct}, and on the button {btnPct}. In both seats king-ten is a normal raise. Nothing about the cards has changed. Only the number of players behind you has."
+    },
+    {
+      "type": "text",
+      "text": "The second reason is position. The button acts last on the flop, the turn and the river. You see what the others do before you decide. You can take a free card, bluff at a better moment, and lose less with your second-best hands. From UTG you will usually have to guess."
+    },
+    {
+      "type": "text",
+      "text": "This is why the opening ranges in this app grow from seat to seat. They are a common tight-aggressive standard, not the only correct answer. At a table where everybody folds too much, you can open more from late seats. At a table where people re-raise all the time, you open a little less."
+    },
+    {
+      "type": "text",
+      "text": "Two habits make this easy. First, say the seat to yourself before you look at your cards. Second, when you play a hand first, raise to about 2 to 2.5 BB instead of just calling. A raise can win the blinds and the ante at once. A call never can."
+    },
+    {
+      "type": "takeaway",
+      "text": "Seat first, cards second. The fewer players behind you, the more hands you can raise."
+    }
+  ],
+  "check": {
+    "question": "You have king-ten offsuit and everybody has folded to you. Where should you fold it?",
+    "options": [
+      {
+        "label": "UTG",
+        "correct": true
+      },
+      {
+        "label": "The cutoff",
+        "correct": false
+      },
+      {
+        "label": "The button",
+        "correct": false
+      }
+    ],
+    "explanation": "UTG opens only about {utgPct} of hands in our chart. In later seats king-ten offsuit is a standard raise."
+  }
+}

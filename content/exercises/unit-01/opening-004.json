@@ -1,0 +1,49 @@
+{
+  "format": "tournament",
+  "id": "opening-004",
+  "unit": 1,
+  "level": 1,
+  "question": "Table talk. You hold the same hand on two different deals. Why can you raise it on the button but not from UTG?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "Fewer players behind, and I act last later",
+      "verdict": "best"
+    },
+    {
+      "label": "The cards are stronger on the button",
+      "verdict": "mistake"
+    },
+    {
+      "label": "Button raises are always believed",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Fewer hands can beat me",
+      "fits": true
+    },
+    {
+      "label": "Position shows me more information",
+      "fits": true
+    },
+    {
+      "label": "The button is lucky",
+      "fits": false,
+      "note": "Luck has no seat. The button earns more because it acts last after the flop."
+    }
+  ],
+  "explanation": "Your cards never change value by themselves; the number of possible opponents does. From UTG, seven players can still find a strong hand. On the button, only the two blinds can. The second reason is position: after the flop the button always acts last, so you see a check or a bet before you choose. You can take free cards, make bluffs at better moments and lose less with second-best hands. Together these two facts explain why good players open far more hands late than early.",
+  "whatWouldChange": "If several players have already entered the pot, the button’s first advantage is gone and only position remains.",
+  "concepts": [
+    "position",
+    "opening ranges"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "standard"
+}

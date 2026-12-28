@@ -1,0 +1,91 @@
+{
+  "format": "tournament",
+  "id": "final-table-010",
+  "unit": 11,
+  "level": 2,
+  "hand": {
+    "stage": "final table",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "CO": 10,
+      "BTN": 40,
+      "SB": 12,
+      "BB": 18
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Tc",
+        "6d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "CO",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push",
+    "payouts": [
+      40,
+      28,
+      19,
+      13
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "I cover everyone and nobody wants to bust first",
+      "fits": true
+    },
+    {
+      "label": "A chip leader should protect the lead",
+      "fits": false,
+      "note": "Protecting means applying pressure when they cannot call, not sitting still."
+    },
+    {
+      "label": "Each place pays much more for them",
+      "fits": true
+    }
+  ],
+  "explanation": "You hold half of the chips. Each of the other three hopes that somebody else goes out first, because the next prize is much bigger. That makes calling very expensive for them: the big blind’s balanced calling range is only about {callShare} of hands. So you can push {pushShare} of hands, and ten-six gains about {pushGain}. When you lose a pot, you still have a playable stack. Attack most when two or three medium stacks are left with similar chips. Slow down against anyone who has shown they do not care about the prizes.",
+  "whatWouldChange": "If one opponent had 38 BB, attacking that player with weak hands would be a mistake.",
+  "concepts": [
+    "final table",
+    "big stack",
+    "push/fold",
+    "ICM"
+  ],
+  "assumptions": [
+    "4 players left, all in the money.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Prizes: 40, 28, 19, 13 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

@@ -1,0 +1,71 @@
+{
+  "format": "tournament",
+  "id": "mindset-007",
+  "unit": 14,
+  "level": 2,
+  "question": "Table talk. You finish in the prizes in 18 of 100 tournaments, a solid result. How likely is it that you win nothing in the next ten tournaments?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "inARow",
+      "chance": 0.82,
+      "times": 10
+    },
+    "values": [
+      0.02,
+      0.14,
+      0.3,
+      0.5
+    ]
+  },
+  "numbers": {
+    "twentyPct": {
+      "fn": "inARow",
+      "chance": 0.82,
+      "times": 20
+    }
+  },
+  "options": [
+    {
+      "label": "2%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "14%",
+      "verdict": "best"
+    },
+    {
+      "label": "30%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "50%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Miss ten times in a row",
+      "fits": true
+    },
+    {
+      "label": "I should win a prize in almost two of ten",
+      "fits": false,
+      "note": "On average, yes. But averages hide streaks."
+    },
+    {
+      "label": "Streaks like this are normal",
+      "fits": true
+    }
+  ],
+  "explanation": "You miss 82 times out of 100, so ten misses in a row happen about {answerPct} of the time: one time in seven. Twenty in a row still happens {twentyPct} of the time, and if you play every day, you will see it. Nothing is wrong with your game when it does. This is why a bankroll must be large compared with the buy-in, and why ten tournaments say almost nothing about how well you play. Look at hundreds of them, or better, look at your decisions.",
+  "whatWouldChange": "In small nine-player tournaments you reach the prizes more often, so such dry spells are shorter.",
+  "concepts": [
+    "variance",
+    "bankroll"
+  ],
+  "assumptions": [
+    "Tournaments are treated as independent."
+  ],
+  "confidence": "computed"
+}

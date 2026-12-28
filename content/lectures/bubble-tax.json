@@ -1,0 +1,115 @@
+{
+  "id": "bubble-tax",
+  "title": "The bubble tax",
+  "unit": 10,
+  "concepts": [
+    "bubble",
+    "ICM",
+    "calling all-ins"
+  ],
+  "numbers": {
+    "chipsPct": {
+      "fn": "price",
+      "pot": 15,
+      "call": 12
+    },
+    "halfPct": {
+      "fn": "icm",
+      "stacks": [
+        50,
+        20,
+        20,
+        10
+      ],
+      "payouts": [
+        50,
+        30,
+        20
+      ],
+      "player": 0
+    },
+    "callPct": {
+      "fn": "callShare",
+      "stacks": [
+        2.5,
+        20,
+        30,
+        14
+      ],
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      },
+      "pusher": 2,
+      "caller": 3,
+      "payouts": [
+        50,
+        30,
+        20
+      ]
+    },
+    "chipCallPct": {
+      "fn": "callShare",
+      "stacks": [
+        2.5,
+        20,
+        30,
+        14
+      ],
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      },
+      "pusher": 2,
+      "caller": 3
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "In a tournament you cannot take your chips to the cashier. You receive a prize for the place you finish in. That small difference changes everything when the prizes are near."
+    },
+    {
+      "type": "text",
+      "text": "Think of four players when three get paid. If you double your stack, you do not double your prize, because first place is limited. If you lose your stack, you get nothing, while somebody else moves up. So the chips you lose are worth more than the chips you win. The model that turns stacks into prize money is called ICM."
+    },
+    {
+      "type": "example",
+      "text": "Four players are left, three are paid. The stacks are 2.5, 20, 30 and 14 BB, and you have the 14. The player with 30 BB pushes from the small blind. By pot odds you need {chipsPct}. If only chips counted, the balanced call would be about {chipCallPct} of hands. With prizes of 50, 30 and 20, it is about {callPct}. Even ace-king is a fold here. The player with 2.5 BB is the reason: they will probably bust before you do."
+    },
+    {
+      "type": "text",
+      "text": "What does that mean at the table? When you call an all-in, you need more equity than the pot odds say. The extra part is the bubble tax. It is highest when you have a medium stack, the opponent covers you, and somebody else is about to bust. It is low when the all-in is small compared with your stack."
+    },
+    {
+      "type": "text",
+      "text": "Notice that this is about calling. Pushing first is taxed less, because you can win without a showdown. That is why, on the bubble, it is much better to be the one who goes all-in than the one who has to call."
+    },
+    {
+      "type": "text",
+      "text": "If calling too loosely on the bubble is one of your habits, use this pause: before you call, find the shortest stack at the table. If somebody is nearly out, fold every close hand."
+    },
+    {
+      "type": "takeaway",
+      "text": "On the bubble, add a tax to every call that can hurt you. The bigger the threat to your stack, the higher the tax."
+    }
+  ],
+  "check": {
+    "question": "You have a medium stack on the bubble. A bigger stack goes all-in, and a third player has only 1 BB. What do you do with a close hand?",
+    "options": [
+      {
+        "label": "Fold it",
+        "correct": true
+      },
+      {
+        "label": "Call it, because the pot odds are fine",
+        "correct": false
+      },
+      {
+        "label": "Decide by the pot odds alone",
+        "correct": false
+      }
+    ],
+    "explanation": "The tax is at its highest: you could bust just before the short stack does."
+  }
+}

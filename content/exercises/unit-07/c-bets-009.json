@@ -1,0 +1,142 @@
+{
+  "format": "tournament",
+  "id": "c-bets-009",
+  "unit": 7,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 45,
+      "MP": 38,
+      "HJ": 50,
+      "CO": 42,
+      "BTN": 40,
+      "SB": 36,
+      "BB": 44
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Ad",
+        "Qc"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Qs",
+          "7h",
+          "3d"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 2
+      },
+      {
+        "seat": "BB",
+        "type": "raise",
+        "to": 6
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BB",
+    "range": "77,33,Q7s,QJs,QTs,Q9s,QJo,QTo,87s,76s,65s,54s,A3s,A7s,JTs"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "inaccuracy"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "My hand beats many of their raises",
+      "fits": true
+    },
+    {
+      "label": "I have position",
+      "fits": true
+    },
+    {
+      "label": "A check-raise always means a set",
+      "fits": false,
+      "note": "Solid players also raise weaker queens and some bluffs, or you would simply fold to them."
+    }
+  ],
+  "explanation": "A check followed by a raise is called a check-raise. It shows strength, but not only sets. By our estimate they also raise weaker queens and some bluffs with straight chances. Against that range top pair with an ace has {heroEquity} equity, and the call needs {equityNeeded}. Call, and use your position on the turn. Going all-in makes the bluffs and weaker queens fold and leaves you against the sets. Folding top pair with the best kicker to a single raise is far too tight.",
+  "whatWouldChange": "If a very passive player raised, their range would be much stronger and folding would be reasonable.",
+  "concepts": [
+    "facing a raise",
+    "top pair"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): 77, 33, Q7s, QJs, QTs, Q9s, QJo, QTo, 87s, 76s, 65s, 54s, A3s, A7s, JTs.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

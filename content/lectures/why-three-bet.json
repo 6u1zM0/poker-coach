@@ -1,0 +1,80 @@
+{
+  "id": "why-three-bet",
+  "title": "Why you re-raise before the flop",
+  "unit": 6,
+  "concepts": [
+    "3-betting",
+    "value",
+    "bluffing"
+  ],
+  "numbers": {
+    "akPct": {
+      "fn": "equity",
+      "hand": "AhKh",
+      "range": "22+,A2s+,K6s+,Q8s+,J8s+,T8s+,97s+,87s,76s,A7o+,KTo+,QTo+,JTo"
+    },
+    "a5Pct": {
+      "fn": "equity",
+      "hand": "Ad5d",
+      "range": "22+,A2s+,K6s+,Q8s+,J8s+,T8s+,97s+,87s,76s,A7o+,KTo+,QTo+,JTo"
+    },
+    "kjPct": {
+      "fn": "equity",
+      "hand": "KcJd",
+      "range": "22+,A2s+,K6s+,Q8s+,J8s+,T8s+,97s+,87s,76s,A7o+,KTo+,QTo+,JTo"
+    },
+    "needPct": {
+      "fn": "foldsNeeded",
+      "pot": 4.7,
+      "risk": 7
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "A re-raise before the flop is called a 3-bet. Many home-game players use it only with aces, kings and queens. The trouble is that everybody notices. Then your great hands win only the blinds, and you never win a pot with anything else."
+    },
+    {
+      "type": "text",
+      "text": "There are two good reasons to 3-bet. The first is value: worse hands will call, so you want a bigger pot. The second is as a bluff: better hands may fold, and you win the pot at once. If you cannot say which of the two it is, calling or folding is usually better."
+    },
+    {
+      "type": "example",
+      "text": "The cutoff raises to 2.2 BB with a normal range. Ace-king suited has {akPct} equity against that range, so it re-raises for value. Ace-five suited has {a5Pct}. It works as a bluff with a safety net. A pure bluff to 7 BB would need folds {needPct} of the time to break even. Because ace-five also wins some pots after a call, it needs fewer. King-jack offsuit has {kjPct}, but the hands that continue against a re-raise are mostly ahead of it."
+    },
+    {
+      "type": "text",
+      "text": "For a bluff, choose hands that are slightly too weak to call but not hopeless. Small suited aces are the classic choice. Your ace makes it less likely that they hold AA or AK, and the hand can still make the best flush."
+    },
+    {
+      "type": "text",
+      "text": "Middle hands such as king-jack offsuit are often the worst ones to 3-bet. Worse hands fold, better hands continue, and you have made a big pot with a second-best hand."
+    },
+    {
+      "type": "text",
+      "text": "For the size, make it about three times the raise when you will act last, and about four times when you will act first. With about 20 BB or less, go all-in instead. And watch the person: against somebody who never folds, forget the bluffs and re-raise more good hands."
+    },
+    {
+      "type": "takeaway",
+      "text": "Before you 3-bet, name your reason: worse hands call, or better hands fold."
+    }
+  ],
+  "check": {
+    "question": "Which hand is the best 3-bet bluff against a late raise by a solid player?",
+    "options": [
+      {
+        "label": "Ace-five suited",
+        "correct": true
+      },
+      {
+        "label": "King-jack offsuit",
+        "correct": false
+      },
+      {
+        "label": "Seven-two offsuit",
+        "correct": false
+      }
+    ],
+    "explanation": "The suited ace makes strong aces less likely for them and can still make the best flush."
+  }
+}

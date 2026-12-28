@@ -1,0 +1,120 @@
+{
+  "format": "tournament",
+  "id": "bb-defense-015",
+  "unit": 3,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 30,
+      "UTG+1": 34,
+      "MP": 25,
+      "HJ": 40,
+      "CO": 38,
+      "BTN": 40,
+      "SB": 33,
+      "BB": 14
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Ah",
+        "6d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "jam",
+    "villain": "BTN",
+    "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o",
+    "callRange": "22+,A2s+,A7o+,K9s+,KTo+,QTs+,QJo,JTs"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "They open wide and must fold a lot",
+      "fits": true
+    },
+    {
+      "label": "An ace does fine when called",
+      "fits": true
+    },
+    {
+      "label": "I need a strong hand to go all-in",
+      "fits": false,
+      "note": "You need folds as well as cards. They fold about {foldShare} of the hands they opened."
+    }
+  ],
+  "explanation": "With 14 BB, your ace is awkward to play after the flop but excellent for an all-in. The button opens about {villainRange} of hands, and by our estimate folds {foldShare} of them against your shove. Then you win {pot} at once. When called, you still have about {calledEquity}. Added together, going all-in gains about {jamGain} compared with folding. Calling is also fine at this price, though you will often face a bet with ace-high and no idea where you stand. Folding is the only real error.",
+  "whatWouldChange": "If the raise came from UTG with a tight range, you would simply call or fold.",
+  "concepts": [
+    "big blind defense",
+    "re-shoving",
+    "fold equity"
+  ],
+  "assumptions": [
+    "Button range (estimate): 22+, A2s+, K3s+, Q6s+, J7s+, T7s+, 97s+, 86s+, 75s+, 65s, 54s, A2o+, K8o+, Q9o+, J9o+, T9o.",
+    "They call the all-in with 22+, A2s+, A7o+, K9s+, KTo+, QTs+, QJo, JTs and fold the rest (estimate).",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "debatable"
+}

@@ -1,0 +1,113 @@
+{
+  "format": "tournament",
+  "id": "bounty-011",
+  "unit": 12,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 14,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 25,
+      "SB": 33,
+      "BB": 30
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "9c",
+        "4d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "allin"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "UTG+1",
+    "range": "44+,A8s+,ATo+,KTs+,KQo",
+    "bounty": 4
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Too weak even with the bounty",
+      "fits": true
+    },
+    {
+      "label": "With a bounty I can call with anything",
+      "fits": false,
+      "note": "It lowers the price to {bountyNeeded}. You have only {heroEquity}."
+    },
+    {
+      "label": "13 BB is a lot to pay",
+      "fits": true
+    }
+  ],
+  "explanation": "A bounty is a discount, not a free ticket. The normal price is {equityNeeded}. With a bounty of about {bounty}, you need {bountyNeeded}. Nine-four offsuit wins only {heroEquity} against a range of strong hands from an early seat. Calling loses about {loss}. This is the most common mistake in bounty tournaments: people see the bounty and forget the size of the bet. Compare the bounty with what you must pay. When the call is three times larger than the bounty, you still need a decent hand.",
+  "whatWouldChange": "If the all-in were only 3 BB, the same bounty would make this call right.",
+  "concepts": [
+    "bounties",
+    "calling all-ins",
+    "discipline"
+  ],
+  "assumptions": [
+    "UTG+1 range (estimate): 44+, A8s+, ATo+, KTs+, KQo.",
+    "Winning the bounty is counted as 4 BB.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

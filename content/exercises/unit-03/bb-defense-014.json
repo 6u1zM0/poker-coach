@@ -1,0 +1,118 @@
+{
+  "format": "tournament",
+  "id": "bb-defense-014",
+  "unit": 3,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 30,
+      "UTG+1": 34,
+      "MP": 25,
+      "HJ": 40,
+      "CO": 38,
+      "BTN": 40,
+      "SB": 33,
+      "BB": 40
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Tc",
+        "7c"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "call"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BTN",
+    "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Even better price with a caller",
+      "fits": true
+    },
+    {
+      "label": "Suited connected cards like many players",
+      "fits": true
+    },
+    {
+      "label": "Two opponents mean I must fold",
+      "fits": false,
+      "note": "Two opponents need a better hand, but the pot is bigger. Your price improves to {equityNeeded}."
+    }
+  ],
+  "explanation": "The small blind called as well, so there is more in the middle: {pot} for a call of {toCall}. You need only {equityNeeded}. Against two opponents your chance of winning is lower than against one, but hands like T7 suited make straights and flushes. These are exactly the hands you want in a pot with several players. Your action also closes the betting, so nobody can re-raise you. Play carefully after the flop: one weak pair is worth less against two ranges.",
+  "whatWouldChange": "A hand like Q4 offsuit, which mostly makes weak pairs, loses much of its value against two opponents.",
+  "concepts": [
+    "big blind defense",
+    "multiway pots",
+    "pot odds"
+  ],
+  "assumptions": [
+    "Button range (estimate): 22+, A2s+, K3s+, Q6s+, J7s+, T7s+, 97s+, 86s+, 75s+, 65s, 54s, A2o+, K8o+, Q9o+, J9o+, T9o.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

@@ -1,0 +1,114 @@
+{
+  "format": "tournament",
+  "id": "all-in-calls-006",
+  "unit": 5,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 30,
+      "UTG+1": 34,
+      "MP": 25,
+      "HJ": 40,
+      "CO": 38,
+      "BTN": 30,
+      "SB": 33,
+      "BB": 16
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "7h",
+        "7s"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "jam",
+    "villain": "CO",
+    "range": "22+,A2s+,K6s+,Q8s+,J8s+,T8s+,97s+,87s,76s,A7o+,KTo+,QTo+,JTo",
+    "callRange": "55+,A8s+,ATo+,KTs+,KQo"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "They must fold many of their raises",
+      "fits": true
+    },
+    {
+      "label": "Sevens are fine when called",
+      "fits": true
+    },
+    {
+      "label": "I only go all-in to be called",
+      "fits": false,
+      "note": "The best result is often that they fold and you take the pot at once."
+    }
+  ],
+  "explanation": "An all-in over a raise is called a re-shove. It works best when three things are true: the raiser opens many hands, your stack is large enough to hurt, and your hand is decent when called. Here the cutoff opens about {villainRange} of hands and by our estimate folds {foldShare} of them. Then you win {pot} without a flop. When called, sevens still win {calledEquity}. In total, going all-in gains about {jamGain} over folding. Around 12 to 20 BB is the ideal stack for this weapon.",
+  "whatWouldChange": "With 40 BB, all-in would risk too much. A call would be the normal play.",
+  "concepts": [
+    "re-shoving",
+    "fold equity",
+    "big blind defense"
+  ],
+  "assumptions": [
+    "Cutoff range (estimate): 22+, A2s+, K6s+, Q8s+, J8s+, T8s+, 97s+, 87s, 76s, A7o+, KTo+, QTo+, JTo.",
+    "They call the all-in with 55+, A8s+, ATo+, KTs+, KQo and fold the rest (estimate).",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

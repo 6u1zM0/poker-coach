@@ -1,0 +1,87 @@
+{
+  "id": "bounty-price",
+  "title": "What a bounty is really worth",
+  "unit": 12,
+  "concepts": [
+    "bounties",
+    "pot odds",
+    "calling all-ins"
+  ],
+  "numbers": {
+    "bountyBB": {
+      "fn": "fraction",
+      "part": 10000,
+      "whole": 2000
+    },
+    "earlyBB": {
+      "fn": "fraction",
+      "part": 10000,
+      "whole": 200
+    },
+    "plainPct": {
+      "fn": "price",
+      "pot": 12,
+      "call": 9
+    },
+    "bPct": {
+      "fn": "bountyPrice",
+      "pot": 12,
+      "call": 9,
+      "bounty": 5
+    },
+    "halfPct": {
+      "fn": "bountyPrice",
+      "pot": 12,
+      "call": 9,
+      "bounty": 2.5
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "In a bounty tournament you win a prize for every player you knock out. That changes your decisions, but only by a certain amount, and the amount can be estimated. Many players either ignore it or go completely wild."
+    },
+    {
+      "type": "text",
+      "text": "First, check whether you can win it at all. You must have at least as many chips as the player who is all-in. If they cover you, there is no bounty for you in this hand."
+    },
+    {
+      "type": "example",
+      "text": "The small blind goes all-in, and you cover them. The pot is 12 BB and you must pay 9 BB. Without a bounty you need {plainPct}. The bounty is worth about {bountyBB}, so add it to the final pot: 9 out of 26 is {bPct}. If only half of it is paid out now, use 2.5 BB, and you need {halfPct}. A hand that was a clear fold can become a clear call, but a hopeless hand stays hopeless."
+    },
+    {
+      "type": "text",
+      "text": "Next, translate the bounty into big blinds. If half of the buy-in goes to bounties, one bounty costs the same as one starting stack. Divide the starting stack by the current big blind. This is a rough guide, but it is good enough at the table. In a progressive tournament, you receive only half of the bounty now, so count about half."
+    },
+    {
+      "type": "text",
+      "text": "Notice how quickly the value shrinks. With a starting stack of 10,000 it is worth {earlyBB} at a big blind of 200, which is more than most pots. At a big blind of 2,000 it is only {bountyBB}. Early on, call wide for bounties. Later, treat them as a discount."
+    },
+    {
+      "type": "text",
+      "text": "The bounty also works against you. When somebody covers you, they will call your all-ins with more hands. So bluff less with a short stack, and push hands that do well when called."
+    },
+    {
+      "type": "takeaway",
+      "text": "Do you cover them? Then add the bounty, in big blinds, to the final pot and work out the price as usual."
+    }
+  ],
+  "check": {
+    "question": "A player with more chips than you goes all-in in a bounty tournament. How does the bounty change your price?",
+    "options": [
+      {
+        "label": "Not at all",
+        "correct": true
+      },
+      {
+        "label": "It lowers the price",
+        "correct": false
+      },
+      {
+        "label": "It doubles the pot",
+        "correct": false
+      }
+    ],
+    "explanation": "You cannot knock out a player who covers you, so the normal price of {plainPct} in our example would apply."
+  }
+}

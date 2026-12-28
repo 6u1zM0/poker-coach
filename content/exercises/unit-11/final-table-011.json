@@ -1,0 +1,98 @@
+{
+  "format": "tournament",
+  "id": "final-table-011",
+  "unit": 11,
+  "level": 3,
+  "hand": {
+    "stage": "final table",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "CO": 10,
+      "BTN": 40,
+      "SB": 12,
+      "BB": 18
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Kc",
+        "Qc"
+      ]
+    },
+    "events": [
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "allin"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "callPush",
+    "payouts": [
+      40,
+      28,
+      19,
+      13
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Two shorter stacks may bust before me",
+      "fits": true
+    },
+    {
+      "label": "The chip leader pushes everything, so I must call",
+      "fits": false,
+      "note": "They do, and you win {heroEquity}. But a lost call costs you two places’ worth of patience."
+    },
+    {
+      "label": "The advantage is smaller than the risk",
+      "fits": true
+    }
+  ],
+  "explanation": "The chip leader can push any two cards here, and king-queen suited wins {heroEquity} against that. The pot price is {equityNeeded}. It looks like a present. But you are second in chips, two players have only 10 and 12 BB, and a lost call sends you out in fourth place. In prize money the call loses about {loss}. That is a small amount, so calling is an inaccuracy, not a disaster. Balanced calling hands are about {callShare} of all hands: medium and big pairs, and the best aces.",
+  "whatWouldChange": "If you were the shortest stack instead of the second largest, you would call.",
+  "concepts": [
+    "final table",
+    "calling all-ins",
+    "ICM",
+    "pay jumps"
+  ],
+  "assumptions": [
+    "4 players left, all in the money.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Prizes: 40, 28, 19, 13 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

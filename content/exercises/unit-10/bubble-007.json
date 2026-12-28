@@ -1,0 +1,97 @@
+{
+  "format": "tournament",
+  "id": "bubble-007",
+  "unit": 10,
+  "level": 2,
+  "hand": {
+    "stage": "bubble",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 18,
+      "HJ": 22,
+      "CO": 14,
+      "BTN": 30,
+      "SB": 4,
+      "BB": 16
+    },
+    "hero": {
+      "position": "CO",
+      "cards": [
+        "Kc",
+        "Qd"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push",
+    "payouts": [
+      35,
+      25,
+      18,
+      13,
+      9
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Still good enough, but only just",
+      "fits": true
+    },
+    {
+      "label": "In normal play it is a push, so it is easy here too",
+      "fits": false,
+      "note": "The bubble removes most of the profit. Only about {pushGain} is left."
+    },
+    {
+      "label": "The blinds must fold most hands",
+      "fits": true
+    }
+  ],
+  "explanation": "Two effects pull in opposite directions. The bubble makes busting more expensive for you, so you should risk your stack less often. But it also makes calling more expensive for them, so they fold more: the big blind’s balanced calling range is only about {callShare} of hands. The result is a push range of about {pushShare}, and king-queen is just inside with a gain of {pushGain}. The chip leader on the button is your main worry, because that player can call without risking elimination. Folding is a small error at most.",
+  "whatWouldChange": "With the small blind on 1 BB, about to bust, the whole profit would vanish and folding would be fine.",
+  "concepts": [
+    "bubble",
+    "ICM",
+    "push/fold"
+  ],
+  "assumptions": [
+    "6 players left, 5 are paid.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Prizes: 35, 25, 18, 13, 9 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

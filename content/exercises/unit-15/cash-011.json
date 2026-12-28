@@ -1,0 +1,121 @@
+{
+  "format": "cash",
+  "id": "cash-011",
+  "unit": 15,
+  "level": 3,
+  "hand": {
+    "stage": "cash game",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "none"
+      }
+    },
+    "rake": {
+      "percent": 0.05,
+      "cap": 3
+    },
+    "stacks": {
+      "UTG": 100,
+      "HJ": 100,
+      "CO": 100,
+      "BTN": 100,
+      "SB": 100,
+      "BB": 100
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Qc",
+        "Qs"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "raise",
+        "to": 2.5
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 8
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "raise",
+        "to": 22
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "CO",
+    "range": "JJ+,AKs,AKo,AQs,A5s,A4s"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "acceptable"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "I have position and a fair price",
+      "fits": true
+    },
+    {
+      "label": "Queens must go all-in",
+      "fits": false,
+      "note": "All-in is possible, but it folds their bluffs and gets called mainly by kings, aces and ace-king."
+    },
+    {
+      "label": "Their bluffs stay in when I call",
+      "fits": true
+    }
+  ],
+  "explanation": "The cutoff raises for the second time. Against a solid player this is a strong range, but not only aces and kings. Queens have {heroEquity} equity against our estimate, and you need {equityNeeded}. You also have position. Calling keeps their bluffs in and lets you see whether an ace or king comes. All-in is an acceptable alternative against aggressive opponents. Folding gives up too much against someone who bluffs here now and then. Against a very tight player who never does, folding queens is right, even if it hurts.",
+  "whatWouldChange": "Against a player who only makes this raise with aces, kings and ace-king, folding or a careful call would be best.",
+  "concepts": [
+    "cash games",
+    "facing a 4-bet",
+    "pairs",
+    "position"
+  ],
+  "assumptions": [
+    "Cutoff range (estimate): JJ+, AKs, AKo, AQs, A5s, A4s.",
+    "Rake: 5 BB from every 100 BB in the pot, at most 3 BB. This is an assumption; check the rake of your own game."
+  ],
+  "confidence": "debatable"
+}

@@ -1,0 +1,81 @@
+{
+  "format": "tournament",
+  "id": "push-fold-012",
+  "unit": 4,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 10,
+      "UTG+1": 30,
+      "MP": 24,
+      "HJ": 28,
+      "CO": 24,
+      "BTN": 25,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "UTG",
+      "cards": [
+        "Ah",
+        "7h"
+      ]
+    },
+    "events": []
+  },
+  "check": {
+    "type": "push"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Just inside the range",
+      "fits": true
+    },
+    {
+      "label": "Seven players behind means I must fold",
+      "fits": false,
+      "note": "It means you must be careful. The balanced range is still about {pushShare} of hands."
+    },
+    {
+      "label": "Suited aces do fine when called",
+      "fits": true
+    }
+  ],
+  "explanation": "Seven players can still call, so you need a real hand. The balanced push from the first seat with 10 BB is about {pushShare} of hands: pairs, good aces and strong suited cards. Ace-seven suited is near the bottom of that range. It gains only about {pushGain} over folding, so folding would be a small error rather than a disaster. Your suit matters here: when you are called by a bigger ace or a pair, the flush chances rescue you now and then. The offsuit version would be a fold.",
+  "whatWouldChange": "With ace-seven offsuit you would fold, and from the cutoff both versions would be pushes.",
+  "concepts": [
+    "push/fold",
+    "position"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

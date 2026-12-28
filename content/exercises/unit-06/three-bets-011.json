@@ -1,0 +1,121 @@
+{
+  "format": "tournament",
+  "id": "three-bets-011",
+  "unit": 6,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 55,
+      "MP": 70,
+      "HJ": 50,
+      "CO": 62,
+      "BTN": 58,
+      "SB": 45,
+      "BB": 60
+    },
+    "hero": {
+      "position": "CO",
+      "cards": [
+        "Ah",
+        "Kd"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "raise",
+        "to": 7
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG",
+        "type": "allin"
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "UTG",
+    "range": "TT+,AQs+,AKo"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The pot is already big",
+      "fits": true
+    },
+    {
+      "label": "My cards make aces and kings rarer",
+      "fits": true
+    },
+    {
+      "label": "Ace-king is only a draw",
+      "fits": false,
+      "note": "True, no pair yet. But it wins {heroEquity} here and needs {equityNeeded}."
+    }
+  ],
+  "explanation": "UTG raised, you re-raised, and now they go all-in for 40 BB. Scary, but do the sum. You pay {toCall} for a pot of {pot}, so you need {equityNeeded}. Holding an ace and a king leaves fewer ways for them to have AA or KK. Against tens or better, ace-king and ace-queen suited, you win {heroEquity} of the time. The call gains about {callGain}. Most of the time it is a coin flip with extra money in the middle, and those are flips you want.",
+  "whatWouldChange": "Against a player who only does this with queens or better, the call would be break-even at best; right before the money, you would fold.",
+  "concepts": [
+    "facing a 4-bet",
+    "pot odds",
+    "blockers"
+  ],
+  "assumptions": [
+    "UTG range (estimate): TT+, AQs+, AKo.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

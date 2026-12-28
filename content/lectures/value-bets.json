@@ -1,0 +1,77 @@
+{
+  "id": "value-bets",
+  "title": "The river bet you forget to make",
+  "unit": 8,
+  "concepts": [
+    "river",
+    "value",
+    "thin value",
+    "bet sizing"
+  ],
+  "numbers": {
+    "eqPct": {
+      "fn": "equity",
+      "hand": "KcQh",
+      "range": "KJs-K8s,KJo-KTo,88,33",
+      "board": "Kd8s3c5h2d"
+    },
+    "pricePct": {
+      "fn": "price",
+      "pot": 15,
+      "call": 5
+    },
+    "halfPct": {
+      "fn": "fraction",
+      "part": 1,
+      "whole": 2
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "The hand is almost over. You have a good pair, your opponent checks, and you check behind to see who wins. You win, and you feel fine. But you may just have lost money: the bet that a worse hand would have paid."
+    },
+    {
+      "type": "text",
+      "text": "On the river there are no more cards, so no draws are left to protect against. A bet has two possible purposes. Either worse hands call, or better hands fold. If you are last to act, a value bet needs one simple thing: more than half of the hands that call must be worse than yours."
+    },
+    {
+      "type": "example",
+      "text": "You hold K♣ Q♥ on K♦ 8♠ 3♣ 5♥ 2♦. The big blind called two bets and now checks. Suppose they call a bet with weaker kings and with sets of eights and threes. Against exactly those hands you win {eqPct} of the time, clearly more than {halfPct}. For every set that hurts you, several weaker kings pay you. If you always check here because of the sets, you give that money away."
+    },
+    {
+      "type": "text",
+      "text": "Notice what does not matter. It does not matter that a better hand is possible. It is always possible. And it does not matter how many worse hands fold, because those would have lost anyway. Think only about the callers."
+    },
+    {
+      "type": "text",
+      "text": "Choose the size with the same thought. Which worse hands can call, and how much will they pay? With a very strong hand, bet big, even if they fold more often. With a hand that is only slightly better than the callers, bet small. This is called thin value."
+    },
+    {
+      "type": "text",
+      "text": "Some hands should be checked. If only better hands call and only worse hands fold, a bet earns nothing. Middle pairs are often like that. They have earned a free showdown."
+    },
+    {
+      "type": "takeaway",
+      "text": "On the river, ignore the hands that fold. If most callers are worse than you, bet."
+    }
+  ],
+  "check": {
+    "question": "You are last to act on the river. You think only better hands would call a bet. What do you do with your pair?",
+    "options": [
+      {
+        "label": "Check and show the hand",
+        "correct": true
+      },
+      {
+        "label": "Bet, because I may be ahead",
+        "correct": false
+      },
+      {
+        "label": "Bet small, to find out",
+        "correct": false
+      }
+    ],
+    "explanation": "The bet would win nothing extra from worse hands, so take the free showdown."
+  }
+}

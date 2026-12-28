@@ -1,0 +1,104 @@
+{
+  "format": "tournament",
+  "id": "bubble-016",
+  "unit": 10,
+  "level": 3,
+  "hand": {
+    "stage": "bubble",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "HJ": 4,
+      "CO": 12,
+      "BTN": 26,
+      "SB": 20,
+      "BB": 18
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Ac",
+        "Qd"
+      ]
+    },
+    "events": [
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "allin"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "CO",
+    "range": "22+,A7s+,A9o+,KTs+,KQo,QJs",
+    "payouts": [
+      40,
+      30,
+      20,
+      10
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "I need more equity than the pot odds say",
+      "fits": true
+    },
+    {
+      "label": "Ace-queen is too strong to fold",
+      "fits": false,
+      "note": "You win {heroEquity} of the time. In chips you need {chipsNeeded}, but with prizes counted {moneyNeeded}."
+    },
+    {
+      "label": "A 4 BB stack may bust before me",
+      "fits": true
+    }
+  ],
+  "explanation": "Put the two prices next to each other. In chips you need {chipsNeeded} to call. When the prizes are counted, you need {moneyNeeded}, because losing 12 of your 18 BB hurts more than winning them helps. Ace-queen has {heroEquity} against this estimated range. Between those two numbers lies a whole group of hands that are calls at any other time and folds on the bubble. Calling costs about {loss} here. The gap between the two prices is the bubble tax. Learn to add it before you call.",
+  "whatWouldChange": "If the hijack’s 4 BB stack had just bust, the two prices would move close together and you would call.",
+  "concepts": [
+    "bubble",
+    "ICM",
+    "calling all-ins",
+    "pot odds"
+  ],
+  "assumptions": [
+    "5 players left, 4 are paid.",
+    "Cutoff range (estimate): 22+, A7s+, A9o+, KTs+, KQo, QJs.",
+    "Prizes: 40, 30, 20, 10 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}

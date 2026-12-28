@@ -1,0 +1,107 @@
+{
+  "format": "tournament",
+  "id": "push-fold-014",
+  "unit": 4,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 28,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 25,
+      "SB": 15,
+      "BB": 27
+    },
+    "hero": {
+      "position": "SB",
+      "cards": [
+        "Qh",
+        "2c"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "inaccuracy"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "15 BB is a lot to risk with this hand",
+      "fits": true
+    },
+    {
+      "label": "Everyone folded, so I must push",
+      "fits": false,
+      "note": "You face only one player, but with 15 BB the balanced range is about {pushShare} of hands, not all of them."
+    },
+    {
+      "label": "When called I am usually behind",
+      "fits": true
+    }
+  ],
+  "explanation": "Blind against blind you can push many hands, but the depth matters. At 15 BB you risk a lot to win {pot}, so the balanced push drops to about {pushShare} of hands. Queen-two offsuit falls just outside. It has one decent card, no flush and no straight chances. Going all-in loses about {loss} compared with folding. The same hand with 6 BB would be a clear push, because there you risk less and folding leaves you almost nothing. Always look at the stack before you look at the cards.",
+  "whatWouldChange": "With 6 BB, or against a big blind who folds far too much, all-in would be right.",
+  "concepts": [
+    "push/fold",
+    "small blind",
+    "discipline"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

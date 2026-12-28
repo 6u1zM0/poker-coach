@@ -1,0 +1,111 @@
+{
+  "format": "cash",
+  "id": "cash-003",
+  "unit": 15,
+  "level": 1,
+  "hand": {
+    "stage": "cash game",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "none"
+      }
+    },
+    "rake": {
+      "percent": 0.05,
+      "cap": 3
+    },
+    "stacks": {
+      "UTG": 100,
+      "HJ": 100,
+      "CO": 100,
+      "BTN": 100,
+      "SB": 100,
+      "BB": 100
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Qh",
+        "7c"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.5
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BTN",
+    "range": "22+,A2s+,K3s+,Q6s+,J7s+,T7s+,97s+,86s+,75s+,65s,54s,A2o+,K8o+,Q9o+,J9o+,T9o"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 11
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "No ante, so the price is worse",
+      "fits": true
+    },
+    {
+      "label": "I always defend against the button",
+      "fits": false,
+      "note": "Defend a lot, but not everything. Without an ante you need {equityNeeded}, and this hand is hard to play."
+    },
+    {
+      "label": "Rake takes a part of small pots",
+      "fits": true
+    }
+  ],
+  "explanation": "In your tournaments an ante makes the pot bigger, and you defend very wide. Here there is no ante, the raise is larger, and the house takes rake. You need {equityNeeded}. Queen-seven offsuit has {heroEquity} raw equity, but you act first on every street, and you will often fold before the showdown. After those costs, not enough is left. Fold it and defend with better hands: suited cards, connected cards, and any decent ace or king. The big blind discount is smaller in cash games.",
+  "whatWouldChange": "In a tournament with a 1 BB ante and a raise to 2 BB, the same hand would be a call.",
+  "concepts": [
+    "cash games",
+    "big blind defense",
+    "rake"
+  ],
+  "assumptions": [
+    "Button range (estimate): 22+, A2s+, K3s+, Q6s+, J7s+, T7s+, 97s+, 86s+, 75s+, 65s, 54s, A2o+, K8o+, Q9o+, J9o+, T9o.",
+    "Rake: 5 BB from every 100 BB in the pot, at most 3 BB. This is an assumption; check the rake of your own game."
+  ],
+  "confidence": "standard"
+}

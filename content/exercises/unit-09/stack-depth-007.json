@@ -1,0 +1,111 @@
+{
+  "format": "tournament",
+  "id": "stack-depth-007",
+  "unit": 9,
+  "level": 2,
+  "hand": {
+    "stage": "early",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 120,
+      "UTG+1": 110,
+      "MP": 95,
+      "HJ": 105,
+      "CO": 110,
+      "BTN": 100,
+      "SB": 90,
+      "BB": 105
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "7h",
+        "6h"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "raise",
+        "to": 2.5
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "CO",
+    "range": "22+,A2s+,K6s+,Q8s+,J8s+,T8s+,97s+,87s,76s,A7o+,KTo+,QTo+,JTo"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 8
+      },
+      "verdict": "acceptable"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Position and deep stacks",
+      "fits": true
+    },
+    {
+      "label": "My good hands are well hidden",
+      "fits": true
+    },
+    {
+      "label": "Seven-high can never win",
+      "fits": false,
+      "note": "It wins with straights, flushes, two pairs, and sometimes with a well-timed bet."
+    }
+  ],
+  "explanation": "Same cards and seats as with 30 BB, but now everybody is about 100 BB deep. That changes the reward. When you make a straight or a flush, you can win many times your call, and you act last on every street. Your raw equity is still only {heroEquity}, so be ready to fold most flops cheaply. Some players re-raise here now and then as a bluff, which is fine too. Folding gives up only a little. The lesson is the contrast: hands that win rarely but big need deep stacks.",
+  "whatWouldChange": "With 30 BB, or with an aggressive player in the blinds, folding would be better.",
+  "concepts": [
+    "stack depth",
+    "suited connectors",
+    "implied odds"
+  ],
+  "assumptions": [
+    "Cutoff range (estimate): 22+, A2s+, K6s+, Q8s+, J8s+, T8s+, 97s+, 87s, 76s, A7o+, KTo+, QTo+, JTo.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "debatable"
+}

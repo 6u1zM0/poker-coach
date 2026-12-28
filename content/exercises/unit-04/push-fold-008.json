@@ -1,0 +1,94 @@
+{
+  "format": "tournament",
+  "id": "push-fold-008",
+  "unit": 4,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 22,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 9,
+      "CO": 28,
+      "BTN": 25,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "HJ",
+      "cards": [
+        "As",
+        "9s"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "A good hand and fold equity",
+      "fits": true
+    },
+    {
+      "label": "I should wait for a pair or ace-king",
+      "fits": false,
+      "note": "With 9 BB you cannot wait long. The balanced range here is about {pushShare} of hands."
+    },
+    {
+      "label": "Four players behind is acceptable",
+      "fits": true
+    }
+  ],
+  "explanation": "You have 9 BB, and four players are left to act. Ace-nine suited is well inside a balanced push from here, which is about {pushShare} of hands. When everyone folds, you win the {pot} in the middle, a big boost to a small stack. When somebody calls, your ace is often live and your suited cards help. Going all-in gains about {pushGain} compared with folding. Waiting for something better has a hidden price: each round of blinds and antes takes a large bite from 9 BB, and with it your power to make others fold.",
+  "whatWouldChange": "From UTG the same hand is still good, but weaker aces would have to go.",
+  "concepts": [
+    "push/fold",
+    "fold equity"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

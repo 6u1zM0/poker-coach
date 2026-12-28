@@ -1,0 +1,164 @@
+{
+  "format": "tournament",
+  "id": "turn-river-012",
+  "unit": 8,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 45,
+      "MP": 38,
+      "HJ": 50,
+      "CO": 42,
+      "BTN": 40,
+      "SB": 36,
+      "BB": 44
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Ac",
+        "Ts"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Qd",
+          "Th",
+          "5s"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 2
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "3c"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "check"
+      },
+      {
+        "deal": [
+          "2d"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      }
+    ]
+  },
+  "check": {
+    "type": "riverBet",
+    "villain": "BB",
+    "range": "Q9s,Q8s,Q7s,KTs,JTs,T9s,T8s,T7s,K5s,A5s,99-66,98s,J9s,K9s,KJs,J8s",
+    "calls": [
+      {
+        "range": "Q9s,Q8s,Q7s,KTs,JTs,T9s,T8s,T7s,99"
+      }
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "check"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "bet",
+        "to": 3
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Worse tens and nines can call",
+      "fits": true
+    },
+    {
+      "label": "I would hear about a strong queen earlier",
+      "fits": true
+    },
+    {
+      "label": "Second pair never bets for value",
+      "fits": false,
+      "note": "It can, if the bet is small and most callers are worse."
+    }
+  ],
+  "explanation": "You checked the turn, so your hand looks weak, and a small bet now gets called by worse hands. By our estimate you win {calledEquity} of the time when a bet of 3 BB is called. More than half, so the bet earns: {betValue} against {checkValue} for checking. This is called thin value. The extra profit is small, but the situation comes up constantly. Keep the size small. A big bet folds the worse tens and leaves you against the queens.",
+  "whatWouldChange": "If they raised after your small bet, you would fold without regret.",
+  "concepts": [
+    "river",
+    "thin value"
+  ],
+  "assumptions": [
+    "Big blind range (estimate): Q9s, Q8s, Q7s, KTs, JTs, T9s, T8s, T7s, K5s, A5s, 99-66, 98s, J9s, K9s, KJs, J8s.",
+    "They call your bet with Q9s, Q8s, Q7s, KTs, JTs, T9s, T8s, T7s, 99, and never raise (estimate).",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

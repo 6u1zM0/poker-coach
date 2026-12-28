@@ -1,0 +1,48 @@
+{
+  "format": "tournament",
+  "id": "bounty-001",
+  "unit": 12,
+  "level": 1,
+  "question": "Table talk. In a bounty tournament, a player goes all-in for 15 BB. You have 9 BB and a good hand. What does the bounty add to your call?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "Nothing, because I cannot knock them out",
+      "verdict": "best"
+    },
+    {
+      "label": "The full bounty",
+      "verdict": "mistake"
+    },
+    {
+      "label": "Half of the bounty",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "I must cover them to win it",
+      "fits": true
+    },
+    {
+      "label": "Every all-in is worth a bounty",
+      "fits": false,
+      "note": "Only an elimination pays. They will still have 6 BB if you win."
+    },
+    {
+      "label": "They keep chips even if I win",
+      "fits": true
+    }
+  ],
+  "explanation": "You collect a bounty when you eliminate a player. For that you need at least as many chips as they have. With 9 BB against 15 BB, you can win the pot but not the knockout, so play as in a normal tournament. The opposite matters too: they cover you, so your own bounty makes them call more loosely. Before you think about any bounty, compare the two stacks. This is the first question in every bounty hand, and many players skip it.",
+  "whatWouldChange": "With 16 BB or more you would cover them, and the bounty would make weaker calls right.",
+  "concepts": [
+    "bounties"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "standard"
+}

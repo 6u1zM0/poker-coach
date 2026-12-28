@@ -1,0 +1,160 @@
+{
+  "format": "tournament",
+  "id": "pot-odds-014",
+  "unit": 2,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 60,
+      "UTG+1": 70,
+      "MP": 55,
+      "HJ": 65,
+      "CO": 80,
+      "BTN": 75,
+      "SB": 60,
+      "BB": 72
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Ad",
+        "Jd"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "raise",
+        "to": 2.2
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "Kd",
+          "8c",
+          "3d"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 2.5
+      },
+      {
+        "seat": "BB",
+        "type": "call"
+      },
+      {
+        "deal": [
+          "6s"
+        ]
+      },
+      {
+        "seat": "BB",
+        "type": "check"
+      },
+      {
+        "seat": "BTN",
+        "type": "bet",
+        "to": 7
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "BTN",
+    "range": "AA,AK,KQ,KJ,KTs,K8s,88,33",
+    "combos": [
+      "QdTd",
+      "Td9d"
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "They may pay me when I hit",
+      "fits": true
+    },
+    {
+      "label": "My flush would be the best possible",
+      "fits": true
+    },
+    {
+      "label": "The direct price is already good enough",
+      "fits": false,
+      "note": "It is not: you need {equityNeeded} and have {heroEquity}. The money you can still win makes up the rest."
+    }
+  ],
+  "explanation": "Look at the direct price first: {toCall} to win {pot}, so {equityNeeded} needed against {heroEquity} equity. On its own that is slightly too expensive. But both of you still have more than 55 BB behind. When a diamond comes, you hold the best possible flush, and a player with a strong king will often pay another bet. An extra 5 BB or so on those rivers is enough to make the call profitable. This is called implied odds. It works best with hidden, unbeatable draws and deep stacks.",
+  "whatWouldChange": "If they were all-in with this bet, there would be nothing more to win and you would fold.",
+  "concepts": [
+    "implied odds",
+    "draws",
+    "pot odds"
+  ],
+  "assumptions": [
+    "Button range (estimate): AA, AK, KQ, KJ, KTs, K8s, 88, 33, plus Q♦10♦, 10♦9♦.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

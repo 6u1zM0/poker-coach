@@ -1,0 +1,86 @@
+{
+  "format": "tournament",
+  "id": "opening-002",
+  "unit": 1,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 34,
+      "MP": 45,
+      "HJ": 40,
+      "CO": 38,
+      "BTN": 42,
+      "SB": 36,
+      "BB": 40
+    },
+    "hero": {
+      "position": "UTG",
+      "cards": [
+        "Ks",
+        "Td"
+      ]
+    },
+    "events": []
+  },
+  "check": {
+    "type": "open"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 2.2
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Too many players behind me",
+      "fits": true
+    },
+    {
+      "label": "Better kings and aces dominate it",
+      "fits": true
+    },
+    {
+      "label": "King-ten is a weak hand",
+      "fits": false,
+      "note": "From late seats it is a clear raise. The seat makes it a fold here, not the cards alone."
+    }
+  ],
+  "explanation": "King-ten offsuit looks like two big cards, but UTG opens only about {openShare} of hands. Seven players can still wake up with something better. The hands that continue against you are often AK, AT, KQ or KJ, and those share a card with you and beat you. When you do flop top pair, you win small pots and lose big ones. Folding costs nothing here. Being tight in early seats is not timid; it is where discipline earns the most.",
+  "whatWouldChange": "From the hijack or later, king-ten offsuit becomes a standard raise.",
+  "concepts": [
+    "opening ranges",
+    "position"
+  ],
+  "assumptions": [
+    "The answer follows the app’s opening chart: a common tight-aggressive standard, not a calculation.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

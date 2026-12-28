@@ -1,0 +1,49 @@
+{
+  "format": "tournament",
+  "id": "turn-river-003",
+  "unit": 8,
+  "level": 1,
+  "question": "Table talk. You are last to act on the river and consider a bet for value. What must be true for the bet to beat a check?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "Most hands that call are worse than mine",
+      "verdict": "best"
+    },
+    {
+      "label": "I am ahead of most hands they can have",
+      "verdict": "mistake"
+    },
+    {
+      "label": "I have at least top pair",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Only hands that call matter",
+      "fits": true
+    },
+    {
+      "label": "If I am ahead, betting is always right",
+      "fits": false,
+      "note": "The hands you beat may all fold. Then the bet wins nothing extra."
+    },
+    {
+      "label": "When they fold, the bet earned nothing extra",
+      "fits": true
+    }
+  ],
+  "explanation": "It sounds like a small difference, but it is the key to river play. Suppose you are ahead of most hands they can have. If all of those fold to a bet, and only better hands call, you win nothing extra and sometimes lose the bet. So look only at the hands that call. If more than half of them are worse than yours, bet. If not, check and show your hand. The name of your hand, top pair or two pair, means nothing without that comparison.",
+  "whatWouldChange": "If you are first to act, or can be raised off your hand, you need a little more than half.",
+  "concepts": [
+    "river",
+    "value"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "standard"
+}

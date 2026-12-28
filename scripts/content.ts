@@ -10,7 +10,7 @@ import type {
 import { verdictsFromValues } from '../src/content/verdict.ts'
 import { assertDistinct, CLASS_COUNT, COMPATIBLE, classOf, parseCards, type Combo } from '../src/poker/cards.ts'
 import { equityHandVsCombos, equityHandVsRange, type EquityResult } from '../src/poker/equity.ts'
-import { icmCall } from '../src/poker/icm.ts'
+import { icm, icmCall } from '../src/poker/icm.ts'
 import { SEATS, assertLegal, playHand, type HandEvent, type HandState, type Move } from '../src/poker/hand.ts'
 import { loadEquityTable } from '../src/poker/loadEquityTable.ts'
 import { callEV, equityNeeded, foldsNeeded, rakeOn, startingPot, type Ante, type Blinds, type Rake } from '../src/poker/potOdds.ts'
@@ -31,6 +31,12 @@ export type NumberSpec =
   | { fn: 'bountyPrice'; pot: number; call: number; bounty: number }
   /** Chance that something with this chance happens `times` times in a row. */
   | { fn: 'inARow'; chance: number; times: number }
+  /** Chance that it happens at least once in `times` tries. */
+  | { fn: 'atLeastOnce'; chance: number; times: number }
+  /** Chance to see at least one of `outs` cards when `seen` cards come from `cards` unknown ones. */
+  | { fn: 'hit'; outs: number; cards: number; seen: number }
+  /** Share of the prize pool that one player's chips are worth (ICM). */
+  | { fn: 'icm'; stacks: number[]; payouts: number[]; player: number }
   | { fn: 'startingPot'; players: number; ante: Ante }
   | { fn: 'callEV'; equity: number; pot: number; call: number; rake?: Rake }
   | { fn: 'product'; of: number[] }
@@ -106,6 +112,13 @@ export function calculate(spec: NumberSpec): number {
     case 'fraction': return spec.part / spec.whole
     case 'bountyPrice': return spec.call / (spec.pot + spec.call + spec.bounty)
     case 'inARow': return spec.chance ** spec.times
+    case 'atLeastOnce': return 1 - (1 - spec.chance) ** spec.times
+    case 'hit': {
+      let miss = 1
+      for (let i = 0; i < spec.seen; i++) miss *= (spec.cards - spec.outs - i) / (spec.cards - i)
+      return 1 - miss
+    }
+    case 'icm': return icm(spec.stacks, spec.payouts)[spec.player] / spec.payouts.reduce((a, b) => a + b, 0)
     case 'startingPot': return startingPot({ sb: 0.5, bb: 1, ante: spec.ante }, spec.players)
     case 'callEV': return callEV(spec.equity, spec.pot, spec.call, spec.rake)
     case 'product': return spec.of.reduce((a, b) => a * b, 1)
@@ -258,8 +271,8 @@ function checkMaths(src: ExerciseSource, state: HandState | null) {
   }
   if (!hand || !state) throw new Error('This check needs a hand')
   const heroCards = parseHand(hand.hero.cards)
-  const maths: Record<string, number> = { pot: state.pot, toCall: state.toCall }
-  if (state.toCall > 0) maths.equityNeeded = equityNeeded(state.pot, state.toCall, hand.rake)
+  const maths: Record<string, number> = { pot: state.toWin, toCall: state.toCall }
+  if (state.toCall > 0) maths.equityNeeded = equityNeeded(state.toWin, state.toCall, hand.rake)
   const against = (range: string, extra?: string[]): { share: number; result: EquityResult } => {
     if (!state.board.length) {
       if (extra) throw new Error('Specific hands are only possible on a board')
@@ -285,7 +298,7 @@ function checkMaths(src: ExerciseSource, state: HandState | null) {
     }
     if (state.players.filter((p) => !p.folded).length !== 2) throw new Error('This check needs exactly one opponent')
     const hero = state.players.find((p) => p.seat === hand.hero.position)!
-    if (!villain.allIn && state.toCall < hero.behind) throw new Error('More betting is possible after this call')
+    if (state.board.length < 5 && !villain.allIn && state.toCall < hero.behind) throw new Error('More betting is possible after this call')
     let oneBB = 1
     if (check.payouts) {
       // Folding, winning, splitting and losing are each valued in prize money, then shown in BB.
@@ -297,11 +310,11 @@ function checkMaths(src: ExerciseSource, state: HandState | null) {
       maths.chipsNeeded = m.chipEquityNeeded
       maths.callGain = (result.win * m.win + result.tie * m.tie + result.lose * m.lose - m.fold) / oneBB
     } else {
-      maths.callGain = callEV(maths.heroEquity, state.pot, state.toCall, hand.rake)
+      maths.callGain = callEV(maths.heroEquity, state.toWin, state.toCall, hand.rake)
       if (check.bounty) {
         if (hero.behind + hero.bet < villain.bet + villain.behind) throw new Error('You only win a bounty if you cover the player')
         maths.bounty = check.bounty
-        maths.bountyNeeded = state.toCall / (state.pot + state.toCall + check.bounty)
+        maths.bountyNeeded = state.toCall / (state.toWin + state.toCall + check.bounty)
         maths.callGain += result.win * check.bounty
       }
     }
@@ -461,7 +474,8 @@ export function finishExercise(src: ExerciseSource): Exercise {
         stage: hand.stage, blinds: hand.blinds, rake: hand.rake,
         hero: { ...hand.hero, stackBB: hand.stacks[hand.hero.position] },
         players: state!.players,
-        pot: state!.pot,
+        pot: state!.toWin,
+        capped: state!.toWin < state!.pot || undefined,
         board: hand.events.flatMap((e) => ('deal' in e ? e.deal : [])),
         story: tellStory(hand), payouts,
       },
@@ -486,6 +500,7 @@ export function finishLecture({ numbers, ...lecture }: LectureSource): Lecture {
     for (const type of ['example', 'takeaway'] as const)
       if (blocks.filter((b) => b.type === type).length !== 1) throw new Error(`Exactly one ${type} is needed`)
     if (lecture.check.options.filter((o) => o.correct).length !== 1) throw new Error('The check question needs one correct option')
+    if (new Set(lecture.check.options.map((o) => fill(o.label, maths))).size !== lecture.check.options.length) throw new Error('Two options of the check question look the same')
     return {
       ...lecture, blocks,
       check: {

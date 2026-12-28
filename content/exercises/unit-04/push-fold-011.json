@@ -1,0 +1,91 @@
+{
+  "format": "tournament",
+  "id": "push-fold-011",
+  "unit": 4,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "perPlayer",
+        "amount": 0.125
+      }
+    },
+    "stacks": {
+      "UTG": 22,
+      "UTG+1": 30,
+      "MP": 8,
+      "HJ": 28,
+      "CO": 24,
+      "BTN": 25,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "MP",
+      "cards": [
+        "Kc",
+        "Jd"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "push"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Good enough at 8 BB",
+      "fits": true
+    },
+    {
+      "label": "Folding costs me fold equity soon",
+      "fits": true
+    },
+    {
+      "label": "King-jack is a premium hand",
+      "fits": false,
+      "note": "It is only decent. It works because of the folds and the short stack."
+    }
+  ],
+  "explanation": "King-jack offsuit is an awkward hand for a normal raise from middle position, but at 8 BB the question is different. You are not asking whether you want to play a big pot. You are asking whether an all-in earns more than a fold. The balanced push here is about {pushShare} of hands, and this one is inside. It gains about {pushGain}. The gain is modest because five players can still call. Yet the {pot} in the middle is almost a third of your stack, so small edges like this keep you alive.",
+  "whatWouldChange": "From UTG with 10 BB, this hand would be close to the edge or a fold.",
+  "concepts": [
+    "push/fold",
+    "fold equity",
+    "position"
+  ],
+  "assumptions": [
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Every player pays a 0.125 BB ante.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

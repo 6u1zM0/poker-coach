@@ -1,0 +1,49 @@
+{
+  "format": "tournament",
+  "id": "three-bets-002",
+  "unit": 6,
+  "level": 1,
+  "question": "Table talk. Your opponent raises to 2.2 BB. Which rule of thumb fits the size of a 3-bet with deep stacks?",
+  "check": {
+    "type": "concept"
+  },
+  "options": [
+    {
+      "label": "About 3 times in position, about 4 times out of position",
+      "verdict": "best"
+    },
+    {
+      "label": "The minimum re-raise, always",
+      "verdict": "mistake"
+    },
+    {
+      "label": "All-in, always",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Out of position I want to discourage calls",
+      "fits": true
+    },
+    {
+      "label": "A small re-raise saves money",
+      "fits": false,
+      "note": "It gives them a great price to call with any hand they opened."
+    },
+    {
+      "label": "In position I do not mind a call",
+      "fits": true
+    }
+  ],
+  "explanation": "A good size makes their decision unpleasant. In position, about three times the raise is enough: against 2.2 BB, make it about 7 BB. You are happy to play a bigger pot when you act last. Out of position, for example in the blinds, make it about four times, or 9 to 10 BB. A larger size gives them a worse price and makes up for your bad seat. The smallest legal re-raise invites a cheap call with almost everything. All-in risks far too much when stacks are deep.",
+  "whatWouldChange": "With around 20 BB or less, all-in becomes the normal re-raise size.",
+  "concepts": [
+    "3-betting",
+    "bet sizing"
+  ],
+  "assumptions": [
+    "General advice, not a calculation."
+  ],
+  "confidence": "standard"
+}

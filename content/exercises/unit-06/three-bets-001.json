@@ -1,0 +1,111 @@
+{
+  "format": "tournament",
+  "id": "three-bets-001",
+  "unit": 6,
+  "level": 1,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 60,
+      "UTG+1": 55,
+      "MP": 70,
+      "HJ": 50,
+      "CO": 62,
+      "BTN": 58,
+      "SB": 45,
+      "BB": 60
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Ah",
+        "Kh"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "raise",
+        "to": 2.2
+      }
+    ]
+  },
+  "check": {
+    "type": "standard",
+    "villain": "CO",
+    "range": "22+,A2s+,K6s+,Q8s+,J8s+,T8s+,97s+,87s,76s,A7o+,KTo+,QTo+,JTo"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "inaccuracy"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 7
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "I am far ahead of their range",
+      "fits": true
+    },
+    {
+      "label": "Worse hands will call",
+      "fits": true
+    },
+    {
+      "label": "I should hide my hand",
+      "fits": false,
+      "note": "Hiding it also keeps the pot small when you are the favorite, and invites the blinds."
+    }
+  ],
+  "explanation": "A re-raise before the flop is called a 3-bet. Ace-king suited has about {heroEquity} equity against the cutoff’s range, so you want more money in the middle now. Raise to about 7 BB, roughly three times their raise. Worse aces and kings will often call, and some better hands, such as small pairs, may fold. You will also act last after the flop. Only calling is not a disaster, but it lets both blinds in at a good price and earns less with one of your best hands.",
+  "whatWouldChange": "With 15 BB you would go all-in instead of making a small re-raise.",
+  "concepts": [
+    "3-betting",
+    "value",
+    "position"
+  ],
+  "assumptions": [
+    "Cutoff range (estimate): 22+, A2s+, K6s+, Q8s+, J8s+, T8s+, 97s+, 87s, 76s, A7o+, KTo+, QTo+, JTo.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "standard"
+}

@@ -1,0 +1,101 @@
+{
+  "format": "tournament",
+  "id": "opening-013",
+  "unit": 1,
+  "level": 3,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 40,
+      "UTG+1": 34,
+      "MP": 45,
+      "HJ": 40,
+      "CO": 38,
+      "BTN": 42,
+      "SB": 36,
+      "BB": 40
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Kh",
+        "7d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "fold"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "open"
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "best"
+    },
+    {
+      "move": {
+        "type": "raise",
+        "to": 2.2
+      },
+      "verdict": "acceptable"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Just below the usual line",
+      "fits": true
+    },
+    {
+      "label": "A king is always worth a steal",
+      "fits": false,
+      "note": "Not always. Here the chart stops at king-eight offsuit, about {openShare} of hands in total."
+    },
+    {
+      "label": "The blinds will not fold enough",
+      "fits": true
+    }
+  ],
+  "explanation": "You are at the edge of the button range. The app’s chart opens about {openShare} of hands and its offsuit kings stop at king-eight, so this hand just misses. The difference between raising and folding is tiny, so neither choice is an error. What should decide it is the big blind. If they fold too much, raise. If they defend well or move all-in often, fold. Knowing where the line is matters more than which side of it you choose tonight.",
+  "whatWouldChange": "A tight big blind makes this a clear raise; an aggressive one makes it a clear fold.",
+  "concepts": [
+    "opening ranges",
+    "stealing"
+  ],
+  "assumptions": [
+    "The answer follows the app’s opening chart: a common tight-aggressive standard, not a calculation.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "debatable"
+}

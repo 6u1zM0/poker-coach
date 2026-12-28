@@ -1,0 +1,113 @@
+{
+  "format": "tournament",
+  "id": "bounty-005",
+  "unit": 12,
+  "level": 2,
+  "hand": {
+    "stage": "middle",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "UTG": 9,
+      "UTG+1": 30,
+      "MP": 19,
+      "HJ": 40,
+      "CO": 22,
+      "BTN": 25,
+      "SB": 33,
+      "BB": 27
+    },
+    "hero": {
+      "position": "BB",
+      "cards": [
+        "Kd",
+        "9d"
+      ]
+    },
+    "events": [
+      {
+        "seat": "UTG",
+        "type": "allin"
+      },
+      {
+        "seat": "UTG+1",
+        "type": "fold"
+      },
+      {
+        "seat": "MP",
+        "type": "fold"
+      },
+      {
+        "seat": "HJ",
+        "type": "fold"
+      },
+      {
+        "seat": "CO",
+        "type": "fold"
+      },
+      {
+        "seat": "BTN",
+        "type": "fold"
+      },
+      {
+        "seat": "SB",
+        "type": "fold"
+      }
+    ]
+  },
+  "check": {
+    "type": "call",
+    "villain": "UTG",
+    "range": "22+,A7s+,ATo+,KTs+,KQo,QJs",
+    "bounty": 6
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "mistake"
+    },
+    {
+      "move": {
+        "type": "call"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "The bounty pays for the difference",
+      "fits": true
+    },
+    {
+      "label": "UTG’s range is too strong for king-nine",
+      "fits": false,
+      "note": "It is strong: you win {heroEquity}. The bounty brings the price down from {equityNeeded} to {bountyNeeded}."
+    },
+    {
+      "label": "A loss costs only a third of my stack",
+      "fits": true
+    }
+  ],
+  "explanation": "UTG pushes a tight range, about {villainRange} of hands, and king-nine suited wins {heroEquity} against it. Without a bounty you would need {equityNeeded}, so you would fold. The bounty is worth about {bounty}, and it lowers the price to {bountyNeeded}. Calling gains about {callGain}. You lose this hand more often than you win it, and that is fine. In bounty tournaments you will often be the underdog and still be right. Do keep your own stack in mind: this works because a loss leaves you with 17 BB.",
+  "whatWouldChange": "With a bounty of 1 or 2 BB, late in the tournament, you would fold.",
+  "concepts": [
+    "bounties",
+    "calling all-ins",
+    "position"
+  ],
+  "assumptions": [
+    "UTG range (estimate): 22+, A7s+, ATo+, KTs+, KQo, QJs.",
+    "Winning the bounty is counted as 6 BB.",
+    "Big blind pays a 1 BB ante for the table.",
+    "Chips are valued as chips: no prize-money (ICM) pressure at this stage."
+  ],
+  "confidence": "computed"
+}

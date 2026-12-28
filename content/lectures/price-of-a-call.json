@@ -1,0 +1,86 @@
+{
+  "id": "price-of-a-call",
+  "title": "Every call has a price",
+  "unit": 2,
+  "concepts": [
+    "pot odds",
+    "equity",
+    "calling all-ins"
+  ],
+  "numbers": {
+    "quarterPct": {
+      "fn": "price",
+      "pot": 12.5,
+      "call": 2.5
+    },
+    "halfPct": {
+      "fn": "price",
+      "pot": 15,
+      "call": 5
+    },
+    "potPct": {
+      "fn": "price",
+      "pot": 20,
+      "call": 10
+    },
+    "wrongPct": {
+      "fn": "fraction",
+      "part": 5,
+      "whole": 15
+    },
+    "drawPct": {
+      "fn": "hit",
+      "outs": 9,
+      "cards": 46,
+      "seen": 1
+    }
+  },
+  "blocks": [
+    {
+      "type": "text",
+      "text": "When somebody bets, they offer you a deal. You pay a price, and in return you get a chance to win the pot. Whether the deal is good does not depend on how strong your hand feels. It depends on two numbers: the price, and your chance of winning."
+    },
+    {
+      "type": "text",
+      "text": "The price is your call divided by the final pot, with your own call included. Many players forget that last part. They compare the call with the pot in front of them, get a number that is too high, and fold hands that would have earned money."
+    },
+    {
+      "type": "example",
+      "text": "The pot is 10 BB and your opponent bets 5 BB on the turn. You have a flush draw with nine outs. The final pot would be 10 + 5 + 5 = 20 BB, and you pay 5 of them, so you need {halfPct}. The wrong sum, 5 out of 15, would say {wrongPct}. Your draw arrives {drawPct} of the time. That is less than the price, so without more to win later, you fold."
+    },
+    {
+      "type": "text",
+      "text": "You do not need a calculator at the table. Three prices cover nearly everything. A quarter-pot bet needs {quarterPct}. A half-pot bet needs {halfPct}. A full-pot bet needs {potPct}. Anything between them lies between those numbers."
+    },
+    {
+      "type": "text",
+      "text": "Your chance of winning is called equity. With a draw, count the cards that help you, your outs. With one card to come, each out is worth about two points. With two cards to come and no more betting, about four. With a made hand, think of the hands they can have and ask how many of those you beat."
+    },
+    {
+      "type": "text",
+      "text": "Finally, remember what the price does not include. Chips you put in earlier are gone, so they never justify a call. And if more betting is possible, you may win extra when you hit, or have to pay again when you miss."
+    },
+    {
+      "type": "takeaway",
+      "text": "Your call divided by the final pot is the equity you need. Compare it with your chance to win, and nothing else."
+    }
+  ],
+  "check": {
+    "question": "The pot is 6 BB and your opponent bets 3 BB. How much equity do you need?",
+    "options": [
+      {
+        "label": "{halfPct}",
+        "correct": true
+      },
+      {
+        "label": "{quarterPct}",
+        "correct": false
+      },
+      {
+        "label": "{potPct}",
+        "correct": false
+      }
+    ],
+    "explanation": "It is a half-pot bet: 3 out of a final pot of 12 BB, so {halfPct}."
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "format": "tournament",
+  "id": "final-table-012",
+  "unit": 11,
+  "level": 2,
+  "question": "Table talk. Three players are left. The prizes are 50, 30 and 20. The chips are split 60, 25 and 15, and you have 60. The others suggest a deal by ICM. About what share of the prize money is fair for you?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "icm",
+      "stacks": [
+        60,
+        25,
+        15
+      ],
+      "payouts": [
+        50,
+        30,
+        20
+      ],
+      "player": 0
+    },
+    "values": [
+      0.33,
+      0.41,
+      0.5,
+      0.6
+    ]
+  },
+  "numbers": {
+    "shortPct": {
+      "fn": "icm",
+      "stacks": [
+        60,
+        25,
+        15
+      ],
+      "payouts": [
+        50,
+        30,
+        20
+      ],
+      "player": 2
+    }
+  },
+  "options": [
+    {
+      "label": "33%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "41%",
+      "verdict": "best"
+    },
+    {
+      "label": "50%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "60%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "Everyone already has at least third prize",
+      "fits": true
+    },
+    {
+      "label": "60 of 100 chips, so 60 of 100 prizes",
+      "fits": false,
+      "note": "First prize is only 50, so your chips cannot be worth more than that."
+    },
+    {
+      "label": "I will not win every time",
+      "fits": true
+    }
+  ],
+  "explanation": "Everybody is already sure of 20, so only the remaining 40 is really being fought for: 30 more for first and 10 more for second. ICM turns the stacks into chances for each place and gives you about {answerPct}. The shortest stack gets about {shortPct}. Beware of a simple “chip chop”, which splits money directly by chips: it can give the leader more than first prize. And if you are the better player, or the blinds are small, you may want a little more than ICM says before you agree.",
+  "whatWouldChange": "With equal stacks, each of you would get exactly a third.",
+  "concepts": [
+    "final table",
+    "ICM",
+    "deals"
+  ],
+  "assumptions": [
+    "The ICM model ignores skill differences and who sits where."
+  ],
+  "confidence": "computed"
+}

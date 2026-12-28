@@ -1,0 +1,72 @@
+{
+  "format": "tournament",
+  "id": "turn-river-010",
+  "unit": 8,
+  "level": 2,
+  "question": "Table talk. On the river the pot is 9 BB and your opponent bets 6 BB. How much equity do you need to call?",
+  "check": {
+    "type": "quiz",
+    "answer": {
+      "fn": "price",
+      "pot": 15,
+      "call": 6
+    },
+    "values": [
+      0.2,
+      0.29,
+      0.4,
+      0.5
+    ]
+  },
+  "numbers": {
+    "foldPct": {
+      "fn": "foldsNeeded",
+      "pot": 9,
+      "risk": 6
+    }
+  },
+  "options": [
+    {
+      "label": "20%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "29%",
+      "verdict": "best"
+    },
+    {
+      "label": "40%",
+      "verdict": "mistake"
+    },
+    {
+      "label": "50%",
+      "verdict": "mistake"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "6 out of a final pot of 21",
+      "fits": true
+    },
+    {
+      "label": "6 out of 15",
+      "fits": false,
+      "note": "That is {foldPct}, the number for the bettor: how often their bluff must work."
+    },
+    {
+      "label": "My call goes into the pot too",
+      "fits": true
+    }
+  ],
+  "explanation": "The final pot will be 9 + 6 + 6 = 21 BB, and you pay 6 of it. So you need {answerPct}. Now turn it around: a bluff of this size needs you to fold {foldPct} of the time to break even. Both numbers describe the same bet from opposite sides. As a caller you ask: “Do I win at least {answerPct}?” In words: is at least about one bet in three or four a bluff? If you cannot name any missed draws, the honest answer is often no.",
+  "whatWouldChange": "A pot-sized bet of 9 BB would raise the price to one third.",
+  "concepts": [
+    "river",
+    "pot odds"
+  ],
+  "assumptions": [
+    "The river is the last street, so no more betting.",
+    "No rake."
+  ],
+  "confidence": "computed"
+}

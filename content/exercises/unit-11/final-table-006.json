@@ -1,0 +1,83 @@
+{
+  "format": "tournament",
+  "id": "final-table-006",
+  "unit": 11,
+  "level": 3,
+  "hand": {
+    "stage": "final table",
+    "blinds": {
+      "sb": 0.5,
+      "bb": 1,
+      "ante": {
+        "type": "bigBlind",
+        "amount": 1
+      }
+    },
+    "stacks": {
+      "BTN": 20,
+      "SB": 25,
+      "BB": 15
+    },
+    "hero": {
+      "position": "BTN",
+      "cards": [
+        "Qc",
+        "9d"
+      ]
+    },
+    "events": []
+  },
+  "check": {
+    "type": "push",
+    "payouts": [
+      50,
+      30,
+      20
+    ]
+  },
+  "options": [
+    {
+      "move": {
+        "type": "fold"
+      },
+      "verdict": "acceptable"
+    },
+    {
+      "move": {
+        "type": "allin"
+      },
+      "verdict": "best"
+    }
+  ],
+  "reasons": [
+    {
+      "label": "It is right on the edge",
+      "fits": true
+    },
+    {
+      "label": "Three-handed I can push anything",
+      "fits": false,
+      "note": "Wider than usual, yes. But with 20 BB the balanced push is about {pushShare} of hands."
+    },
+    {
+      "label": "A small raise would also be possible",
+      "fits": true
+    }
+  ],
+  "explanation": "With three players left, the blinds come round quickly and ranges get wider. Still, 20 BB is a lot to risk. With all-in or fold as the only choices, a balanced range from the button is about {pushShare} of hands, and queen-nine sits exactly on the line: the difference is practically zero. In a real game many strong players make a small raise here instead, because it risks less. We only compared all-in with folding. When a decision is this close, your read of the blinds should decide.",
+  "whatWouldChange": "With 10 BB each, pushing becomes slightly better than folding, but it is still close.",
+  "concepts": [
+    "final table",
+    "push/fold",
+    "three-handed"
+  ],
+  "assumptions": [
+    "3 players left; the top three prizes are 50, 30 and 20.",
+    "Everyone plays balanced all-in-or-fold ranges, found by the app’s own solver.",
+    "Players other than the pusher and one caller are assumed to fold; two callers at once are ignored.",
+    "Only all-in and fold are compared; a small raise is not considered.",
+    "Prizes: 50, 30, 20 (any currency). Prize-money value uses the ICM model, which ignores skill and seat.",
+    "Big blind pays a 1 BB ante for the table."
+  ],
+  "confidence": "computed"
+}
