@@ -1,0 +1,20 @@
+{
+  "name": "poker-coach",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "build:equity": "node scripts/build-equity-table.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "report": "node scripts/maths-report.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
