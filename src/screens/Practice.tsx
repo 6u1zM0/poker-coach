@@ -71,7 +71,7 @@ export function Practice({ exercise: e, done, length = SET_LENGTH, onNext, onExi
           <>
             <p className="facts">
               <b><RichText>{hand.stage === 'bubble' ? 'Bubble' : hand.stage === 'final table' ? 'Final table' : hand.stage === 'cash game' ? 'Cash game' : `${hand.stage[0].toUpperCase()}${hand.stage.slice(1)} stage`}</RichText></b>
-              {' '}<RichText>{`Blinds ${hand.blinds.sb} and ${hand.blinds.bb} BB, ${describeAnte(hand.blinds.ante)}. You started the hand with ${hand.hero.stackBB} BB.`}</RichText>
+              {' '}<RichText>{`Blinds ${hand.blinds.sb} and ${hand.blinds.bb} BB, ${describeAnte(hand.blinds.ante)}${hand.rake ? `, rake ${hand.rake.percent * 100}% up to ${hand.rake.cap} BB` : ''}. You started the hand with ${hand.hero.stackBB} BB.`}</RichText>
             </p>
             <Table hand={hand} />
             <ol className="story" aria-label="Action so far">

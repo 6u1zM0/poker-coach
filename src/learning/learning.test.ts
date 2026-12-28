@@ -36,12 +36,12 @@ describe('adaptive selection', () => {
     const n = (b: string) => MIX.filter((x) => x === b).length / MIX.length
     expect([n('current'), n('weak'), n('review')]).toEqual([0.6, 0.25, 0.15])
   })
-  it('follows that mix in practice, and never repeats within eight exercises', () => {
+  it('follows that mix in practice, and never repeats within eight exercises of one sitting', () => {
     const log: Answer[] = [miss('2-0', T0 - 5 * DAY), miss('2-3', T0 - 5 * DAY), miss('6-0', T0 - 5 * DAY)]
     const buckets: string[] = []
     for (let i = 0; i < 20; i++) {
       const { exercise, bucket } = nextExercise(units, pool, log, null, T0 + i)
-      expect(log.slice(-8).map((a) => a.exerciseId)).not.toContain(exercise.id)
+      expect(log.filter((a) => a.at >= T0).slice(-8).map((a) => a.exerciseId)).not.toContain(exercise.id)
       buckets.push(bucket)
       log.push(ans(exercise.id, T0 + i))
     }

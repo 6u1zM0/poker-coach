@@ -1,7 +1,7 @@
 import { CLASS_COUNT, COMPATIBLE, assertDistinct, classOf, type Card, type Combo } from './cards.ts'
 import type { EquityTable } from './equityTable.ts'
 import { evaluateMasks } from './evaluator.ts'
-import { rangeToCombos, type Range } from './ranges.ts'
+import { rangeToCombos, type Range, type WeightedCombo } from './ranges.ts'
 
 export interface EquityResult {
   win: number
@@ -84,12 +84,20 @@ export function equityHandVsRange(
       total += w
     })
   } else {
-    for (const { combo, weight } of rangeToCombos(range, [...hero, ...board])) {
-      const r = countHandVsHand(hero, combo, board, [])
-      win += (weight * r.win) / r.total
-      tie += (weight * r.tie) / r.total
-      total += weight
-    }
+    return equityHandVsCombos(hero, rangeToCombos(range, [...hero, ...board]), board)
+  }
+  if (total === 0) throw new Error('The range has no possible hand here')
+  return result(win, tie, total)
+}
+
+/** Exact equity against a list of specific hands, on a board. */
+export function equityHandVsCombos(hero: Combo, combos: readonly WeightedCombo[], board: readonly Card[]): EquityResult {
+  let win = 0, tie = 0, total = 0
+  for (const { combo, weight } of combos) {
+    const r = countHandVsHand(hero, combo, board, [])
+    win += (weight * r.win) / r.total
+    tie += (weight * r.tie) / r.total
+    total += weight
   }
   if (total === 0) throw new Error('The range has no possible hand here')
   return result(win, tie, total)

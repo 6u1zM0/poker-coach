@@ -8,13 +8,14 @@ import type {
   Confidence, ContentBundle, Exercise, GlossaryEntry, Lecture, Reason, Stage, Unit, Verdict,
 } from '../src/content/types.ts'
 import { verdictsFromValues } from '../src/content/verdict.ts'
-import { assertDistinct, classOf, parseCards } from '../src/poker/cards.ts'
-import { equityHandVsRange } from '../src/poker/equity.ts'
+import { assertDistinct, CLASS_COUNT, COMPATIBLE, classOf, parseCards, type Combo } from '../src/poker/cards.ts'
+import { equityHandVsCombos, equityHandVsRange, type EquityResult } from '../src/poker/equity.ts'
+import { icmCall } from '../src/poker/icm.ts'
 import { SEATS, assertLegal, playHand, type HandEvent, type HandState, type Move } from '../src/poker/hand.ts'
 import { loadEquityTable } from '../src/poker/loadEquityTable.ts'
-import { callEV, equityNeeded, foldsNeeded, type Ante, type Blinds, type Rake } from '../src/poker/potOdds.ts'
+import { callEV, equityNeeded, foldsNeeded, rakeOn, startingPot, type Ante, type Blinds, type Rake } from '../src/poker/potOdds.ts'
 import { solvePushFold, type PushFoldSolution } from '../src/poker/pushFold.ts'
-import { parseHand, parseRange, rangeShare } from '../src/poker/ranges.ts'
+import { TOTAL_COMBOS, parseHand, parseRange, rangeShare, rangeToCombos, type Range, type WeightedCombo } from '../src/poker/ranges.ts'
 
 const table = loadEquityTable()
 
@@ -26,19 +27,34 @@ export type NumberSpec =
   | { fn: 'share'; range: string }
   | { fn: 'pushShare' | 'pushGain' | 'callShare' | 'callGain'; stacks: number[]; ante: Ante; pusher: number; payouts?: number[]; hand?: string; caller?: number }
   | { fn: 'fraction'; part: number; whole: number }
+  /** The price when winning also earns a bounty, worth `bounty` BB. */
+  | { fn: 'bountyPrice'; pot: number; call: number; bounty: number }
+  /** Chance that something with this chance happens `times` times in a row. */
+  | { fn: 'inARow'; chance: number; times: number }
+  | { fn: 'startingPot'; players: number; ante: Ante }
+  | { fn: 'callEV'; equity: number; pot: number; call: number; rake?: Rake }
+  | { fn: 'product'; of: number[] }
 
 /** How the verdicts and key numbers are obtained. */
 export type Check =
   /** Verdicts written by the author; the tools give the price and the equity against a range. */
-  | { type: 'standard'; villain: string; range: string }
-  /** An all-in call that ends the betting, against a stated range. */
-  | { type: 'call'; villain: string; range: string }
+  | { type: 'standard'; villain: string; range: string; combos?: string[] }
+  /** An all-in call that ends the betting, against a stated range; with prize money or a bounty if given. */
+  | { type: 'call'; villain: string; range: string; combos?: string[]; payouts?: number[]; bounty?: number }
+  /** All-in over one raise. Calculated when the only options are fold and all-in. */
+  | { type: 'jam'; villain: string; range: string; callRange: string }
+  /** Last to act on the river, checked to. `calls` gives the calling range for each bet, in the order of the options. */
+  | { type: 'riverBet'; villain: string; range: string; combos?: string[]; calls: { range: string; combos?: string[] }[] }
+  /** First to enter the pot: raise the hands of the opening chart, fold the rest. */
+  | { type: 'open' }
   /** First to act: all-in or fold, solved. */
   | { type: 'push'; payouts?: number[] }
   /** Facing a first-in all-in with nobody left to act, solved. */
   | { type: 'callPush'; payouts?: number[] }
   /** Table talk: exactly one option has the calculated value. */
-  | { type: 'quiz'; answer: NumberSpec; values: number[] }
+  | { type: 'quiz'; answer: NumberSpec; values: number[]; unit?: 'percent' | 'BB' | 'number' }
+  /** Table talk without a calculation. */
+  | { type: 'concept' }
 
 export interface ExerciseSource {
   id: string
@@ -88,6 +104,11 @@ export function calculate(spec: NumberSpec): number {
     case 'equity': return equityHandVsRange(parseHand(spec.hand), parseRange(spec.range), parseCards(spec.board ?? ''), table).equity
     case 'share': return rangeShare(parseRange(spec.range))
     case 'fraction': return spec.part / spec.whole
+    case 'bountyPrice': return spec.call / (spec.pot + spec.call + spec.bounty)
+    case 'inARow': return spec.chance ** spec.times
+    case 'startingPot': return startingPot({ sb: 0.5, bb: 1, ante: spec.ante }, spec.players)
+    case 'callEV': return callEV(spec.equity, spec.pot, spec.call, spec.rake)
+    case 'product': return spec.of.reduce((a, b) => a * b, 1)
     default: {
       const s = solve(spec.stacks, { sb: 0.5, bb: 1, ante: spec.ante }, spec.pusher, spec.payouts)
       if (spec.fn === 'pushShare') return rangeShare(s.push)
@@ -100,6 +121,8 @@ export function calculate(spec: NumberSpec): number {
 }
 
 const NUMBER_FORMAT: Record<string, 'percent' | 'bb'> = {
+  moneyNeeded: 'percent', chipsNeeded: 'percent', openShare: 'percent', foldShare: 'percent', calledEquity: 'percent', foldsNeeded: 'percent',
+  bountyNeeded: 'percent', bounty: 'bb', checkValue: 'bb', betValue: 'bb', jamGain: 'bb',
   equityNeeded: 'percent', heroEquity: 'percent', villainRange: 'percent', pushShare: 'percent', callShare: 'percent',
   pot: 'bb', toCall: 'bb', callGain: 'bb', pushGain: 'bb', loss: 'bb', effective: 'bb',
 }
@@ -111,7 +134,7 @@ export function formatNumber(name: string, value: number): string {
   if (!kind) throw new Error(`Cannot format the number "${name}"`)
   if (kind === 'percent') return `${plain(value * 100, 0)}%`
   // "4.75 BB" for chip amounts; gains read better with one decimal.
-  if (kind === 'bb') return `${plain(value, /gain|loss/i.test(name) ? 1 : 2)} BB`
+  if (kind === 'bb') return `${plain(value, /gain|loss|value/i.test(name) ? 1 : 2)} BB`
   return plain(value, 1)
 }
 
@@ -184,24 +207,68 @@ function tellStory(src: NonNullable<ExerciseSource['hand']>): string[] {
   return lines
 }
 
+const OPENING: Record<string, string> = JSON.parse(readFileSync(new URL('../content/opening-ranges.json', import.meta.url), 'utf8'))
+
+/** Every hand of a range, plus specific extra hands, without the known cards. */
+function villainCombos(range: string, extra: string[] | undefined, dead: readonly number[]): WeightedCombo[] {
+  const list = rangeToCombos(parseRange(range), dead)
+  const has = (c: Combo) => list.some(({ combo: d }) => (d[0] === c[0] && d[1] === c[1]) || (d[0] === c[1] && d[1] === c[0]))
+  for (const text of extra ?? []) {
+    const combo = parseHand(text)
+    if (combo.some((c) => dead.includes(c))) throw new Error(`${text} in the range uses a card you can see`)
+    if (has(combo)) throw new Error(`${text} is in the range twice`)
+    list.push({ combo, weight: 1 })
+  }
+  return list
+}
+const weightOf = (list: readonly WeightedCombo[]) => list.reduce((t, c) => t + c.weight, 0)
+
+/** Stacks of everyone after an all-in call that ends the hand, for each result. */
+function stacksAfterCall(state: HandState, heroSeat: string, villainSeat: string) {
+  const at = (s: string) => state.players.findIndex((p) => p.seat === s)
+  const [h, v] = [at(heroSeat), at(villainSeat)]
+  const behind = state.players.map((p) => p.behind)
+  // Chips the caller cannot match go back to the pusher.
+  const refund = Math.max(0, state.currentBet - state.players[h].bet - state.toCall)
+  const pot = state.pot + state.toCall - refund
+  const end = (share: number) => behind.map((b, i) =>
+    i === h ? b - state.toCall + share * pot : i === v ? b + refund + (1 - share) * pot : b)
+  return { hero: h, fold: behind.map((b, i) => (i === v ? b + state.pot : b)), win: end(1), tie: end(0.5), lose: end(0) }
+}
+
 function checkMaths(src: ExerciseSource, state: HandState | null) {
   const { check, hand } = src
+  if (check.type === 'concept') {
+    if (hand) throw new Error('A Table talk question has no hand')
+    if (src.confidence === 'computed') throw new Error('"computed" needs a calculation')
+    return { maths: {} as Record<string, number>, verdicts: null }
+  }
   if (check.type === 'quiz') {
     if (hand) throw new Error('A Table talk question has no hand')
     const answer = calculate(check.answer)
+    const key = check.unit === 'BB' ? 'answerBB' : check.unit === 'number' ? 'answerPts' : 'answerPct'
     if (check.values.length !== src.options.length) throw new Error('One value per option, please')
     src.options.forEach((o, i) => {
-      if ('label' in o && o.label !== formatNumber('answerPct', check.values[i])) throw new Error(`The button "${o.label}" does not show its value`)
+      if ('label' in o && o.label !== formatNumber(key, check.values[i])) throw new Error(`The button "${o.label}" does not show its value`)
     })
     const right = check.values.map((v) => Math.abs(v - answer) < 0.005)
     if (right.filter(Boolean).length !== 1) throw new Error(`Exactly one option must match ${answer}`)
     const verdicts = right.map((r): Verdict => (r ? 'best' : 'mistake'))
-    return { maths: { answerPct: answer } as Record<string, number>, verdicts }
+    return { maths: { [key]: answer } as Record<string, number>, verdicts }
   }
   if (!hand || !state) throw new Error('This check needs a hand')
   const heroCards = parseHand(hand.hero.cards)
   const maths: Record<string, number> = { pot: state.pot, toCall: state.toCall }
   if (state.toCall > 0) maths.equityNeeded = equityNeeded(state.pot, state.toCall, hand.rake)
+  const against = (range: string, extra?: string[]): { share: number; result: EquityResult } => {
+    if (!state.board.length) {
+      if (extra) throw new Error('Specific hands are only possible on a board')
+      const r = parseRange(range)
+      return { share: rangeShare(r), result: equityHandVsRange(heroCards, r, [], table) }
+    }
+    const list = villainCombos(range, extra, [...heroCards, ...state.board])
+    return { share: weightOf(list) / TOTAL_COMBOS, result: equityHandVsCombos(heroCards, list, state.board) }
+  }
   const kinds = src.options.map((o) => ('move' in o ? o.move.type : ''))
   const heroIndex = Object.keys(hand.stacks).indexOf(hand.hero.position)
   const stacks = SEATS[Object.keys(hand.stacks).length].map((s) => hand.stacks[s])
@@ -209,9 +276,9 @@ function checkMaths(src: ExerciseSource, state: HandState | null) {
   if (check.type === 'standard' || check.type === 'call') {
     const villain = state.players.find((p) => p.seat === check.villain)
     if (!villain || villain.folded || villain.seat === hand.hero.position) throw new Error('The assumed range belongs to nobody in the hand')
-    const range = parseRange(check.range)
-    maths.villainRange = rangeShare(range)
-    maths.heroEquity = equityHandVsRange(heroCards, range, state.board, table).equity
+    const { share, result } = against(check.range, check.combos)
+    maths.villainRange = share
+    maths.heroEquity = result.equity
     if (check.type === 'standard') {
       if (src.confidence === 'computed') throw new Error('"computed" needs verdicts that come from the tools')
       return { maths, verdicts: null }
@@ -219,11 +286,100 @@ function checkMaths(src: ExerciseSource, state: HandState | null) {
     if (state.players.filter((p) => !p.folded).length !== 2) throw new Error('This check needs exactly one opponent')
     const hero = state.players.find((p) => p.seat === hand.hero.position)!
     if (!villain.allIn && state.toCall < hero.behind) throw new Error('More betting is possible after this call')
-    maths.callGain = callEV(maths.heroEquity, state.pot, state.toCall, hand.rake)
+    let oneBB = 1
+    if (check.payouts) {
+      // Folding, winning, splitting and losing are each valued in prize money, then shown in BB.
+      const s = stacksAfterCall(state, hand.hero.position, check.villain)
+      const m = icmCall(s.hero, check.payouts, s)
+      const chips = s.fold.reduce((a, b) => a + b, 0)
+      oneBB = check.payouts.reduce((a, b) => a + b, 0) / chips
+      maths.moneyNeeded = m.equityNeeded
+      maths.chipsNeeded = m.chipEquityNeeded
+      maths.callGain = (result.win * m.win + result.tie * m.tie + result.lose * m.lose - m.fold) / oneBB
+    } else {
+      maths.callGain = callEV(maths.heroEquity, state.pot, state.toCall, hand.rake)
+      if (check.bounty) {
+        if (hero.behind + hero.bet < villain.bet + villain.behind) throw new Error('You only win a bounty if you cover the player')
+        maths.bounty = check.bounty
+        maths.bountyNeeded = state.toCall / (state.pot + state.toCall + check.bounty)
+        maths.callGain += result.win * check.bounty
+      }
+    }
     const values = kinds.map((k) => {
       if (k === 'fold') return 0
       if (k === 'call') return maths.callGain
       throw new Error('Only fold and call can be calculated here')
+    })
+    maths.loss = Math.max(...values) - Math.min(...values)
+    return { maths, verdicts: verdictsFromValues(values) }
+  }
+
+  if (check.type === 'open') {
+    if (state.players.some((p) => p.bet > hand.blinds.bb)) throw new Error('Somebody has raised already')
+    const chart = OPENING[hand.hero.position]
+    if (!chart) throw new Error('No opening chart for this seat')
+    const range = parseRange(chart)
+    maths.openShare = rangeShare(range)
+    const inRange = range[classOfHand(hand.hero.cards)] > 0
+    const best = src.options.find((o) => o.verdict === 'best')!
+    const kind = 'move' in best ? best.move.type : ''
+    if (inRange !== (kind === 'raise')) throw new Error(`The chart says ${inRange ? 'raise' : 'fold'}`)
+    if (src.confidence === 'computed') throw new Error('Opening charts are standard strategy, not computed')
+    return { maths, verdicts: null }
+  }
+
+  if (check.type === 'jam') {
+    const villain = state.players.find((p) => p.seat === check.villain)
+    const hero = state.players.find((p) => p.seat === hand.hero.position)!
+    if (!villain || villain.folded || villain.allIn || villain.bet !== state.currentBet) throw new Error('The raiser must be the player with the last bet')
+    if (state.board.length) throw new Error('This check is for before the flop')
+    const open = parseRange(check.range), call = parseRange(check.callRange)
+    if (call.some((f, i) => f > open[i])) throw new Error('The calling range must be part of the raising range')
+    const row = classOf(heroCards[0], heroCards[1]) * CLASS_COUNT
+    const count = (r: Range) => r.reduce((t, f, i) => t + f * COMPATIBLE[row + i], 0)
+    maths.villainRange = rangeShare(open)
+    maths.foldShare = 1 - count(call) / count(open)
+    maths.calledEquity = equityHandVsRange(heroCards, call, [], table).equity
+    const matched = Math.min(hero.bet + hero.behind, villain.bet + villain.behind)
+    const risk = matched - hero.bet
+    const final = state.pot - hero.bet - villain.bet + 2 * matched
+    maths.jamGain = maths.foldShare * state.pot + (1 - maths.foldShare) * (maths.calledEquity * (final - rakeOn(final, hand.rake)) - risk)
+    const two = kinds.length === 2 && kinds.includes('fold') && kinds.includes('allin')
+    if (!two) {
+      if (src.confidence === 'computed') throw new Error('With other options than fold and all-in, the verdicts are not computed')
+      return { maths, verdicts: null }
+    }
+    maths.loss = Math.abs(maths.jamGain)
+    return { maths, verdicts: verdictsFromValues(kinds.map((k) => (k === 'fold' ? 0 : maths.jamGain))) }
+  }
+
+  if (check.type === 'riverBet') {
+    if (state.board.length !== 5 || state.toCall !== 0) throw new Error('This check is for the river after a check')
+    const live = state.players.filter((p) => !p.folded)
+    const villain = live.find((p) => p.seat === check.villain)
+    const hero = live.find((p) => p.seat === hand.hero.position)!
+    if (live.length !== 2 || !villain) throw new Error('This check needs exactly one opponent')
+    const lastMove = hand.events.at(-1)!
+    if ('deal' in lastMove || lastMove.seat !== check.villain) throw new Error('Your opponent must have checked to you')
+    const dead = [...heroCards, ...state.board]
+    const all = villainCombos(check.range, check.combos, dead)
+    maths.villainRange = weightOf(all) / TOTAL_COMBOS
+    maths.heroEquity = equityHandVsCombos(heroCards, all, state.board).equity
+    maths.checkValue = maths.heroEquity * state.pot
+    let bets = 0
+    const values = src.options.map((o) => {
+      if (!('move' in o)) throw new Error('Options of a hand are moves')
+      if (o.move.type === 'check') return maths.checkValue
+      const size = Math.min(o.move.type === 'allin' ? hero.behind : o.move.type === 'bet' ? o.move.to : NaN, villain.behind)
+      const c = check.calls[bets++]
+      if (!c || Number.isNaN(size)) throw new Error('Each bet needs its calling range')
+      const callers = villainCombos(c.range, c.combos, dead)
+      for (const x of callers) if (!all.some((y) => y.weight >= x.weight && y.combo.every((k) => x.combo.includes(k)))) throw new Error('The calling range must be part of the whole range')
+      const called = weightOf(callers) / weightOf(all)
+      const eq = equityHandVsCombos(heroCards, callers, state.board).equity
+      const value = (1 - called) * state.pot + called * (eq * (state.pot + 2 * size) - size)
+      if (bets === 1) { maths.betValue = value; maths.callShare = called; maths.calledEquity = eq }
+      return value
     })
     maths.loss = Math.max(...values) - Math.min(...values)
     return { maths, verdicts: verdictsFromValues(values) }
@@ -258,6 +414,11 @@ function checkMaths(src: ExerciseSource, state: HandState | null) {
   maths.loss = Math.abs(gain / oneBB)
   if (kinds.length !== 2 || !kinds.includes('fold') || !kinds.some((k) => k === yes)) throw new Error(`Options must be fold and ${yes}`)
   return { maths, verdicts: verdictsFromValues(kinds.map((k) => (k === 'fold' ? 0 : gain)), oneBB) }
+}
+
+/** For authors: the verdicts the tools give, or null when they are a judgement. */
+export function verdictsFor(src: ExerciseSource): Verdict[] | null {
+  return checkMaths(src, src.hand ? playHand(src.hand) : null).verdicts
 }
 
 export function finishExercise(src: ExerciseSource): Exercise {
